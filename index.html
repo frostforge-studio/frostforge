@@ -68,6 +68,76 @@
       transition: background 0.3s ease, color 0.25s ease;
     }
 
+    /* Экран загрузки */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(70, 242, 194, 0.22), transparent 55%),
+        linear-gradient(180deg, #061830 0%, #030913 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-brand {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--neon-ice);
+      text-shadow: 0 0 24px rgba(88, 235, 255, 0.55);
+      margin-bottom: 4px;
+    }
+
+    .splash-sub {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--neon-gold);
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .splash-stage {
+      width: 240px;
+      height: 168px;
+      border-radius: 22px;
+      background: rgba(12, 32, 60, 0.78);
+      border: 1px solid rgba(125, 224, 255, 0.28);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .splash-bar-wrap {
+      width: 210px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .splash-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-aurora), var(--neon-ice), var(--neon-gold));
+      transition: width 0.16s ease;
+    }
+
     .aurora {
       position: fixed;
       top: -120px;
@@ -125,6 +195,15 @@
       pointer-events: none;
       z-index: 9;
       overflow: hidden;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 24;
     }
 
     .snowflake {
@@ -268,7 +347,7 @@
       background: var(--hud-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 9px 11px;
+      padding: 9px 10px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(14px);
       gap: 6px;
@@ -276,8 +355,8 @@
 
     .brand-title {
       font-weight: 900;
-      letter-spacing: 0.5px;
-      font-size: 13px;
+      letter-spacing: 0.4px;
+      font-size: 12.5px;
       color: var(--neon-ice);
       cursor: pointer;
       white-space: nowrap;
@@ -309,7 +388,7 @@
     .balance-box {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -318,20 +397,20 @@
       border: 1px solid rgba(255, 212, 94, 0.45);
       color: var(--neon-gold);
       font-weight: 800;
-      font-size: 12.5px;
-      padding: 6px 8px;
+      font-size: 12px;
+      padding: 6px 7px;
       border-radius: 11px;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .theme-toggle-btn {
+    .icon-btn {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-weight: 800;
-      font-size: 12.5px;
-      padding: 6px 8px;
+      font-size: 12px;
+      padding: 6px 7px;
       border-radius: 11px;
       cursor: pointer;
       line-height: 1;
@@ -342,14 +421,13 @@
       border: none;
       color: #fff;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 7px 8px;
       border-radius: 11px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* Живая лента событий */
     .live-ticker {
       display: flex;
       align-items: center;
@@ -377,18 +455,8 @@
       50% { opacity: 0.45; transform: scale(0.8); }
     }
 
-    .live-ticker-track {
-      overflow: hidden;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    .live-ticker-text {
-      display: inline-block;
-      color: var(--text);
-      font-weight: 600;
-      transition: opacity 0.25s ease;
-    }
+    .live-ticker-track { overflow: hidden; white-space: nowrap; flex: 1; }
+    .live-ticker-text { display: inline-block; color: var(--text); font-weight: 600; transition: opacity 0.25s ease; }
 
     .screen-view { display: none; flex-direction: column; gap: 11px; }
     .screen-view.active { display: flex; }
@@ -495,6 +563,65 @@
     }
     .mg-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
     .mg-sub { font-size: 11px; color: var(--muted); }
+
+    /* Новогодние квесты */
+    .quests-list { display: flex; flex-direction: column; gap: 8px; }
+    .quest-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .quest-title { font-weight: 800; }
+    .quest-reward { font-weight: 800; color: var(--neon-gold); white-space: nowrap; font-size: 11.5px; }
+    .quest-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quest-bar-bg {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    body.light-theme .quest-bar-bg { background: rgba(14, 116, 144, 0.14); }
+    .quest-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-aurora), var(--neon-ice));
+      transition: width 0.25s ease;
+    }
+    .quest-claim-btn {
+      padding: 5px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(53, 245, 156, 0.45);
+      background: rgba(53, 245, 156, 0.18);
+      color: var(--neon-win);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quest-claim-btn:disabled {
+      opacity: 0.45;
+      border-color: var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: default;
+    }
 
     /* Топ игроков */
     .lb-list { display: flex; flex-direction: column; gap: 6px; }
@@ -628,7 +755,8 @@
 
     .input-box label { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
 
-    .input-box input.bet-digits-only {
+    .input-box input.bet-digits-only,
+    .input-box input.mult-decimal-input {
       width: 100%;
       background: transparent;
       border: none;
@@ -1143,9 +1271,9 @@
 
     @media (max-width: 374px) {
       body { padding: 42px 8px 82px; }
-      .brand-title { font-size: 11.5px; }
-      .stars-badge, .theme-toggle-btn, .demo-btn { font-size: 10.5px; padding: 5px 7px; }
-      #santaHeroCanvas { width: 108px; height: 108px; }
+      .brand-title { font-size: 11px; }
+      .stars-badge, .icon-btn, .demo-btn { font-size: 10px; padding: 5px 6px; }
+      #santaHeroCanvas { width: 106px; height: 106px; }
       .hero-title { font-size: 16px; }
       .wheel-stage, #wheelCanvas { width: 198px; height: 198px; }
       .wheel-hud { width: 78px; height: 78px; }
@@ -1154,6 +1282,57 @@
   </style>
 </head>
 <body>
+  <!-- Экран загрузки при запуске -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-brand">FROSTFORGE</div>
+    <div class="splash-sub">NEW YEAR 2027 EDITION</div>
+    <div class="splash-stage">
+      <svg width="224" height="154" viewBox="0 0 224 154">
+        <!-- Ёлочка -->
+        <g transform="translate(36, 22)">
+          <rect x="23" y="96" width="12" height="14" rx="2" fill="#5c3518" />
+          <polygon points="29,12 10,44 48,44" fill="#138a56" />
+          <polygon points="29,34 6,72 52,72" fill="#18a869" />
+          <polygon points="29,58 2,98 56,98" fill="#1fc77d" />
+          <polygon points="29,3 32,10 39,10 33,14 35,21 29,17 23,21 25,14 19,10 26,10" fill="#ffd45e" />
+          <circle cx="22" cy="48" r="3" fill="#ff58d6" />
+          <circle cx="37" cy="60" r="3" fill="#ffd45e" />
+          <circle cx="18" cy="80" r="3" fill="#58ebff" />
+          <circle cx="39" cy="84" r="3" fill="#ff58d6" />
+        </g>
+        <!-- Дед Мороз и олень -->
+        <g transform="translate(116, 48)">
+          <path d="M-26,34 L44,34" stroke="#ffd45e" stroke-width="3" stroke-linecap="round" />
+          <path d="M-24,22 C-22,32 -12,32 18,32 C26,32 30,26 26,20 C16,24 -12,24 -24,22 Z" fill="#c9182b" stroke="#ffd45e" stroke-width="1.5" />
+          <circle cx="-4" cy="12" r="12" fill="#c9182b" />
+          <circle cx="-2" cy="1" r="7" fill="#ffe4d2" />
+          <path d="M-9,1 L-6,13 L5,12 L4,1 Z" fill="#ffffff" />
+          <path d="M-7,-3 L-2,-15 L-13,-9 Z" fill="#c9182b" />
+          <circle cx="-13" cy="-9" r="3" fill="#ffffff" />
+          <!-- Олень -->
+          <ellipse cx="52" cy="16" rx="13" ry="8" fill="#8f5327" />
+          <circle cx="64" cy="6" r="6.5" fill="#8f5327" />
+          <circle cx="70" cy="6" r="2.8" fill="#ff4d6d" />
+          <path d="M62,0 L59,-10 M61,-5 L66,-8" stroke="#f5d7ad" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <!-- Зайчик -->
+        <g transform="translate(174, 96)">
+          <ellipse cx="-4" cy="-14" rx="3.5" ry="11" transform="rotate(-10 -4 -14)" fill="#ffffff" />
+          <ellipse cx="4" cy="-14" rx="3.5" ry="11" transform="rotate(10 4 -14)" fill="#ffffff" />
+          <circle cx="0" cy="2" r="9.5" fill="#ffffff" />
+          <circle cx="-3.5" cy="1" r="1.4" fill="#172438" />
+          <circle cx="3.5" cy="1" r="1.4" fill="#172438" />
+          <circle cx="0" cy="4" r="1.8" fill="#ff7aa8" />
+          <ellipse cx="0" cy="16" rx="11" ry="8" fill="#ffffff" />
+        </g>
+      </svg>
+    </div>
+    <div class="splash-bar-wrap">
+      <div class="splash-bar-fill" id="splashBarFill"></div>
+    </div>
+  </div>
+
+  <canvas id="fireworksCanvas"></canvas>
   <div class="aurora"></div>
 
   <div class="garland-wrap" id="garlandEasterBtn" title="Нажми на гирлянду">
@@ -1213,17 +1392,17 @@
         <div class="brand-sub" id="playerLabel">Winter Club · <span id="eggCountLabel">0/5</span></div>
       </div>
       <div class="balance-box">
-        <button class="theme-toggle-btn" id="themeToggleBtn" title="Сменить тему">☀️</button>
+        <button class="icon-btn" id="soundToggleBtn" title="Звук вкл/выкл">🔊</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Сменить тему">☀️</button>
         <div class="stars-badge" id="starBadgeEasterBtn" title="Нажми на звезду">⭐ <span id="balanceVal">150</span></div>
         <button class="demo-btn" id="addStarsBtn">+100 ⭐</button>
       </div>
     </div>
 
-    <!-- Живая лента событий -->
     <div class="live-ticker">
       <span class="live-dot"></span>
       <div class="live-ticker-track">
-        <span class="live-ticker-text" id="liveTickerText">❄️ Снег_Маг поймал 3.40x в Санях 3D (+102 ⭐)</span>
+        <span class="live-ticker-text" id="liveTickerText">❄️ Снежный_Волк поймал 3.40x в Санях 3D (+102 ⭐)</span>
       </div>
     </div>
 
@@ -1232,9 +1411,9 @@
       <div class="ny2027-banner">
         <div>
           <div class="ny2027-title">🎄 Навстречу Новому <span class="year-2027-pulse" id="banner2027Pulse">2027</span> году!</div>
-          <div class="ny2027-sub">5 секретных мест в приложении приносят до 5 ⭐ в день</div>
+          <div class="ny2027-sub">Кликни на таймер — запустим салют 2027!</div>
         </div>
-        <div class="ny2027-timer" id="ny2027Countdown" title="Нажми на таймер">До 2027: --д --ч</div>
+        <div class="ny2027-timer" id="ny2027Countdown" title="Нажми для салюта">До 2027: --д --ч</div>
       </div>
 
       <div class="hero-card">
@@ -1257,9 +1436,9 @@
         </div>
 
         <div class="menu-game-tile" data-open-game="sleigh">
-          <div class="mg-head"><span class="mg-icon">🛷</span><span class="mg-tag">3D Полёт</span></div>
+          <div class="mg-head"><span class="mg-icon">🛷</span><span class="mg-tag">Авто-вывод</span></div>
           <div class="mg-name">Сани Мороза</div>
-          <div class="mg-sub">Дед, олень, пар и гирлянда</div>
+          <div class="mg-sub">Дед, олень, пар и автозабор</div>
         </div>
 
         <div class="menu-game-tile" data-open-game="sacks">
@@ -1273,6 +1452,15 @@
           <div class="mg-name">Сугробы</div>
           <div class="mg-sub">Плавный разворот сугробов</div>
         </div>
+      </div>
+
+      <!-- Новогодние квесты -->
+      <div class="card">
+        <div class="section-row">
+          <div class="section-title">Новогодние квесты · 2027</div>
+          <div class="pill-note" id="questsCounterBadge">0 / 3</div>
+        </div>
+        <div class="quests-list" id="questsListHome"></div>
       </div>
 
       <div class="card">
@@ -1354,7 +1542,7 @@
         <div class="card">
           <div class="section-row">
             <div class="section-title">3D Дед Мороз · Полёт</div>
-            <div class="pill-note">Плавный темп</div>
+            <div class="pill-note">Авто-вывод</div>
           </div>
 
           <div class="sleigh-arena">
@@ -1371,8 +1559,19 @@
               <input type="text" inputmode="numeric" pattern="[0-9]*" class="bet-digits-only" id="sleighBetInput" value="20" />
             </div>
             <div class="input-box">
+              <label for="sleighAutoInput">Автозабор (x, пусто = выкл)</label>
+              <input type="text" inputmode="decimal" class="mult-decimal-input" id="sleighAutoInput" value="2.20" placeholder="напр. 2.20" />
+            </div>
+          </div>
+
+          <div class="bet-top" style="margin-bottom: 8px;">
+            <div class="input-box">
               <label>Забрать сейчас (⭐)</label>
               <input type="text" id="sleighPayoutView" value="20 ⭐" readonly />
+            </div>
+            <div class="input-box">
+              <label>Цель автозабора</label>
+              <input type="text" id="sleighAutoTargetView" value="2.20x" readonly />
             </div>
           </div>
 
@@ -1385,7 +1584,7 @@
           </div>
 
           <button class="primary-btn" id="sleighBtn">ЗАПУСТИТЬ САНИ ЗА 20 ⭐</button>
-          <div class="status-banner" id="sleighStatus">Множитель растёт плавно — забери ⭐ до северного вихря!</div>
+          <div class="status-banner" id="sleighStatus">Множитель растёт плавно — забери вручную или по автозабору!</div>
         </div>
       </div>
 
@@ -1453,7 +1652,7 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 3: ЕЖЕДНЕВНЫЙ ДРОП -->
+    <!-- ЭКРАН 3: ЕЖЕДНЕВНЫЙ ДРОП И КВЕСТЫ -->
     <div class="screen-view" id="screen-rewards">
       <div class="card">
         <div class="section-row">
@@ -1462,6 +1661,14 @@
         </div>
         <div class="daily-grid" id="dailyGridTab"></div>
         <button class="claim-btn" id="claimDailyBtnTab">Забрать дроп дня 1 (+2 ⭐)</button>
+      </div>
+
+      <div class="card">
+        <div class="section-row">
+          <div class="section-title">Новогодние квесты · 2027</div>
+          <div class="pill-note" id="questsCounterBadgeTab">0 / 3</div>
+        </div>
+        <div class="quests-list" id="questsListTab"></div>
       </div>
     </div>
 
@@ -1547,7 +1754,19 @@
       }
     }
 
-    // Виброотклик (Telegram HapticFeedback + fallback)
+    // Экран загрузки
+    const splashScreen = document.getElementById("splashScreen");
+    const splashBarFill = document.getElementById("splashBarFill");
+    let splashPct = 0;
+    const splashTimer = setInterval(() => {
+      splashPct = Math.min(100, splashPct + 18);
+      splashBarFill.style.width = `${splashPct}%`;
+      if (splashPct >= 100) {
+        clearInterval(splashTimer);
+        setTimeout(() => splashScreen.classList.add("hidden"), 220);
+      }
+    }, 110);
+
     function vibrateFeedback(kind) {
       try {
         if (tg && tg.HapticFeedback) {
@@ -1565,13 +1784,30 @@
       } catch (_) {}
     }
 
-    // Только цифры во всех шкалах ставки
+    // Валидация полей ввода
     document.querySelectorAll("input.bet-digits-only").forEach((inp) => {
       inp.addEventListener("input", () => {
         const clean = inp.value.replace(/[^0-9]/g, "");
         if (inp.value !== clean) inp.value = clean;
       });
     });
+
+    const sleighAutoInput = document.getElementById("sleighAutoInput");
+    const sleighAutoTargetView = document.getElementById("sleighAutoTargetView");
+    sleighAutoInput.addEventListener("input", () => {
+      let clean = sleighAutoInput.value.replace(/[^0-9.]/g, "");
+      const parts = clean.split(".");
+      if (parts.length > 2) clean = `${parts[0]}.${parts.slice(1).join("")}`;
+      if (sleighAutoInput.value !== clean) sleighAutoInput.value = clean;
+      const val = parseFloat(clean);
+      sleighAutoTargetView.value = !isNaN(val) && val >= 1.05 ? `${val.toFixed(2)}x` : "Выкл";
+    });
+
+    function getAutoCashoutMult() {
+      const val = parseFloat(sleighAutoInput.value);
+      if (isNaN(val) || val < 1.05) return null;
+      return Math.min(50, Number(val.toFixed(2)));
+    }
 
     function getNumericBet(inputEl) {
       const clean = String(inputEl.value || "").replace(/[^0-9]/g, "");
@@ -1617,6 +1853,69 @@
       fxLayer.appendChild(flake);
     }
 
+    // Новогодний салют на холсте
+    const fwCanvas = document.getElementById("fireworksCanvas");
+    const fwCtx = fwCanvas.getContext("2d");
+    let fwParticles = [];
+    let fwRaf = null;
+
+    function resizeFireworks() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    resizeFireworks();
+    window.addEventListener("resize", resizeFireworks);
+
+    function spawnBurst(cx, cy) {
+      const palette = ["#ffd45e", "#35f59c", "#ff58d6", "#58ebff", "#ff8f2b", "#ffffff"];
+      for (let i = 0; i < 34; i++) {
+        const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+        const speed = 2.2 + Math.random() * 4.6;
+        fwParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.016 + Math.random() * 0.014,
+          color: palette[i % palette.length],
+          r: 2.2 + Math.random() * 2.2
+        });
+      }
+    }
+
+    function loopFireworks() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      fwParticles = fwParticles.filter((p) => p.alpha > 0.02);
+      fwParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.alpha -= p.decay;
+        fwCtx.save();
+        fwCtx.globalAlpha = Math.max(0, p.alpha);
+        fwCtx.fillStyle = p.color;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fwCtx.fill();
+        fwCtx.restore();
+      });
+      if (fwParticles.length > 0) {
+        fwRaf = requestAnimationFrame(loopFireworks);
+      } else {
+        fwRaf = null;
+      }
+    }
+
+    function launchNewYearFireworks() {
+      const w = fwCanvas.width;
+      const h = fwCanvas.height;
+      spawnBurst(w * 0.28, h * 0.28);
+      setTimeout(() => spawnBurst(w * 0.72, h * 0.24), 180);
+      setTimeout(() => spawnBurst(w * 0.5, h * 0.34), 360);
+      if (!fwRaf) fwRaf = requestAnimationFrame(loopFireworks);
+    }
+
     const frostOverlay = document.getElementById("frostOverlay");
     const wheelStage = document.getElementById("wheelStage");
     const easterBunny = document.getElementById("easterBunny");
@@ -1629,13 +1928,13 @@
       window.__toastTimer = setTimeout(() => easterToast.classList.remove("show"), 2300);
     }
 
-    function triggerPartyPopper() {
+    function triggerPartyPopper(bigFirework = false) {
       const colors = ["#ffd45e", "#35f59c", "#ff58d6", "#58ebff", "#ffffff"];
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 24; i++) {
         const piece = document.createElement("div");
         piece.className = "confetti-piece";
-        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.35;
-        const dist = 65 + Math.random() * 95;
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+        const dist = 65 + Math.random() * 90;
         piece.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
         piece.style.setProperty("--dy", `${Math.sin(angle) * dist - 25}px`);
         piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 540}deg`);
@@ -1643,12 +1942,9 @@
         document.body.appendChild(piece);
         setTimeout(() => piece.remove(), 1000);
       }
-      wheelStage.classList.remove("win-flash");
-      void wheelStage.offsetWidth;
-      wheelStage.classList.add("win-flash");
+      if (bigFirework) launchNewYearFireworks();
     }
 
-    // Улучшенный визуал при проигрыше: морозный экран + ледяные осколки
     function triggerFrostEffect() {
       frostOverlay.classList.remove("active");
       void frostOverlay.offsetWidth;
@@ -1677,9 +1973,12 @@
       return LOSE_PHRASES[Math.floor(Math.random() * LOSE_PHRASES.length)];
     }
 
-    // Аудио
+    // Аудио + переключатель звука
+    let soundEnabled = true;
     let audioCtx = null;
+
     function getAudioCtx() {
+      if (!soundEnabled) return null;
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
@@ -1689,6 +1988,7 @@
     }
 
     function playSound(type) {
+      if (!soundEnabled) return;
       try {
         const ac = getAudioCtx();
         if (!ac) return;
@@ -1696,43 +1996,60 @@
         const gain = ac.createGain();
         osc.connect(gain);
         gain.connect(ac.destination);
+        const now = ac.currentTime;
 
         if (type === "tick") {
           osc.type = "sine";
-          osc.frequency.setValueAtTime(920, ac.currentTime);
-          gain.gain.setValueAtTime(0.035, ac.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.025);
-          osc.start();
-          osc.stop(ac.currentTime + 0.025);
+          osc.frequency.setValueAtTime(920, now);
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+          osc.start(now);
+          osc.stop(now + 0.025);
+        } else if (type === "launch") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
         } else if (type === "win") {
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(540, ac.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(980, ac.currentTime + 0.25);
-          gain.gain.setValueAtTime(0.16, ac.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.3);
-          osc.start();
-          osc.stop(ac.currentTime + 0.3);
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(1020, now + 0.24);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === "firework") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(1240, now + 0.34);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
         } else if (type === "lose") {
           osc.type = "sine";
-          osc.frequency.setValueAtTime(320, ac.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(140, ac.currentTime + 0.28);
-          gain.gain.setValueAtTime(0.13, ac.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.3);
-          osc.start();
-          osc.stop(ac.currentTime + 0.3);
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(135, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
         } else {
           osc.type = "sine";
-          osc.frequency.setValueAtTime(660, ac.currentTime);
-          gain.gain.setValueAtTime(0.07, ac.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.05);
-          osc.start();
-          osc.stop(ac.currentTime + 0.05);
+          osc.frequency.setValueAtTime(680, now);
+          gain.gain.setValueAtTime(0.065, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
         }
       } catch (_) {}
     }
 
     // Состояние
-    const STORAGE_KEY = "frostforge_state_2027_v3";
+    const STORAGE_KEY = "frostforge_state_2027_v4";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
@@ -1751,12 +2068,15 @@
           lastClaimTimestamp,
           totalRounds,
           totalWins,
+          sleighWinsCount,
           partnersCount,
           themeMode,
+          soundEnabled,
           avatarChoice,
           customAvatarDataUrl,
           eggDayStart,
-          claimedEggKeys
+          claimedEggKeys,
+          claimedQuestIds
         }));
       } catch (_) {}
     }
@@ -1768,14 +2088,110 @@
     let lastClaimTimestamp = saved && typeof saved.lastClaimTimestamp === "number" ? saved.lastClaimTimestamp : 0;
     let totalRounds = saved && typeof saved.totalRounds === "number" ? saved.totalRounds : 0;
     let totalWins = saved && typeof saved.totalWins === "number" ? saved.totalWins : 0;
+    let sleighWinsCount = saved && typeof saved.sleighWinsCount === "number" ? saved.sleighWinsCount : 0;
     let partnersCount = saved && typeof saved.partnersCount === "number" ? saved.partnersCount : 0;
     let themeMode = saved && saved.themeMode === "light" ? "light" : "dark";
+    if (saved && typeof saved.soundEnabled === "boolean") soundEnabled = saved.soundEnabled;
     let avatarChoice = saved && saved.avatarChoice ? saved.avatarChoice : "🧑🏻";
     let customAvatarDataUrl = saved && saved.customAvatarDataUrl ? saved.customAvatarDataUrl : "";
     let eggDayStart = saved && typeof saved.eggDayStart === "number" ? saved.eggDayStart : Date.now();
     let claimedEggKeys = saved && Array.isArray(saved.claimedEggKeys) ? saved.claimedEggKeys : [];
+    let claimedQuestIds = saved && Array.isArray(saved.claimedQuestIds) ? saved.claimedQuestIds : [];
 
-    // Живая лента событий (выдуманные ники + события игрока)
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    function applySoundIcon() {
+      soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
+    }
+    applySoundIcon();
+    soundToggleBtn.onclick = () => {
+      soundEnabled = !soundEnabled;
+      applySoundIcon();
+      saveState();
+      if (soundEnabled) playSound("click");
+      vibrateFeedback("click");
+      showToast(soundEnabled ? "🔊 Звуковые эффекты включены" : "🔇 Звук выключен");
+    };
+
+    // Новогодние квесты
+    function getQuestsData() {
+      return [
+        {
+          id: "q_rounds_5",
+          title: "Сыграть 5 раундов в любых играх",
+          progress: Math.min(5, totalRounds),
+          target: 5,
+          reward: 12
+        },
+        {
+          id: "q_sleigh_1",
+          title: "Забрать выигрыш в Санях 3D",
+          progress: Math.min(1, sleighWinsCount),
+          target: 1,
+          reward: 15
+        },
+        {
+          id: "q_eggs_3",
+          title: "Найти 3 новогодние пасхалки",
+          progress: Math.min(3, claimedEggKeys.length),
+          target: 3,
+          reward: 10
+        }
+      ];
+    }
+
+    function renderQuestsToContainer(containerId, badgeId) {
+      const listEl = document.getElementById(containerId);
+      const badgeEl = document.getElementById(badgeId);
+      const quests = getQuestsData();
+      badgeEl.textContent = `${claimedQuestIds.length} / ${quests.length}`;
+      listEl.innerHTML = "";
+
+      quests.forEach((q) => {
+        const isClaimed = claimedQuestIds.includes(q.id);
+        const isReady = !isClaimed && q.progress >= q.target;
+        const pct = Math.min(100, Math.round((q.progress / q.target) * 100));
+
+        const item = document.createElement("div");
+        item.className = "quest-item";
+        item.innerHTML = `
+          <div class="quest-top">
+            <span class="quest-title">${q.title}</span>
+            <span class="quest-reward">+${q.reward} ⭐</span>
+          </div>
+          <div class="quest-bottom">
+            <div class="quest-bar-bg"><div class="quest-bar-fill" style="width:${pct}%"></div></div>
+            <span style="font-size:11px; color:var(--muted); font-weight:700;">${q.progress}/${q.target}</span>
+            <button type="button" class="quest-claim-btn" ${isReady ? "" : "disabled"}>
+              ${isClaimed ? "Получено" : isReady ? "Забрать" : "В пути"}
+            </button>
+          </div>
+        `;
+        const btn = item.querySelector(".quest-claim-btn");
+        if (isReady) {
+          btn.onclick = () => {
+            if (claimedQuestIds.includes(q.id)) return;
+            claimedQuestIds.push(q.id);
+            balance += q.reward;
+            pushTx(`🎄 Квест: ${q.title}`, true, 0, q.reward);
+            playSound("win");
+            vibrateFeedback("win");
+            triggerPartyPopper(true);
+            saveState();
+            renderAllQuests();
+            refreshAllBalances();
+            showToast(`🎄 Квест выполнен: +${q.reward} ⭐!`);
+          };
+        }
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderAllQuests() {
+      renderQuestsToContainer("questsListHome", "questsCounterBadge");
+      renderQuestsToContainer("questsListTab", "questsCounterBadgeTab");
+    }
+
+    // Живая лента событий
     const liveTickerText = document.getElementById("liveTickerText");
     const mockTickerEvents = [
       "❄️ Снежный_Волк поймал 3.40x в Санях 3D (+102 ⭐)",
@@ -1799,7 +2215,7 @@
       pushLiveEvent(mockTickerEvents[tickerIdx]);
     }, 4500);
 
-    // Топ игроков (выдуманные игроки + живая позиция пользователя)
+    // Топ игроков
     const MOCK_PLAYERS = [
       { name: "Мороз_Легенда", av: "🏂🏻", pts: 480 },
       { name: "Снежинка_27", av: "👩🏼", pts: 310 },
@@ -1832,7 +2248,7 @@
       });
     }
 
-    // 5 пасхалок в разных местах (лимит 5 ⭐ в день, по 1 разу за каждую)
+    // 5 пасхалок
     function resetDailyEggsIfNeeded() {
       if (Date.now() - eggDayStart >= DAY_MS) {
         eggDayStart = Date.now();
@@ -1877,9 +2293,10 @@
 
       playSound("win");
       vibrateFeedback("win");
-      triggerPartyPopper();
+      triggerPartyPopper(false);
       saveState();
       updateEggLabels();
+      renderAllQuests();
       refreshAllBalances();
       showToast(`✨ ${messageText}: +1 ⭐ (${claimedEggKeys.length}/5)`);
     }
@@ -1908,7 +2325,12 @@
       claimEasterEgg("egg_2027", "Магия 2027", false);
     };
     document.getElementById("starBadgeEasterBtn").onclick = () => claimEasterEgg("egg_star_badge", "Искра звезды", false);
-    document.getElementById("ny2027Countdown").onclick = () => claimEasterEgg("egg_timer", "Таймер 2027", false);
+    document.getElementById("ny2027Countdown").onclick = () => {
+      playSound("firework");
+      vibrateFeedback("heavy");
+      launchNewYearFireworks();
+      claimEasterEgg("egg_timer", "Салют 2027", false);
+    };
     document.getElementById("garlandEasterBtn").onclick = () => claimEasterEgg("egg_garland", "Огни гирлянды", false);
 
     // Тема
@@ -1931,7 +2353,7 @@
       applyTheme();
     };
 
-    // Аватарки в профиле
+    // Аватарки
     const profileAvatarBox = document.getElementById("profileAvatarBox");
     function renderAvatar() {
       if (customAvatarDataUrl) {
@@ -1974,15 +2396,17 @@
     const balanceEl = document.getElementById("balanceVal");
     const historyList = document.getElementById("historyList");
 
-    function pushTx(label, isPositive, betOrCost, deltaStars) {
+    function pushTx(label, isPositive, betOrCost, deltaStars, isSleighWin = false) {
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       txHistory.unshift({ label, isPositive, betOrCost, deltaStars, timeStr });
       if (txHistory.length > 25) txHistory.length = 25;
       if (betOrCost > 0) totalRounds += 1;
       if (isPositive && betOrCost > 0) totalWins += 1;
+      if (isSleighWin) sleighWinsCount += 1;
       saveState();
       renderProfileAndTx();
+      renderAllQuests();
     }
 
     function renderProfileAndTx() {
@@ -2045,7 +2469,7 @@
     document.getElementById("simInviteBtn").onclick = () => {
       playSound("win");
       vibrateFeedback("win");
-      triggerPartyPopper();
+      triggerPartyPopper(false);
       partnersCount += 1;
       balance += 15;
       pushTx("🤝 Партнёрский бонус", true, 0, 15);
@@ -2096,7 +2520,7 @@
       });
     });
 
-    // Более реалистичный 3D Дед Мороз, олень (дыхание/пар, ушко, хвост) и сани с гирляндой
+    // 3D Дед Мороз, олень и сани
     function render3DSantaSleigh(ctx, cx, cy, scale, tiltRad, timeSec, swirlMode) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -2121,12 +2545,10 @@
       ctx.quadraticCurveTo(46, 5, 73, -9);
       ctx.stroke();
 
-      // Олень
       ctx.save();
       ctx.translate(82, -8);
       ctx.rotate(Math.sin(timeSec * 10) * 0.12);
 
-      // Хвост
       ctx.fillStyle = "#5c3317";
       ctx.beginPath();
       ctx.ellipse(-23, 0, 5.5, 3, -0.4 + Math.sin(timeSec * 9) * 0.25, 0, Math.PI * 2);
@@ -2174,7 +2596,6 @@
       ctx.arc(26, -22, 1.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Анимированное ушко
       ctx.save();
       ctx.translate(16, -24);
       ctx.rotate(-0.45 + Math.sin(timeSec * 7) * 0.16);
@@ -2192,7 +2613,6 @@
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Морозный пар изо рта/носа оленя
       const puffAlpha = 0.25 + 0.2 * Math.sin(timeSec * 5);
       ctx.fillStyle = `rgba(220, 248, 255, ${puffAlpha})`;
       ctx.beginPath();
@@ -2209,7 +2629,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Мешок подарков
       const bagGrad = ctx.createRadialGradient(-34, -14, 4, -30, -10, 26);
       bagGrad.addColorStop(0, "#ff7582");
       bagGrad.addColorStop(0.6, "#c92a2a");
@@ -2219,7 +2638,6 @@
       ctx.arc(-30, -10, 21, 0, Math.PI * 2);
       ctx.fill();
 
-      // Дед Мороз
       const coatGrad = ctx.createRadialGradient(-6, -12, 4, -4, -6, 28);
       coatGrad.addColorStop(0, "#ff5464");
       coatGrad.addColorStop(0.65, "#c9182b");
@@ -2300,7 +2718,6 @@
       ctx.arc(-19.5, -46, 4.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Сани
       const sleighBody = ctx.createLinearGradient(0, -8, 0, 22);
       sleighBody.addColorStop(0, "#eb3148");
       sleighBody.addColorStop(0.55, "#9c1123");
@@ -2320,7 +2737,6 @@
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // Мигающая гирлянда на санях
       const bulbColors = ["#ffd45e", "#35f59c", "#58ebff", "#ff66df"];
       for (let b = 0; b < 4; b++) {
         const bx = -32 + b * 16;
@@ -2536,6 +2952,7 @@
 
       isWheelSpinning = true;
       spinBtn.disabled = true;
+      playSound("launch");
       balance -= bet;
       pushTx(`🎡 Ставка в Колесе x${selectedMult.mult}`, false, bet, 0);
       const payout = Math.floor(bet * selectedMult.mult);
@@ -2579,9 +2996,10 @@
           ballPosDeg = targetDeg;
           drawWheel();
           if (isWin) {
-            playSound("win");
+            const bigWin = selectedMult.mult >= 3 || payout >= 100;
+            playSound(bigWin ? "firework" : "win");
             vibrateFeedback("win");
-            triggerPartyPopper();
+            triggerPartyPopper(bigWin);
             balance += payout;
             pushTx(`🎡 Выигрыш Колесо x${selectedMult.mult}`, true, 0, payout);
             pushLiveEvent(`🎡 ${tgUserName} выбил x${selectedMult.mult} в Колесе (+${payout} ⭐)`);
@@ -2604,7 +3022,7 @@
       wheelAnimId = requestAnimationFrame(stepAnim);
     };
 
-    // 2. Сани 3D
+    // 2. Сани 3D + Авто-вывод
     const sleighBetInput = document.getElementById("sleighBetInput");
     const sleighPayoutView = document.getElementById("sleighPayoutView");
     const sleighMultEl = document.getElementById("sleighMult");
@@ -2617,6 +3035,7 @@
     let sleighRunning = false;
     let sleighCurrentMult = 1.0;
     let sleighCrashAt = 1.5;
+    let sleighAutoTarget = null;
     let sleighActiveBet = 0;
     let sleighRaf = null;
     let sleighTrail = [];
@@ -2719,6 +3138,25 @@
       crashAnimTimer = requestAnimationFrame(frame);
     }
 
+    function finishSleighCashout(isAuto = false) {
+      if (sleighRaf) cancelAnimationFrame(sleighRaf);
+      sleighRunning = false;
+      const payout = Math.floor(sleighActiveBet * sleighCurrentMult);
+      const bigWin = sleighCurrentMult >= 3 || payout >= 100;
+      balance += payout;
+      pushTx(`🛷 ${isAuto ? "Автозабор" : "Выигрыш"} Сани ${sleighCurrentMult.toFixed(2)}x`, true, 0, payout, true);
+      pushLiveEvent(`🛷 ${tgUserName} забрал ${sleighCurrentMult.toFixed(2)}x в Санях 3D (+${payout} ⭐)`);
+      saveState();
+      sleighMultEl.className = "sleigh-mult";
+      sleighSubEl.textContent = isAuto ? `Автозабор на ${sleighCurrentMult.toFixed(2)}x!` : "Успешный забор!";
+      playSound(bigWin ? "firework" : "win");
+      vibrateFeedback("win");
+      triggerPartyPopper(bigWin);
+      sleighStatus.className = "status-banner win";
+      sleighStatus.textContent = `${isAuto ? "🤖 Автозабор сработал!" : "🎉 Успел!"} Забрано +${payout} ⭐ на ${sleighCurrentMult.toFixed(2)}x`;
+      refreshAllBalances();
+    }
+
     function updateSleighUI() {
       const bet = Math.max(1, getNumericBet(sleighBetInput));
       if (!sleighRunning) {
@@ -2742,10 +3180,12 @@
           sleighStatus.textContent = bet < 1 ? "Введи ставку от 1 ⭐" : "Не хватает звёзд!";
           return;
         }
+        playSound("launch");
         vibrateFeedback("click");
         balance -= bet;
         pushTx("🛷 Ставка · Сани 3D", false, bet, 0);
         sleighActiveBet = bet;
+        sleighAutoTarget = getAutoCashoutMult();
         sleighRunning = true;
         sleighCurrentMult = 1.0;
         sleighTrail = [];
@@ -2755,9 +3195,11 @@
         refreshAllBalances();
 
         sleighMultEl.className = "sleigh-mult running";
-        sleighSubEl.textContent = "Плавный полёт · жми Забрать!";
+        sleighSubEl.textContent = sleighAutoTarget ? `Автозабор: ${sleighAutoTarget.toFixed(2)}x` : "Полёт · жми Забрать!";
         sleighStatus.className = "status-banner";
-        sleighStatus.textContent = "Множитель идёт плавно — успей забрать до вихря!";
+        sleighStatus.textContent = sleighAutoTarget
+          ? `Сани летят — автозабор сработает на ${sleighAutoTarget.toFixed(2)}x`
+          : "Множитель идёт плавно — успей забрать до вихря!";
 
         const startT = performance.now();
         function flyFrame(now) {
@@ -2783,26 +3225,18 @@
             updateSleighUI();
             return;
           }
+
+          if (sleighAutoTarget !== null && sleighCurrentMult >= sleighAutoTarget) {
+            finishSleighCashout(true);
+            return;
+          }
+
           sleighRaf = requestAnimationFrame(flyFrame);
         }
         if (sleighRaf) cancelAnimationFrame(sleighRaf);
         sleighRaf = requestAnimationFrame(flyFrame);
       } else {
-        if (sleighRaf) cancelAnimationFrame(sleighRaf);
-        sleighRunning = false;
-        const payout = Math.floor(sleighActiveBet * sleighCurrentMult);
-        balance += payout;
-        pushTx(`🛷 Выигрыш Сани ${sleighCurrentMult.toFixed(2)}x`, true, 0, payout);
-        pushLiveEvent(`🛷 ${tgUserName} забрал ${sleighCurrentMult.toFixed(2)}x в Санях 3D (+${payout} ⭐)`);
-        saveState();
-        sleighMultEl.className = "sleigh-mult";
-        sleighSubEl.textContent = "Успешный забор!";
-        playSound("win");
-        vibrateFeedback("win");
-        triggerPartyPopper();
-        sleighStatus.className = "status-banner win";
-        sleighStatus.textContent = `🎉 Успел! Забрано +${payout} ⭐ на ${sleighCurrentMult.toFixed(2)}x`;
-        refreshAllBalances();
+        finishSleighCashout(false);
       }
     };
 
@@ -2862,6 +3296,7 @@
       }
 
       sacksLocked = true;
+      playSound("click");
       vibrateFeedback("click");
       balance -= bet;
       pushTx("🎅 Ставка · Мешки", false, bet, 0);
@@ -2889,12 +3324,13 @@
       const wonMult = pool[chosenIdx];
       const payout = Math.floor(bet * wonMult);
       if (payout >= bet) {
+        const bigWin = wonMult >= 3 || payout >= 100;
         balance += payout;
         pushTx(`🎅 Выигрыш Мешок x${wonMult}`, true, 0, payout);
         pushLiveEvent(`🎅 ${tgUserName} открыл мешок x${wonMult} (+${payout} ⭐)`);
-        playSound("win");
+        playSound(bigWin ? "firework" : "win");
         vibrateFeedback("win");
-        triggerPartyPopper();
+        triggerPartyPopper(bigWin);
         sacksStatus.className = "status-banner win";
         sacksStatus.textContent = `🎉 В мешке #${chosenIdx + 1} приз x${wonMult} (+${payout} ⭐)!`;
       } else {
@@ -3036,6 +3472,7 @@
           snowStatus.textContent = bet < 1 ? "Введи ставку от 1 ⭐" : "Не хватает звёзд!";
           return;
         }
+        playSound("launch");
         vibrateFeedback("click");
         balance -= bet;
         pushTx(`⛄ Ставка · Сугробы (${snowTrapsCount} лов.)`, false, bet, 0);
@@ -3054,15 +3491,16 @@
       } else if (snowOpened.length > 0) {
         const mult = getSnowMult();
         const payout = Math.floor(snowBet * mult);
+        const bigWin = mult >= 3 || payout >= 100;
         balance += payout;
         pushTx(`⛄ Выигрыш Сугробы ${mult.toFixed(2)}x`, true, 0, payout);
         pushLiveEvent(`⛄ ${tgUserName} забрал ${mult.toFixed(2)}x в Сугробах (+${payout} ⭐)`);
         snowActive = false;
         saveState();
         renderSnowGrid(true);
-        playSound("win");
+        playSound(bigWin ? "firework" : "win");
         vibrateFeedback("win");
-        triggerPartyPopper();
+        triggerPartyPopper(bigWin);
         snowStatus.className = "status-banner win";
         snowStatus.textContent = `🎉 Забрано +${payout} ⭐ (${mult.toFixed(2)}x)!`;
         refreshAllBalances();
@@ -3138,7 +3576,7 @@
       const reward = DAILY_REWARDS[claimedCount];
       playSound("win");
       vibrateFeedback("win");
-      triggerPartyPopper();
+      triggerPartyPopper(false);
       balance += reward.stars;
       pushTx(`🎁 Ежедневный дроп · День ${reward.day}`, true, 0, reward.stars);
       claimedCount += 1;
@@ -3167,6 +3605,7 @@
     renderSacks();
     renderSnowGrid(false);
     renderAllDaily();
+    renderAllQuests();
     renderProfileAndTx();
     renderAvatar();
     updateEggLabels();
