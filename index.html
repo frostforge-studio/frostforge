@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FROSTFORGE — Neon Stars Upgrader</title>
+  <title>FROSTFORGE — Зимние множители и дропы за звёзды</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-dark: #050d19;
-      --bg-card: rgba(10, 24, 44, 0.88);
-      --bg-card-2: rgba(16, 37, 66, 0.92);
-      --neon-ice: #48e5ff;
-      --neon-pink: #ff4fd8;
-      --neon-gold: #ffd257;
-      --neon-win: #35f59c;
-      --neon-lose: #8be6ff;
-      --text: #f3f9ff;
-      --muted: #8fb0cf;
-      --border: rgba(110, 215, 255, 0.22);
+      --bg-dark: #040c18;
+      --bg-card: rgba(9, 23, 43, 0.88);
+      --bg-card-2: rgba(15, 36, 65, 0.92);
+      --neon-ice: #5cecff;
+      --neon-aurora: #4df2c4;
+      --neon-pink: #ff57d8;
+      --neon-gold: #ffd45e;
+      --neon-win: #36f59d;
+      --neon-lose: #98ecff;
+      --text: #f4faff;
+      --muted: #93b5d4;
+      --border: rgba(125, 224, 255, 0.22);
     }
 
     * {
@@ -31,15 +32,41 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 79, 216, 0.14), transparent 38%),
-        radial-gradient(circle at 82% 14%, rgba(72, 229, 255, 0.16), transparent 40%),
-        radial-gradient(circle at 50% 0%, #13345c 0%, var(--bg-dark) 75%);
+        radial-gradient(ellipse at 20% 8%, rgba(77, 242, 196, 0.16), transparent 44%),
+        radial-gradient(ellipse at 80% 10%, rgba(92, 236, 255, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 0%, #143963 0%, var(--bg-dark) 76%);
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 26px 14px 40px;
+      padding: 26px 14px 44px;
       overflow-x: hidden;
       position: relative;
+    }
+
+    /* Северное сияние на фоне */
+    .aurora {
+      position: fixed;
+      top: -120px;
+      left: -15%;
+      width: 130%;
+      height: 300px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(77, 242, 196, 0.12) 25%,
+        rgba(92, 236, 255, 0.16) 50%,
+        rgba(255, 87, 216, 0.08) 75%,
+        transparent 100%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 7;
+      animation: auroraShift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translateX(-3%) skewX(-2deg); opacity: 0.7; }
+      100% { transform: translateX(3%) skewX(2deg); opacity: 1; }
     }
 
     /* Новогодняя гирлянда сверху */
@@ -64,7 +91,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: rgba(170, 225, 255, 0.22);
+      background: rgba(175, 228, 255, 0.24);
     }
 
     .bulb {
@@ -76,23 +103,23 @@
     }
 
     .bulb:nth-child(4n+1) {
-      background: #ff4fd8;
-      box-shadow: 0 0 11px #ff4fd8;
+      background: #ff57d8;
+      box-shadow: 0 0 11px #ff57d8;
       animation-delay: 0s;
     }
     .bulb:nth-child(4n+2) {
-      background: #ffd257;
-      box-shadow: 0 0 11px #ffd257;
+      background: #ffd45e;
+      box-shadow: 0 0 11px #ffd45e;
       animation-delay: 0.5s;
     }
     .bulb:nth-child(4n+3) {
-      background: #35f59c;
-      box-shadow: 0 0 11px #35f59c;
+      background: #36f59d;
+      box-shadow: 0 0 11px #36f59d;
       animation-delay: 1s;
     }
     .bulb:nth-child(4n) {
-      background: #48e5ff;
-      box-shadow: 0 0 11px #48e5ff;
+      background: #5cecff;
+      box-shadow: 0 0 11px #5cecff;
       animation-delay: 1.5s;
     }
 
@@ -101,7 +128,7 @@
       50% { opacity: 1; transform: scale(1.1); }
     }
 
-    /* Снежинки и хлопушка */
+    /* Снежинки и эффекты */
     #fxLayer {
       position: fixed;
       inset: 0;
@@ -112,15 +139,16 @@
 
     .snowflake {
       position: absolute;
-      top: -12px;
-      color: rgba(220, 246, 255, 0.7);
+      top: -14px;
+      color: rgba(225, 248, 255, 0.78);
+      text-shadow: 0 0 6px rgba(150, 235, 255, 0.45);
       animation: snowfall linear infinite;
     }
 
     @keyframes snowfall {
-      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-      15% { opacity: 0.85; }
-      100% { transform: translateY(105vh) translateX(16px); opacity: 0.1; }
+      0% { transform: translateY(-12px) translateX(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(106vh) translateX(22px); opacity: 0.12; }
     }
 
     .frost-overlay {
@@ -186,7 +214,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(72, 229, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 0 22px rgba(92, 236, 255, 0.1);
       backdrop-filter: blur(10px);
     }
 
@@ -195,7 +223,7 @@
       letter-spacing: 0.9px;
       font-size: 16px;
       color: var(--neon-ice);
-      text-shadow: 0 0 12px rgba(72, 229, 255, 0.45);
+      text-shadow: 0 0 12px rgba(92, 236, 255, 0.45);
     }
 
     .brand-sub {
@@ -211,19 +239,19 @@
     }
 
     .stars-badge {
-      background: rgba(255, 210, 87, 0.14);
-      border: 1px solid rgba(255, 210, 87, 0.45);
+      background: rgba(255, 212, 94, 0.14);
+      border: 1px solid rgba(255, 212, 94, 0.45);
       color: var(--neon-gold);
       font-weight: 800;
       font-size: 14px;
       padding: 7px 11px;
       border-radius: 12px;
-      box-shadow: 0 0 14px rgba(255, 210, 87, 0.16);
+      box-shadow: 0 0 14px rgba(255, 212, 94, 0.16);
       white-space: nowrap;
     }
 
     .demo-btn {
-      background: linear-gradient(135deg, #48e5ff, #2678ff);
+      background: linear-gradient(135deg, #5cecff, #2678ff);
       border: none;
       color: #fff;
       font-weight: 800;
@@ -231,7 +259,7 @@
       padding: 8px 10px;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(72, 229, 255, 0.3);
+      box-shadow: 0 0 14px rgba(92, 236, 255, 0.3);
     }
 
     .demo-btn:active {
@@ -243,8 +271,16 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 16px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(210, 245, 255, 0.12);
       backdrop-filter: blur(10px);
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .section-title {
@@ -252,7 +288,17 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--muted);
-      margin-bottom: 10px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .zero-note {
+      font-size: 11px;
+      color: var(--neon-ice);
+      background: rgba(92, 236, 255, 0.1);
+      border: 1px solid rgba(92, 236, 255, 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
       font-weight: 700;
     }
 
@@ -277,7 +323,7 @@
       border-left: 12px solid transparent;
       border-right: 12px solid transparent;
       border-top: 22px solid var(--neon-gold);
-      filter: drop-shadow(0 0 10px rgba(255, 210, 87, 0.75));
+      filter: drop-shadow(0 0 10px rgba(255, 212, 94, 0.75));
       z-index: 5;
     }
 
@@ -303,9 +349,9 @@
       width: 96px;
       height: 96px;
       border-radius: 50%;
-      background: radial-gradient(circle, #102542 0%, #071222 100%);
-      border: 2px solid rgba(72, 229, 255, 0.4);
-      box-shadow: 0 0 20px rgba(72, 229, 255, 0.25), inset 0 0 14px rgba(0, 0, 0, 0.7);
+      background: radial-gradient(circle, #102542 0%, #06101e 100%);
+      border: 2px solid rgba(92, 236, 255, 0.42);
+      box-shadow: 0 0 20px rgba(92, 236, 255, 0.25), inset 0 0 14px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -318,7 +364,7 @@
       font-size: 19px;
       font-weight: 900;
       color: var(--neon-win);
-      text-shadow: 0 0 12px rgba(53, 245, 156, 0.45);
+      text-shadow: 0 0 12px rgba(54, 245, 157, 0.45);
     }
 
     .chance-lbl {
@@ -346,8 +392,8 @@
 
     .mult-btn.active {
       border-color: var(--neon-ice);
-      background: rgba(72, 229, 255, 0.16);
-      box-shadow: 0 0 14px rgba(72, 229, 255, 0.32);
+      background: rgba(92, 236, 255, 0.16);
+      box-shadow: 0 0 14px rgba(92, 236, 255, 0.32);
     }
 
     .mult-val {
@@ -420,12 +466,12 @@
       padding: 14px;
       border: none;
       border-radius: 16px;
-      background: linear-gradient(135deg, #ffd257, #ff8f2b);
+      background: linear-gradient(135deg, #ffd45e, #ff8f2b);
       color: #161004;
       font-size: 15px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(255, 210, 87, 0.38);
+      box-shadow: 0 0 24px rgba(255, 212, 94, 0.38);
       transition: transform 0.12s ease;
     }
 
@@ -454,16 +500,84 @@
     }
 
     .status-banner.win {
-      background: rgba(53, 245, 156, 0.16);
+      background: rgba(54, 245, 157, 0.16);
       color: var(--neon-win);
-      border: 1px solid rgba(53, 245, 156, 0.42);
-      box-shadow: 0 0 16px rgba(53, 245, 156, 0.16);
+      border: 1px solid rgba(54, 245, 157, 0.42);
+      box-shadow: 0 0 16px rgba(54, 245, 157, 0.16);
     }
 
     .status-banner.lose {
-      background: rgba(139, 230, 255, 0.14);
+      background: rgba(152, 236, 255, 0.14);
       color: var(--neon-lose);
-      border: 1px solid rgba(139, 230, 255, 0.36);
+      border: 1px solid rgba(152, 236, 255, 0.36);
+    }
+
+    /* Ежедневные дропы на 7 дней */
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .day-slot {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 2px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .day-slot.claimed {
+      opacity: 0.55;
+      border-color: rgba(54, 245, 157, 0.35);
+    }
+
+    .day-slot.current {
+      border-color: var(--neon-gold);
+      box-shadow: 0 0 12px rgba(255, 212, 94, 0.28);
+      background: rgba(255, 212, 94, 0.12);
+    }
+
+    .day-num {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .day-stars {
+      font-size: 11px;
+      color: var(--neon-gold);
+      font-weight: 800;
+    }
+
+    .day-mark {
+      font-size: 10px;
+      color: var(--neon-win);
+      font-weight: 700;
+    }
+
+    .claim-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(77, 242, 196, 0.45);
+      background: linear-gradient(135deg, rgba(77, 242, 196, 0.22), rgba(92, 236, 255, 0.18));
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(77, 242, 196, 0.18);
+    }
+
+    .claim-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+      box-shadow: none;
     }
 
     .history-list {
@@ -502,6 +616,7 @@
   </style>
 </head>
 <body>
+  <div class="aurora"></div>
   <div class="garland" id="garland"></div>
   <div id="fxLayer"></div>
   <div class="frost-overlay" id="frostOverlay"></div>
@@ -509,8 +624,8 @@
   <div class="app">
     <div class="topbar">
       <div>
-        <div class="brand-title">FROSTFORGE ✦</div>
-        <div class="brand-sub" id="playerLabel">Неоновые множители за звёзды</div>
+        <div class="brand-title">FROSTFORGE ❄️</div>
+        <div class="brand-sub" id="playerLabel">Зимний апгрейдер за звёзды</div>
       </div>
       <div class="balance-box">
         <div class="stars-badge">⭐ <span id="balanceVal">150</span></div>
@@ -519,7 +634,10 @@
     </div>
 
     <div class="card">
-      <div class="section-title">Шкала шанса и множители</div>
+      <div class="section-row">
+        <div class="section-title">Шкала шанса и множители</div>
+        <div class="zero-note">0% снизу</div>
+      </div>
 
       <div class="wheel-stage" id="wheelStage">
         <div class="pointer"></div>
@@ -556,6 +674,15 @@
     </div>
 
     <div class="card">
+      <div class="section-row">
+        <div class="section-title">Ежедневный дроп · 7 дней</div>
+        <div class="zero-note" id="streakBadge">День 1 / 7</div>
+      </div>
+      <div class="daily-grid" id="dailyGrid"></div>
+      <button class="claim-btn" id="claimDailyBtn">Забрать дроп дня 1 (+5 ⭐)</button>
+    </div>
+
+    <div class="card">
       <div class="section-title">Последние крутки</div>
       <div class="history-list" id="historyList">
         <div class="empty-msg">Пока нет круток — сделай первый спин!</div>
@@ -574,7 +701,7 @@
       }
     }
 
-    // Гирлянда и снег
+    // Гирлянда и больше зимнего снега
     const garlandEl = document.getElementById("garland");
     for (let i = 0; i < 16; i++) {
       const b = document.createElement("div");
@@ -583,14 +710,14 @@
     }
 
     const fxLayer = document.getElementById("fxLayer");
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 28; i++) {
       const flake = document.createElement("div");
       flake.className = "snowflake";
-      flake.textContent = i % 2 === 0 ? "❄" : "•";
+      flake.textContent = i % 3 === 0 ? "❄" : i % 3 === 1 ? "✦" : "•";
       flake.style.left = `${Math.random() * 100}%`;
-      flake.style.fontSize = `${10 + Math.random() * 7}px`;
-      flake.style.animationDuration = `${7 + Math.random() * 8}s`;
-      flake.style.animationDelay = `${-Math.random() * 10}s`;
+      flake.style.fontSize = `${9 + Math.random() * 9}px`;
+      flake.style.animationDuration = `${6.5 + Math.random() * 8.5}s`;
+      flake.style.animationDelay = `${-Math.random() * 11}s`;
       fxLayer.appendChild(flake);
     }
 
@@ -598,7 +725,7 @@
     const wheelStage = document.getElementById("wheelStage");
 
     function triggerPartyPopper() {
-      const colors = ["#ffd257", "#35f59c", "#ff4fd8", "#48e5ff", "#ffffff"];
+      const colors = ["#ffd45e", "#36f59d", "#ff57d8", "#5cecff", "#ffffff"];
       for (let i = 0; i < 28; i++) {
         const piece = document.createElement("div");
         piece.className = "confetti-piece";
@@ -625,8 +752,8 @@
     const LOSE_PHRASES = [
       "Не повезло, в следующий раз точно зайдёт!",
       "Не повезло — мороз слегка прихватил ставку.",
-      "Не повезло, но не сдаёмся — крутим дальше!",
-      "Не повезло — попробуем поймать свой множитель?"
+      "Не повезло, но северное сияние ещё принесёт удачу!",
+      "Не повезло — попробуем крутануть ещё разок?"
     ];
 
     const MULTIPLIERS = [
@@ -637,11 +764,54 @@
       { mult: 10.0, chance: 8.5 }
     ];
 
-    let balance = 150;
+    // 7-дневный дроп звёзд
+    const DAILY_REWARDS = [
+      { day: 1, stars: 5 },
+      { day: 2, stars: 10 },
+      { day: 3, stars: 15 },
+      { day: 4, stars: 25 },
+      { day: 5, stars: 40 },
+      { day: 6, stars: 60 },
+      { day: 7, stars: 100 }
+    ];
+
+    const STORAGE_KEY = "frostforge_state_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          balance,
+          history,
+          claimedDays,
+          lastClaimDayKey
+        }));
+      } catch (_) {}
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    }
+
+    const saved = loadState();
+    let balance = saved && typeof saved.balance === "number" ? saved.balance : 150;
+    let history = saved && Array.isArray(saved.history) ? saved.history : [];
+    let claimedDays = saved && Array.isArray(saved.claimedDays) ? saved.claimedDays : [];
+    let lastClaimDayKey = saved && saved.lastClaimDayKey ? saved.lastClaimDayKey : null;
+
     let selected = MULTIPLIERS[0];
     let isSpinning = false;
-    let history = [];
-    let pointerAngle = 0; // угол стрелки по кругу (0 = верх)
+    let pointerAngle = 0; // 0 = 0% снизу (на 6 часах)
     let animFrameId = null;
 
     const balanceEl = document.getElementById("balanceVal");
@@ -654,6 +824,9 @@
     const spinBtn = document.getElementById("spinBtn");
     const statusBanner = document.getElementById("statusBanner");
     const historyList = document.getElementById("historyList");
+    const dailyGrid = document.getElementById("dailyGrid");
+    const claimDailyBtn = document.getElementById("claimDailyBtn");
+    const streakBadge = document.getElementById("streakBadge");
 
     let audioCtx = null;
     function getAudioCtx() {
@@ -710,7 +883,7 @@
       } catch (_) {}
     }
 
-    // Рисуем чёткое неоновое кольцо шанса на Canvas
+    // 0% находится снизу (+Math.PI / 2), от него по часовой стрелке растёт шкала шанса
     function drawWheel() {
       const size = canvas.width;
       const cx = size / 2;
@@ -720,21 +893,19 @@
 
       ctx.clearRect(0, 0, size, size);
 
-      // Внешнее неоновое свечение
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, outerR + 6, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(72, 229, 255, 0.28)";
+      ctx.strokeStyle = "rgba(92, 236, 255, 0.28)";
       ctx.lineWidth = 10;
       ctx.stroke();
       ctx.restore();
 
-      const startRad = -Math.PI / 2;
+      const startRad = Math.PI / 2; // 0% снизу
       const winFraction = selected.chance / 100;
       const winEndRad = startRad + winFraction * Math.PI * 2;
       const fullEndRad = startRad + Math.PI * 2;
 
-      // Тёмный сектор риска
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, winEndRad, fullEndRad);
       ctx.arc(cx, cy, innerR, fullEndRad, winEndRad, true);
@@ -742,18 +913,16 @@
       ctx.fillStyle = "rgba(18, 41, 74, 0.92)";
       ctx.fill();
 
-      // Неоново-зелёный сектор победы
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, startRad, winEndRad);
       ctx.arc(cx, cy, innerR, winEndRad, startRad, true);
       ctx.closePath();
-      ctx.fillStyle = "rgba(53, 245, 156, 0.88)";
-      ctx.shadowColor = "rgba(53, 245, 156, 0.65)";
+      ctx.fillStyle = "rgba(54, 245, 157, 0.88)";
+      ctx.shadowColor = "rgba(54, 245, 157, 0.65)";
       ctx.shadowBlur = 22;
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Тонкие деления по кругу (24 деления)
       for (let i = 0; i < 24; i++) {
         const a = startRad + (i / 24) * Math.PI * 2;
         const x1 = cx + Math.cos(a) * (innerR + 4);
@@ -768,7 +937,6 @@
         ctx.stroke();
       }
 
-      // Бегущий неоновый маркер по кольцу
       const markerRad = startRad + (pointerAngle / 360) * Math.PI * 2;
       const midR = (outerR + innerR) / 2;
       const mx = cx + Math.cos(markerRad) * midR;
@@ -777,11 +945,72 @@
       ctx.beginPath();
       ctx.arc(mx, my, 12, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#ffd257";
+      ctx.shadowColor = "#ffd45e";
       ctx.shadowBlur = 22;
       ctx.fill();
       ctx.shadowBlur = 0;
     }
+
+    function getNextDayIndex() {
+      if (claimedDays.length >= 7) {
+        // После 7-го дня цикл можно начать заново
+        return 0;
+      }
+      return claimedDays.length;
+    }
+
+    function renderDaily() {
+      if (claimedDays.length >= 7 && lastClaimDayKey !== getTodayKey()) {
+        claimedDays = [];
+        saveState();
+      }
+
+      const nextIdx = getNextDayIndex();
+      const nextReward = DAILY_REWARDS[nextIdx];
+      const alreadyClaimedToday = lastClaimDayKey === getTodayKey();
+
+      streakBadge.textContent = `День ${nextReward.day} / 7`;
+      dailyGrid.innerHTML = "";
+
+      DAILY_REWARDS.forEach((item, idx) => {
+        const isClaimed = claimedDays.includes(item.day);
+        const isCurrent = idx === nextIdx && !alreadyClaimedToday;
+        const slot = document.createElement("div");
+        slot.className = `day-slot ${isClaimed ? "claimed" : ""} ${isCurrent ? "current" : ""}`;
+        slot.innerHTML = `
+          <div class="day-num">Д${item.day}</div>
+          <div class="day-stars">+${item.stars}⭐</div>
+          <div class="day-mark">${isClaimed ? "✓" : isCurrent ? "•" : ""}</div>
+        `;
+        dailyGrid.appendChild(slot);
+      });
+
+      if (alreadyClaimedToday) {
+        claimDailyBtn.disabled = true;
+        claimDailyBtn.textContent = "Дроп на сегодня уже забран ✓";
+      } else {
+        claimDailyBtn.disabled = false;
+        claimDailyBtn.textContent = `Забрать дроп дня ${nextReward.day} (+${nextReward.stars} ⭐)`;
+      }
+    }
+
+    claimDailyBtn.onclick = () => {
+      if (lastClaimDayKey === getTodayKey()) return;
+      const nextIdx = getNextDayIndex();
+      const reward = DAILY_REWARDS[nextIdx];
+      playSound("win");
+      triggerPartyPopper();
+      balance += reward.stars;
+      if (!claimedDays.includes(reward.day)) {
+        claimedDays.push(reward.day);
+      }
+      lastClaimDayKey = getTodayKey();
+      saveState();
+      updateUI();
+      renderDaily();
+      statusBanner.className = "status-banner win";
+      statusBanner.textContent = `🎁 День ${reward.day}: получено +${reward.stars} ⭐!`;
+    };
 
     function updateUI() {
       const bet = Math.max(1, Math.floor(Number(betInput.value) || 0));
@@ -839,6 +1068,7 @@
     document.getElementById("addStarsBtn").onclick = () => {
       playSound("click");
       balance += 100;
+      saveState();
       updateUI();
       statusBanner.className = "status-banner";
       statusBanner.textContent = "Начислено +100 ⭐ для теста";
@@ -882,7 +1112,7 @@
       }
       if (bet > balance) {
         statusBanner.className = "status-banner lose";
-        statusBanner.textContent = "Не хватает звёзд! Нажми +100 ⭐ сверху";
+        statusBanner.textContent = "Не хватает звёзд! Нажми +100 ⭐ сверху или забери дроп дня";
         return;
       }
 
@@ -890,6 +1120,7 @@
       spinBtn.disabled = true;
       balance -= bet;
       const payout = Math.floor(bet * selected.mult);
+      saveState();
       updateUI();
 
       const winDegSpan = (selected.chance / 100) * 360;
@@ -944,6 +1175,7 @@
             statusBanner.className = "status-banner lose";
             statusBanner.textContent = `❄ ${phrase}`;
           }
+          saveState();
           renderHistory();
           isSpinning = false;
           spinBtn.disabled = false;
@@ -956,6 +1188,7 @@
     };
 
     renderMults();
+    renderDaily();
     renderHistory();
     updateUI();
   </script>
