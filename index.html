@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FROSTFORGE — 2026 Winter HUD</title>
+  <title>FROSTFORGE — Winter Club 2026</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg-dark: #040b16;
-      --bg-card: rgba(10, 24, 46, 0.84);
-      --bg-card-2: rgba(16, 38, 70, 0.88);
+      --bg-card: rgba(10, 24, 46, 0.86);
+      --bg-card-2: rgba(16, 38, 70, 0.9);
       --neon-ice: #58ebff;
       --neon-aurora: #46f2c2;
       --neon-pink: #ff58d6;
@@ -38,7 +38,7 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 26px 14px 46px;
+      padding: 44px 14px 86px;
       overflow-x: hidden;
       position: relative;
     }
@@ -69,47 +69,36 @@
       100% { transform: translateX(3%) skewX(2deg); opacity: 1; }
     }
 
-    /* Новогодняя гирлянда */
-    .garland {
+    /* Реалистичная гирлянда сверху */
+    .garland-wrap {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 24px;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
+      height: 46px;
       pointer-events: none;
-      z-index: 10;
-      padding: 0 8px;
+      z-index: 15;
+      overflow: hidden;
     }
 
-    .garland::before {
-      content: "";
-      position: absolute;
-      top: 4px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: rgba(175, 228, 255, 0.24);
+    .garland-svg {
+      width: 100%;
+      height: 46px;
+      display: block;
     }
 
-    .bulb {
-      width: 9px;
-      height: 13px;
-      border-radius: 50% 50% 45% 45%;
-      margin-top: 4px;
-      animation: twinkle 2.1s infinite ease-in-out;
+    .lamp-glow {
+      animation: lampPulse 2.6s ease-in-out infinite;
     }
 
-    .bulb:nth-child(4n+1) { background: #ff58d6; box-shadow: 0 0 11px #ff58d6; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ffd45e; box-shadow: 0 0 11px #ffd45e; animation-delay: 0.5s; }
-    .bulb:nth-child(4n+3) { background: #35f59c; box-shadow: 0 0 11px #35f59c; animation-delay: 1s; }
-    .bulb:nth-child(4n)   { background: #58ebff; box-shadow: 0 0 11px #58ebff; animation-delay: 1.5s; }
+    .lamp-glow.d1 { animation-delay: 0s; }
+    .lamp-glow.d2 { animation-delay: 0.65s; }
+    .lamp-glow.d3 { animation-delay: 1.3s; }
+    .lamp-glow.d4 { animation-delay: 1.95s; }
 
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.94); }
-      50% { opacity: 1; transform: scale(1.1); }
+    @keyframes lampPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
     }
 
     #fxLayer {
@@ -138,7 +127,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 12;
+      z-index: 16;
       opacity: 0;
       background:
         radial-gradient(circle at center, transparent 46%, rgba(120, 225, 255, 0.16) 76%, rgba(165, 240, 255, 0.45) 100%);
@@ -164,7 +153,7 @@
       height: 12px;
       border-radius: 2px;
       pointer-events: none;
-      z-index: 13;
+      z-index: 17;
       animation: popperBurst 0.95s cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
     }
 
@@ -183,12 +172,12 @@
       z-index: 11;
     }
 
-    /* Современный HUD 2026 */
+    /* Верхний HUD */
     .hud-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, rgba(13, 32, 60, 0.9), rgba(8, 19, 37, 0.92));
+      background: linear-gradient(135deg, rgba(13, 32, 60, 0.92), rgba(8, 19, 37, 0.94));
       border: 1px solid rgba(115, 225, 255, 0.26);
       border-radius: 18px;
       padding: 11px 14px;
@@ -240,11 +229,124 @@
       box-shadow: 0 0 16px rgba(88, 235, 255, 0.32);
     }
 
+    /* Экраны (Главное меню / Игры / Дроп) */
+    .screen-view { display: none; flex-direction: column; gap: 12px; }
+    .screen-view.active { display: flex; }
+
+    /* Главное меню — Hero баннер с 3D Дедом Морозом */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 42, 78, 0.92), rgba(7, 18, 36, 0.95));
+      border: 1px solid rgba(115, 225, 255, 0.3);
+      border-radius: 22px;
+      padding: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--neon-aurora);
+      background: rgba(70, 242, 194, 0.14);
+      border: 1px solid rgba(70, 242, 194, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0 0 6px;
+    }
+
+    .hero-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    #santaHeroCanvas {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 45%, rgba(88, 235, 255, 0.18), rgba(6, 16, 32, 0.6));
+      border: 1px solid rgba(125, 224, 255, 0.22);
+    }
+
+    .menu-games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .menu-game-tile {
+      background: linear-gradient(160deg, rgba(16, 38, 70, 0.92), rgba(9, 22, 42, 0.94));
+      border: 1px solid rgba(125, 224, 255, 0.24);
+      border-radius: 18px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: 0.16s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-game-tile:active {
+      transform: scale(0.97);
+      border-color: var(--neon-ice);
+    }
+
+    .mg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mg-icon {
+      font-size: 24px;
+    }
+
+    .mg-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--neon-gold);
+      background: rgba(255, 212, 94, 0.14);
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    .mg-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mg-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Переключатель игр внутри экрана «Игры» */
     .game-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      background: rgba(9, 22, 42, 0.86);
+      background: rgba(9, 22, 42, 0.88);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 6px;
@@ -315,7 +417,6 @@
       font-weight: 700;
     }
 
-    /* Мини-HUD телеметрии внутри игры */
     .telemetry-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -441,7 +542,6 @@
       background: rgba(53, 245, 156, 0.16);
       color: var(--neon-win);
       border: 1px solid rgba(53, 245, 156, 0.42);
-      box-shadow: 0 0 16px rgba(53, 245, 156, 0.16);
     }
 
     .status-banner.lose {
@@ -450,7 +550,7 @@
       border: 1px solid rgba(152, 236, 255, 0.36);
     }
 
-    /* 1. Колесо (шкала в правую сторону от низа) */
+    /* 1. Колесо */
     .wheel-stage {
       position: relative;
       width: 242px;
@@ -507,16 +607,8 @@
       pointer-events: none;
     }
 
-    .chance-num {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--neon-win);
-    }
-
-    .chance-lbl {
-      font-size: 10px;
-      color: var(--muted);
-    }
+    .chance-num { font-size: 19px; font-weight: 900; color: var(--neon-win); }
+    .chance-lbl { font-size: 10px; color: var(--muted); }
 
     .mult-grid {
       display: grid;
@@ -543,16 +635,16 @@
     .mult-val { font-weight: 800; font-size: 14px; color: var(--neon-gold); }
     .mult-chance { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    /* 2. Сани Деда Мороза (в духе «Самолётика» с Canvas-траекторией) */
+    /* 2. Арена 3D Деда Мороза в санях */
     .sleigh-arena {
       position: relative;
-      height: 196px;
+      height: 214px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #06152b 0%, #0c274d 72%, #133968 100%);
+      background: linear-gradient(180deg, #051226 0%, #0b2447 68%, #133968 100%);
       border: 1px solid rgba(115, 225, 255, 0.28);
       overflow: hidden;
       margin-bottom: 12px;
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.5);
     }
 
     #sleighCanvas {
@@ -684,7 +776,7 @@
     }
     .snow-tile span { font-size: 11px; margin-top: 2px; }
 
-    /* Ежедневные дропы */
+    /* Ежедневные дропы (24ч) */
     .daily-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -717,17 +809,17 @@
 
     .claim-btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 13px;
       border: 1px solid rgba(70, 242, 194, 0.45);
-      background: linear-gradient(135deg, rgba(70, 242, 194, 0.22), rgba(88, 235, 255, 0.18));
+      background: linear-gradient(135deg, rgba(70, 242, 194, 0.24), rgba(88, 235, 255, 0.18));
       color: var(--text);
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
     }
 
-    .claim-btn:disabled { opacity: 0.5; cursor: default; }
+    .claim-btn:disabled { opacity: 0.58; cursor: default; }
 
     .history-list { display: flex; flex-direction: column; gap: 7px; }
     .hist-item {
@@ -743,11 +835,85 @@
     .hist-win { color: var(--neon-win); font-weight: 700; }
     .hist-lose { color: var(--neon-lose); font-weight: 700; }
     .empty-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 8px 0; }
+
+    /* Нижнее главное меню навигации */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 460px;
+      background: rgba(8, 20, 38, 0.94);
+      border: 1px solid rgba(115, 225, 255, 0.28);
+      border-radius: 18px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn .nav-ico { font-size: 17px; }
+
+    .nav-btn.active {
+      background: rgba(88, 235, 255, 0.16);
+      border-color: rgba(88, 235, 255, 0.42);
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
   <div class="aurora"></div>
-  <div class="garland" id="garland"></div>
+
+  <!-- Реалистичная гирлянда с провисающим проводом и лампочками -->
+  <div class="garland-wrap">
+    <svg class="garland-svg" viewBox="0 0 460 46" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="gPink" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="35%" stop-color="#ff66df" />
+          <stop offset="100%" stop-color="rgba(255, 88, 214, 0)" />
+        </radialGradient>
+        <radialGradient id="gGold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="35%" stop-color="#ffd55e" />
+          <stop offset="100%" stop-color="rgba(255, 212, 94, 0)" />
+        </radialGradient>
+        <radialGradient id="gMint" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="35%" stop-color="#35f59c" />
+          <stop offset="100%" stop-color="rgba(53, 245, 156, 0)" />
+        </radialGradient>
+        <radialGradient id="gIce" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="35%" stop-color="#58ebff" />
+          <stop offset="100%" stop-color="rgba(88, 235, 255, 0)" />
+        </radialGradient>
+      </defs>
+      <!-- Провод гирлянды -->
+      <path d="M0,4 Q76,22 153,6 Q230,22 306,6 Q383,22 460,4" fill="none" stroke="#1b3554" stroke-width="2.2" />
+      <g id="garlandLamps"></g>
+    </svg>
+  </div>
+
   <div id="fxLayer"></div>
   <div class="frost-overlay" id="frostOverlay"></div>
 
@@ -755,7 +921,7 @@
     <div class="hud-bar">
       <div>
         <div class="brand-title">FROSTFORGE // 2026</div>
-        <div class="brand-sub" id="playerLabel">Winter HUD · Звёздный клуб</div>
+        <div class="brand-sub" id="playerLabel">Winter Club · Звёзды</div>
       </div>
       <div class="balance-box">
         <div class="stars-badge">⭐ <span id="balanceVal">150</span></div>
@@ -763,206 +929,288 @@
       </div>
     </div>
 
-    <div class="game-tabs">
-      <button class="tab-btn active" data-tab="wheel">
-        <span class="tab-ico">🎡</span>
-        <span>Колесо</span>
-      </button>
-      <button class="tab-btn" data-tab="sleigh">
-        <span class="tab-ico">🛷</span>
-        <span>Сани</span>
-      </button>
-      <button class="tab-btn" data-tab="sacks">
-        <span class="tab-ico">🎅</span>
-        <span>Мешки</span>
-      </button>
-      <button class="tab-btn" data-tab="snow">
-        <span class="tab-ico">⛄</span>
-        <span>Сугробы</span>
-      </button>
-    </div>
+    <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
+    <div class="screen-view active" id="screen-home">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-badge">Сезон 2026 · Зимний клуб</div>
+            <h1 class="hero-title">Выбирай режим и умножай ⭐</h1>
+            <p class="hero-desc">Колесо шансов, полёт 3D Деда Мороза в санях, мешки подарков и сугробы.</p>
+            <button class="primary-btn" style="padding: 11px 14px; font-size: 13px;" id="goGamesBtn">ИГРАТЬ СЕЙЧАС</button>
+          </div>
+          <canvas id="santaHeroCanvas" width="264" height="264"></canvas>
+        </div>
+      </div>
 
-    <!-- 1. КОЛЕСО (ШКАЛА В ПРАВУЮ СТОРОНУ ОТ НИЗА) -->
-    <div class="game-panel active" id="panel-wheel">
+      <div class="menu-games-grid">
+        <div class="menu-game-tile" data-open-game="wheel">
+          <div class="mg-head">
+            <span class="mg-icon">🎡</span>
+            <span class="mg-tag">до x10</span>
+          </div>
+          <div class="mg-name">Колесо шансов</div>
+          <div class="mg-sub">0% снизу · шарик по кругу</div>
+        </div>
+
+        <div class="menu-game-tile" data-open-game="sleigh">
+          <div class="mg-head">
+            <span class="mg-icon">🛷</span>
+            <span class="mg-tag">3D Полёт</span>
+          </div>
+          <div class="mg-name">Сани Мороза</div>
+          <div class="mg-sub">Успей забрать до метели</div>
+        </div>
+
+        <div class="menu-game-tile" data-open-game="sacks">
+          <div class="mg-head">
+            <span class="mg-icon">🎅</span>
+            <span class="mg-tag">4 мешка</span>
+          </div>
+          <div class="mg-name">Мешки подарков</div>
+          <div class="mg-sub">Открой мешок на x3</div>
+        </div>
+
+        <div class="menu-game-tile" data-open-game="snow">
+          <div class="mg-head">
+            <span class="mg-icon">⛄</span>
+            <span class="mg-tag">3×3 поле</span>
+          </div>
+          <div class="mg-name">Сугробы</div>
+          <div class="mg-sub">Ищи звёзды без ловушек</div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="section-row">
-          <div class="section-title">HUD Колеса</div>
-          <div class="pill-note">0% снизу → вправо</div>
+          <div class="section-title">Ежедневный дроп · каждые 24ч</div>
+          <div class="pill-note" id="streakBadgeHome">День 1 / 7</div>
         </div>
-
-        <div class="telemetry-strip">
-          <div class="tele-box">
-            <div class="tele-lbl">Множитель</div>
-            <div class="tele-val gold" id="hudWheelMult">x1.5</div>
-          </div>
-          <div class="tele-box">
-            <div class="tele-lbl">Шанс</div>
-            <div class="tele-val win" id="hudWheelChance">65%</div>
-          </div>
-          <div class="tele-box">
-            <div class="tele-lbl">Куш</div>
-            <div class="tele-val" id="hudWheelPayout">30 ⭐</div>
-          </div>
-        </div>
-
-        <div class="wheel-stage" id="wheelStage">
-          <div class="pointer"></div>
-          <canvas id="wheelCanvas" width="484" height="484"></canvas>
-          <div class="wheel-hud">
-            <div class="chance-num" id="chanceText">65%</div>
-            <div class="chance-lbl">ШАНС</div>
-          </div>
-        </div>
-
-        <div class="mult-grid" id="multGrid"></div>
-
-        <div class="bet-top">
-          <div class="input-box">
-            <label for="betInput">Ставка (⭐)</label>
-            <input type="number" id="betInput" min="1" max="100000" value="20" />
-          </div>
-          <div class="input-box">
-            <label>Выигрыш (⭐)</label>
-            <input type="text" id="payoutView" value="30 ⭐" readonly />
-          </div>
-        </div>
-
-        <div class="quick-bets" data-target="betInput">
-          <button class="q-btn" data-add="10">+10</button>
-          <button class="q-btn" data-add="25">+25</button>
-          <button class="q-btn" data-add="50">+50</button>
-          <button class="q-btn" data-set="100">100</button>
-          <button class="q-btn" data-all="1">ВСЁ</button>
-        </div>
-
-        <button class="primary-btn" id="spinBtn">КРУТИТЬ x1.5 ЗА 20 ⭐</button>
-        <div class="status-banner" id="wheelStatus">0% внизу — шкала шанса идёт вправо. Выбирай множитель и крути!</div>
+        <div class="daily-grid" id="dailyGridHome"></div>
+        <button class="claim-btn" id="claimDailyBtnHome">Забрать дроп дня 1 (+5 ⭐)</button>
       </div>
     </div>
 
-    <!-- 2. САНИ ДЕДА МОРОЗА (В ДУХЕ САМОЛЁТИКА) -->
-    <div class="game-panel" id="panel-sleigh">
+    <!-- ЭКРАН 2: ИГРЫ -->
+    <div class="screen-view" id="screen-games">
+      <div class="game-tabs">
+        <button class="tab-btn active" data-tab="wheel">
+          <span class="tab-ico">🎡</span>
+          <span>Колесо</span>
+        </button>
+        <button class="tab-btn" data-tab="sleigh">
+          <span class="tab-ico">🛷</span>
+          <span>Сани 3D</span>
+        </button>
+        <button class="tab-btn" data-tab="sacks">
+          <span class="tab-ico">🎅</span>
+          <span>Мешки</span>
+        </button>
+        <button class="tab-btn" data-tab="snow">
+          <span class="tab-ico">⛄</span>
+          <span>Сугробы</span>
+        </button>
+      </div>
+
+      <!-- 1. КОЛЕСО -->
+      <div class="game-panel active" id="panel-wheel">
+        <div class="card">
+          <div class="section-row">
+            <div class="section-title">HUD Колеса</div>
+            <div class="pill-note">0% снизу → вправо</div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-box">
+              <div class="tele-lbl">Множитель</div>
+              <div class="tele-val gold" id="hudWheelMult">x1.5</div>
+            </div>
+            <div class="tele-box">
+              <div class="tele-lbl">Шанс</div>
+              <div class="tele-val win" id="hudWheelChance">65%</div>
+            </div>
+            <div class="tele-box">
+              <div class="tele-lbl">Куш</div>
+              <div class="tele-val" id="hudWheelPayout">30 ⭐</div>
+            </div>
+          </div>
+
+          <div class="wheel-stage" id="wheelStage">
+            <div class="pointer"></div>
+            <canvas id="wheelCanvas" width="484" height="484"></canvas>
+            <div class="wheel-hud">
+              <div class="chance-num" id="chanceText">65%</div>
+              <div class="chance-lbl">ШАНС</div>
+            </div>
+          </div>
+
+          <div class="mult-grid" id="multGrid"></div>
+
+          <div class="bet-top">
+            <div class="input-box">
+              <label for="betInput">Ставка (⭐)</label>
+              <input type="number" id="betInput" min="1" max="100000" value="20" />
+            </div>
+            <div class="input-box">
+              <label>Выигрыш (⭐)</label>
+              <input type="text" id="payoutView" value="30 ⭐" readonly />
+            </div>
+          </div>
+
+          <div class="quick-bets" data-target="betInput">
+            <button class="q-btn" data-add="10">+10</button>
+            <button class="q-btn" data-add="25">+25</button>
+            <button class="q-btn" data-add="50">+50</button>
+            <button class="q-btn" data-set="100">100</button>
+            <button class="q-btn" data-all="1">ВСЁ</button>
+          </div>
+
+          <button class="primary-btn" id="spinBtn">КРУТИТЬ x1.5 ЗА 20 ⭐</button>
+          <div class="status-banner" id="wheelStatus">Выбирай множитель и запускай шарик!</div>
+        </div>
+      </div>
+
+      <!-- 2. САНИ 3D ДЕДА МОРОЗА -->
+      <div class="game-panel" id="panel-sleigh">
+        <div class="card">
+          <div class="section-row">
+            <div class="section-title">3D Дед Мороз · Полёт</div>
+            <div class="pill-note">Режим полёта</div>
+          </div>
+
+          <div class="sleigh-arena">
+            <canvas id="sleighCanvas" width="840" height="428"></canvas>
+            <div class="sleigh-hud-overlay">
+              <div class="sleigh-mult" id="sleighMult">1.00x</div>
+              <div class="sleigh-sub" id="sleighSub">Готов к взлёту</div>
+            </div>
+          </div>
+
+          <div class="bet-top">
+            <div class="input-box">
+              <label for="sleighBetInput">Ставка (⭐)</label>
+              <input type="number" id="sleighBetInput" min="1" max="100000" value="20" />
+            </div>
+            <div class="input-box">
+              <label>Забрать сейчас (⭐)</label>
+              <input type="text" id="sleighPayoutView" value="20 ⭐" readonly />
+            </div>
+          </div>
+
+          <div class="quick-bets" data-target="sleighBetInput">
+            <button class="q-btn" data-add="10">+10</button>
+            <button class="q-btn" data-add="25">+25</button>
+            <button class="q-btn" data-add="50">+50</button>
+            <button class="q-btn" data-set="100">100</button>
+            <button class="q-btn" data-all="1">ВСЁ</button>
+          </div>
+
+          <button class="primary-btn" id="sleighBtn">ЗАПУСТИТЬ САНИ ЗА 20 ⭐</button>
+          <div class="status-banner" id="sleighStatus">Запусти 3D сани Деда Мороза и забери ⭐ до метели!</div>
+        </div>
+      </div>
+
+      <!-- 3. МЕШКИ -->
+      <div class="game-panel" id="panel-sacks">
+        <div class="card">
+          <div class="section-row">
+            <div class="section-title">Мешки Деда Мороза</div>
+            <div class="pill-note">x3 · x1.5 · x0.5 · ❄</div>
+          </div>
+
+          <div class="sacks-grid" id="sacksGrid"></div>
+
+          <div class="bet-top">
+            <div class="input-box">
+              <label for="sacksBetInput">Ставка на мешок (⭐)</label>
+              <input type="number" id="sacksBetInput" min="1" max="100000" value="20" />
+            </div>
+            <div class="input-box">
+              <label>Макс. куш (⭐)</label>
+              <input type="text" id="sacksMaxView" value="60 ⭐" readonly />
+            </div>
+          </div>
+
+          <div class="quick-bets" data-target="sacksBetInput">
+            <button class="q-btn" data-add="10">+10</button>
+            <button class="q-btn" data-add="25">+25</button>
+            <button class="q-btn" data-add="50">+50</button>
+            <button class="q-btn" data-set="100">100</button>
+            <button class="q-btn" data-all="1">ВСЁ</button>
+          </div>
+
+          <div class="status-banner" id="sacksStatus">Выбери один из 4 праздничных мешков Деда Мороза!</div>
+        </div>
+      </div>
+
+      <!-- 4. СУГРОБЫ -->
+      <div class="game-panel" id="panel-snow">
+        <div class="card">
+          <div class="section-row">
+            <div class="section-title">Сугробы · Поиск звёзд</div>
+            <div class="pill-note" id="snowMultBadge">Множитель: 1.00x</div>
+          </div>
+
+          <div class="mines-difficulty" id="minesDiffRow">
+            <button class="diff-btn active" data-traps="1">1 ловушка</button>
+            <button class="diff-btn" data-traps="2">2 ловушки</button>
+            <button class="diff-btn" data-traps="3">3 ловушки</button>
+          </div>
+
+          <div class="snow-grid" id="snowGrid"></div>
+
+          <div class="bet-top">
+            <div class="input-box">
+              <label for="snowBetInput">Ставка (⭐)</label>
+              <input type="number" id="snowBetInput" min="1" max="100000" value="20" />
+            </div>
+            <div class="input-box">
+              <label>Можно забрать (⭐)</label>
+              <input type="text" id="snowPayoutView" value="0 ⭐" readonly />
+            </div>
+          </div>
+
+          <button class="primary-btn" id="snowActionBtn">НАЧАТЬ ИГРУ ЗА 20 ⭐</button>
+          <div class="status-banner" id="snowStatus">Открывай сугробы — множитель растёт после каждого безопасного хода</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 3: ДРОП И ИСТОРИЯ -->
+    <div class="screen-view" id="screen-rewards">
       <div class="card">
         <div class="section-row">
-          <div class="section-title">Сани · Полёт над лесом</div>
-          <div class="pill-note">Режим полёта</div>
+          <div class="section-title">Ежедневный дроп · 24 часа</div>
+          <div class="pill-note" id="streakBadgeTab">День 1 / 7</div>
         </div>
-
-        <div class="sleigh-arena">
-          <canvas id="sleighCanvas" width="840" height="392"></canvas>
-          <div class="sleigh-hud-overlay">
-            <div class="sleigh-mult" id="sleighMult">1.00x</div>
-            <div class="sleigh-sub" id="sleighSub">Ожидание запуска</div>
-          </div>
-        </div>
-
-        <div class="bet-top">
-          <div class="input-box">
-            <label for="sleighBetInput">Ставка (⭐)</label>
-            <input type="number" id="sleighBetInput" min="1" max="100000" value="20" />
-          </div>
-          <div class="input-box">
-            <label>Забрать сейчас (⭐)</label>
-            <input type="text" id="sleighPayoutView" value="20 ⭐" readonly />
-          </div>
-        </div>
-
-        <div class="quick-bets" data-target="sleighBetInput">
-          <button class="q-btn" data-add="10">+10</button>
-          <button class="q-btn" data-add="25">+25</button>
-          <button class="q-btn" data-add="50">+50</button>
-          <button class="q-btn" data-set="100">100</button>
-          <button class="q-btn" data-all="1">ВСЁ</button>
-        </div>
-
-        <button class="primary-btn" id="sleighBtn">ЗАПУСТИТЬ САНИ ЗА 20 ⭐</button>
-        <div class="status-banner" id="sleighStatus">Сани взлетают по дуге — жми «Забрать» до того, как накроет метель!</div>
+        <div class="daily-grid" id="dailyGridTab"></div>
+        <button class="claim-btn" id="claimDailyBtnTab">Забрать дроп дня 1 (+5 ⭐)</button>
       </div>
-    </div>
 
-    <!-- 3. МЕШКИ ДЕДА МОРОЗА -->
-    <div class="game-panel" id="panel-sacks">
       <div class="card">
-        <div class="section-row">
-          <div class="section-title">Мешки Деда Мороза</div>
-          <div class="pill-note">x3 · x1.5 · x0.5 · ❄</div>
+        <div class="section-title" style="margin-bottom: 10px;">Последние раунды</div>
+        <div class="history-list" id="historyList">
+          <div class="empty-msg">Пока нет сыгранных раундов!</div>
         </div>
-
-        <div class="sacks-grid" id="sacksGrid"></div>
-
-        <div class="bet-top">
-          <div class="input-box">
-            <label for="sacksBetInput">Ставка на мешок (⭐)</label>
-            <input type="number" id="sacksBetInput" min="1" max="100000" value="20" />
-          </div>
-          <div class="input-box">
-            <label>Макс. куш (⭐)</label>
-            <input type="text" id="sacksMaxView" value="60 ⭐" readonly />
-          </div>
-        </div>
-
-        <div class="quick-bets" data-target="sacksBetInput">
-          <button class="q-btn" data-add="10">+10</button>
-          <button class="q-btn" data-add="25">+25</button>
-          <button class="q-btn" data-add="50">+50</button>
-          <button class="q-btn" data-set="100">100</button>
-          <button class="q-btn" data-all="1">ВСЁ</button>
-        </div>
-
-        <div class="status-banner" id="sacksStatus">Выбери один из 4 праздничных мешков Деда Мороза!</div>
-      </div>
-    </div>
-
-    <!-- 4. СУГРОБЫ -->
-    <div class="game-panel" id="panel-snow">
-      <div class="card">
-        <div class="section-row">
-          <div class="section-title">Сугробы · Поиск звёзд</div>
-          <div class="pill-note" id="snowMultBadge">Множитель: 1.00x</div>
-        </div>
-
-        <div class="mines-difficulty" id="minesDiffRow">
-          <button class="diff-btn active" data-traps="1">1 ловушка</button>
-          <button class="diff-btn" data-traps="2">2 ловушки</button>
-          <button class="diff-btn" data-traps="3">3 ловушки</button>
-        </div>
-
-        <div class="snow-grid" id="snowGrid"></div>
-
-        <div class="bet-top">
-          <div class="input-box">
-            <label for="snowBetInput">Ставка (⭐)</label>
-            <input type="number" id="snowBetInput" min="1" max="100000" value="20" />
-          </div>
-          <div class="input-box">
-            <label>Можно забрать (⭐)</label>
-            <input type="text" id="snowPayoutView" value="0 ⭐" readonly />
-          </div>
-        </div>
-
-        <button class="primary-btn" id="snowActionBtn">НАЧАТЬ ИГРУ ЗА 20 ⭐</button>
-        <div class="status-banner" id="snowStatus">Открывай сугробы — множитель растёт после каждого безопасного хода</div>
-      </div>
-    </div>
-
-    <!-- ЕЖЕДНЕВНЫЙ ДРОП -->
-    <div class="card">
-      <div class="section-row">
-        <div class="section-title">Ежедневный дроп · 7 дней</div>
-        <div class="pill-note" id="streakBadge">День 1 / 7</div>
-      </div>
-      <div class="daily-grid" id="dailyGrid"></div>
-      <button class="claim-btn" id="claimDailyBtn">Забрать дроп дня 1 (+5 ⭐)</button>
-    </div>
-
-    <!-- ИСТОРИЯ -->
-    <div class="card">
-      <div class="section-title">Последние раунды</div>
-      <div class="history-list" id="historyList">
-        <div class="empty-msg">Пока нет сыгранных раундов!</div>
       </div>
     </div>
   </div>
+
+  <!-- Нижнее главное меню -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-screen="home">
+      <span class="nav-ico">🏠</span>
+      <span>Главная</span>
+    </button>
+    <button class="nav-btn" data-screen="games">
+      <span class="nav-ico">🎮</span>
+      <span>Игры</span>
+    </button>
+    <button class="nav-btn" data-screen="rewards">
+      <span class="nav-ico">🎁</span>
+      <span>Дроп 24ч</span>
+    </button>
+  </nav>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -971,18 +1219,40 @@
       tg.expand();
       const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (user && user.first_name) {
-        document.getElementById("playerLabel").textContent = `Winter HUD · ${user.first_name}`;
+        document.getElementById("playerLabel").textContent = `Winter Club · ${user.first_name}`;
       }
     }
 
-    // Гирлянда и снег
-    const garlandEl = document.getElementById("garland");
-    for (let i = 0; i < 16; i++) {
-      const b = document.createElement("div");
-      b.className = "bulb";
-      garlandEl.appendChild(b);
+    // ==========================================
+    // РЕАЛИСТИЧНАЯ ГИРЛЯНДА (SVG)
+    // ==========================================
+    const garlandLamps = document.getElementById("garlandLamps");
+    const lampDefs = [
+      { grad: "url(#gPink)", core: "#ff99ea", cls: "d1" },
+      { grad: "url(#gGold)", core: "#fff0b3", cls: "d2" },
+      { grad: "url(#gMint)", core: "#a8ffda", cls: "d3" },
+      { grad: "url(#gIce)",  core: "#b8f7ff", cls: "d4" }
+    ];
+    function wireY(x) {
+      // Аппроксимация провисания провода по 3 аркам
+      const seg = (x % 153) / 153;
+      return 4 + Math.sin(seg * Math.PI) * 10;
+    }
+    for (let i = 0; i < 15; i++) {
+      const x = 16 + i * 30.5;
+      const y = wireY(x);
+      const item = lampDefs[i % lampDefs.length];
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.innerHTML = `
+        <circle cx="${x}" cy="${y + 13}" r="14" fill="${item.grad}" class="lamp-glow ${item.cls}" />
+        <rect x="${x - 2.3}" y="${y}" width="4.6" height="4.5" rx="1" fill="#233c59" />
+        <path d="M${x - 3.3},${y + 4.5} C${x - 4.2},${y + 10} ${x - 2.6},${y + 16} ${x},${y + 16.5} C${x + 2.6},${y + 16} ${x + 4.2},${y + 10} ${x + 3.3},${y + 4.5} Z" fill="${item.core}" opacity="0.92" />
+        <ellipse cx="${x - 1.1}" cy="${y + 8.5}" rx="0.9" ry="2.2" fill="#ffffff" opacity="0.85" />
+      `;
+      garlandLamps.appendChild(g);
     }
 
+    // Снег на фоне
     const fxLayer = document.getElementById("fxLayer");
     for (let i = 0; i < 26; i++) {
       const flake = document.createElement("div");
@@ -1089,34 +1359,36 @@
       } catch (_) {}
     }
 
-    // Состояние
-    const STORAGE_KEY = "frostforge_state_2026_v1";
+    // ==========================================
+    // СОСТОЯНИЕ И 24-ЧАСОВОЙ ЕЖЕДНЕВНЫЙ ДРОП
+    // ==========================================
+    const STORAGE_KEY = "frostforge_state_2026_v2";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           balance,
           history,
-          claimedDays,
-          lastClaimDayKey
+          claimedCount,
+          lastClaimTimestamp
         }));
       } catch (_) {}
-    }
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
     }
 
     const saved = loadState();
     let balance = saved && typeof saved.balance === "number" ? saved.balance : 150;
     let history = saved && Array.isArray(saved.history) ? saved.history : [];
-    let claimedDays = saved && Array.isArray(saved.claimedDays) ? saved.claimedDays : [];
-    let lastClaimDayKey = saved && saved.lastClaimDayKey ? saved.lastClaimDayKey : null;
+    // При первом входе claimedCount = 0 и lastClaimTimestamp = 0 -> День 1 доступен сразу!
+    let claimedCount = saved && typeof saved.claimedCount === "number" ? saved.claimedCount : 0;
+    let lastClaimTimestamp = saved && typeof saved.lastClaimTimestamp === "number" ? saved.lastClaimTimestamp : 0;
 
     const balanceEl = document.getElementById("balanceVal");
     const historyList = document.getElementById("historyList");
@@ -1162,16 +1434,47 @@
       refreshAllBalances();
     };
 
+    // ==========================================
+    // ГЛАВНОЕ МЕНЮ И НАВИГАЦИЯ
+    // ==========================================
+    function switchScreen(screenName) {
+      document.querySelectorAll(".screen-view").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(`screen-${screenName}`).classList.add("active");
+      document.querySelector(`.nav-btn[data-screen="${screenName}"]`).classList.add("active");
+    }
+
+    function openGameTab(tabName) {
+      switchScreen("games");
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add("active");
+      document.getElementById(`panel-${tabName}`).classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.onclick = () => {
+        playSound("click");
+        switchScreen(btn.dataset.screen);
+      };
+    });
+
+    document.getElementById("goGamesBtn").onclick = () => {
+      playSound("click");
+      openGameTab("wheel");
+    };
+
+    document.querySelectorAll(".menu-game-tile").forEach((tile) => {
+      tile.onclick = () => {
+        playSound("click");
+        openGameTab(tile.dataset.openGame);
+      };
+    });
+
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.onclick = () => {
         playSound("click");
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
-        if (btn.dataset.tab === "sleigh" && !sleighRunning) {
-          drawSleighScene(0, 1.0, false);
-        }
+        openGameTab(btn.dataset.tab);
       };
     });
 
@@ -1194,7 +1497,248 @@
     });
 
     // ==========================================
-    // 1. КОЛЕСО: 0% СНИЗУ, ШКАЛА ИДЁТ ВПРАВО
+    // 3D-РЕНДЕР ДЕДА МОРОЗА В САНЯХ (HERO + ARENA)
+    // ==========================================
+    function render3DSantaSleigh(ctx, cx, cy, scale, tiltRad, timeSec, crashed) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.rotate(tiltRad);
+
+      const bob = Math.sin(timeSec * 5) * 3;
+      ctx.translate(0, bob);
+
+      // Мягкий объёмный ореол под санями
+      const aura = ctx.createRadialGradient(0, 12, 10, 0, 12, 115);
+      aura.addColorStop(0, crashed ? "rgba(255, 107, 139, 0.35)" : "rgba(255, 212, 94, 0.32)");
+      aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 12, 115, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Упряжь (золотые вожжи к оленю)
+      ctx.strokeStyle = "#ffd45e";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(16, -6);
+      ctx.quadraticCurveTo(46, 4, 72, -10);
+      ctx.stroke();
+
+      // 3D Северный олень впереди саней
+      ctx.save();
+      ctx.translate(82, -8);
+      const gallop = Math.sin(timeSec * 12) * 0.14;
+      ctx.rotate(gallop);
+
+      // Тело оленя (объёмный градиент)
+      const deerBody = ctx.createLinearGradient(0, -16, 0, 18);
+      deerBody.addColorStop(0, "#b87a4b");
+      deerBody.addColorStop(0.55, "#8c542b");
+      deerBody.addColorStop(1, "#542e14");
+      ctx.fillStyle = deerBody;
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 22, 12, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ноги оленя
+      ctx.strokeStyle = "#6e3e1c";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-12, 12); ctx.lineTo(-20 - Math.sin(timeSec * 12) * 6, 24);
+      ctx.moveTo(12, 12);  ctx.lineTo(22 + Math.sin(timeSec * 12) * 6, 22);
+      ctx.stroke();
+
+      // Шея и голова
+      ctx.fillStyle = deerBody;
+      ctx.beginPath();
+      ctx.ellipse(18, -10, 9, 13, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(25, -20, 11, 7.5, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Светящийся красный нос Рудольфа
+      ctx.fillStyle = "#ff4d6d";
+      ctx.shadowColor = "#ff4d6d";
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(35, -19, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Ветвистые золотистые рога
+      ctx.strokeStyle = "#f2cfa0";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(21, -26); ctx.lineTo(17, -40);
+      ctx.moveTo(19, -33); ctx.lineTo(25, -37);
+      ctx.moveTo(18, -36); ctx.lineTo(12, -39);
+      ctx.stroke();
+      ctx.restore();
+
+      // Мешок с подарками за спиной Деда Мороза
+      const bagGrad = ctx.createRadialGradient(-34, -14, 4, -30, -10, 26);
+      bagGrad.addColorStop(0, "#ff6b6b");
+      bagGrad.addColorStop(0.6, "#c92a2a");
+      bagGrad.addColorStop(1, "#7a1414");
+      ctx.fillStyle = bagGrad;
+      ctx.beginPath();
+      ctx.arc(-30, -10, 21, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Коробки подарков, выглядывающие из мешка
+      ctx.fillStyle = "#58ebff";
+      ctx.fillRect(-40, -32, 12, 10);
+      ctx.fillStyle = "#ffd45e";
+      ctx.fillRect(-35, -32, 2.5, 10);
+
+      // 3D Дед Мороз (объёмная шуба, лицо, борода, шапка)
+      // Туловище в красной шубе
+      const coatGrad = ctx.createRadialGradient(-6, -12, 4, -4, -6, 26);
+      coatGrad.addColorStop(0, "#ff4d5e");
+      coatGrad.addColorStop(0.65, "#c9182b");
+      coatGrad.addColorStop(1, "#6e0914");
+      ctx.fillStyle = coatGrad;
+      ctx.beginPath();
+      ctx.ellipse(-4, -8, 18, 22, -0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ремень с золотой пряжкой
+      ctx.strokeStyle = "#161b26";
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-20, -2); ctx.lineTo(12, -4);
+      ctx.stroke();
+      ctx.strokeStyle = "#ffd45e";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-6, -7, 8, 7);
+
+      // Рука в белой варежке, держащая вожжи
+      ctx.fillStyle = "#c9182b";
+      ctx.beginPath();
+      ctx.ellipse(9, -11, 10, 5.5, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f4f9ff";
+      ctx.beginPath();
+      ctx.arc(18, -9, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Голова и лицо
+      const faceGrad = ctx.createRadialGradient(0, -31, 2, 0, -30, 12);
+      faceGrad.addColorStop(0, "#ffe5d4");
+      faceGrad.addColorStop(1, "#e0ac8b");
+      ctx.fillStyle = faceGrad;
+      ctx.beginPath();
+      ctx.arc(0, -30, 10.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Румянец и глаза
+      ctx.fillStyle = "rgba(255, 105, 120, 0.55)";
+      ctx.beginPath();
+      ctx.arc(4.5, -28.5, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#1a2233";
+      ctx.beginPath();
+      ctx.arc(4, -32, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Пышная 3D-борода и усы
+      const beardGrad = ctx.createLinearGradient(0, -30, 0, -10);
+      beardGrad.addColorStop(0, "#ffffff");
+      beardGrad.addColorStop(1, "#cde0f5");
+      ctx.fillStyle = beardGrad;
+      ctx.beginPath();
+      ctx.moveTo(-8, -28);
+      ctx.quadraticCurveTo(14, -27, 10, -14);
+      ctx.quadraticCurveTo(1, -9, -9, -17);
+      ctx.closePath();
+      ctx.fill();
+
+      // Красный колпак Деда Мороза + меховая опушка + помпон
+      const hatGrad = ctx.createLinearGradient(-12, -46, 8, -34);
+      hatGrad.addColorStop(0, "#ff4d5e");
+      hatGrad.addColorStop(1, "#9e0b1c");
+      ctx.fillStyle = hatGrad;
+      ctx.beginPath();
+      ctx.moveTo(-10, -36);
+      ctx.quadraticCurveTo(-2, -52, -18, -46);
+      ctx.quadraticCurveTo(-12, -37, 10, -36);
+      ctx.closePath();
+      ctx.fill();
+
+      // Белая опушка шапки
+      ctx.fillStyle = "#f7fbff";
+      ctx.beginPath();
+      ctx.roundRect(-11, -39, 22, 5.5, 3);
+      ctx.fill();
+
+      // Помпон
+      ctx.beginPath();
+      ctx.arc(-19, -46, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Корпус 3D-саней (бордовый лак + золотая окантовка)
+      const sleighBody = ctx.createLinearGradient(0, -8, 0, 22);
+      sleighBody.addColorStop(0, "#e62e45");
+      sleighBody.addColorStop(0.55, "#9c1123");
+      sleighBody.addColorStop(1, "#520610");
+      ctx.fillStyle = sleighBody;
+      ctx.beginPath();
+      ctx.moveTo(-48, -6);
+      ctx.quadraticCurveTo(-46, 18, -12, 18);
+      ctx.lineTo(26, 18);
+      ctx.quadraticCurveTo(36, 18, 34, 2);
+      ctx.quadraticCurveTo(22, 6, 12, 6);
+      ctx.lineTo(-28, 6);
+      ctx.quadraticCurveTo(-38, 6, -48, -6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#ffd45e";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Золотые полозья саней
+      ctx.strokeStyle = "#ffd45e";
+      ctx.lineWidth = 3.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-44, 25);
+      ctx.lineTo(32, 25);
+      ctx.quadraticCurveTo(46, 25, 44, 13);
+      ctx.moveTo(-26, 18); ctx.lineTo(-26, 25);
+      ctx.moveTo(14, 18);  ctx.lineTo(14, 25);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // Анимация 3D Деда Мороза на карточке главного меню
+    const heroCanvas = document.getElementById("santaHeroCanvas");
+    const hctx = heroCanvas.getContext("2d");
+    function animateHeroSanta(now) {
+      const t = now / 1000;
+      hctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+      // Звёздочки в мини-окне
+      for (let i = 0; i < 12; i++) {
+        const sx = (i * 47 + t * 24) % heroCanvas.width;
+        const sy = 20 + ((i * 39) % (heroCanvas.height - 40));
+        hctx.fillStyle = "rgba(225, 248, 255, 0.65)";
+        hctx.beginPath();
+        hctx.arc(sx, sy, i % 2 === 0 ? 2 : 1.3, 0, Math.PI * 2);
+        hctx.fill();
+      }
+
+      render3DSantaSleigh(hctx, 114, 146, 1.32, -0.08, t, false);
+      requestAnimationFrame(animateHeroSanta);
+    }
+    requestAnimationFrame(animateHeroSanta);
+
+    // ==========================================
+    // 1. КОЛЕСО: 0% СНИЗУ ВПРАВО, ШАРИК КАТИТСЯ В ОБРАТНУЮ СТОРОНУ
     // ==========================================
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
@@ -1205,7 +1749,8 @@
     ];
     let selectedMult = MULTIPLIERS[0];
     let isWheelSpinning = false;
-    let pointerAngle = 0; // 0 = низ (6 часов), рост идёт вправо (уменьшение угла от +PI/2 в сторону 0)
+    // Позиция шарика: 0..360 в системе шкалы (0 = низ, 90 = право, 180 = верх, 270 = лево)
+    let ballPosDeg = 0;
     let wheelAnimId = null;
 
     const betInput = document.getElementById("betInput");
@@ -1217,7 +1762,6 @@
     const spinBtn = document.getElementById("spinBtn");
     const wheelStatus = document.getElementById("wheelStatus");
 
-    // Переводим долю пути вправо от низа (0..1) в угол canvas
     function rightFractionToCanvasAngle(frac) {
       return Math.PI / 2 - frac * Math.PI * 2;
     }
@@ -1242,7 +1786,6 @@
       const aWin = rightFractionToCanvasAngle(winFrac);
       const aEnd = rightFractionToCanvasAngle(1);
 
-      // Тёмный сектор риска
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, aWin, aEnd, true);
       ctx.arc(cx, cy, innerR, aEnd, aWin, false);
@@ -1250,7 +1793,6 @@
       ctx.fillStyle = "rgba(18, 41, 74, 0.92)";
       ctx.fill();
 
-      // Зелёный сектор шанса победы в правую сторону от низа
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, a0, aWin, true);
       ctx.arc(cx, cy, innerR, aWin, a0, false);
@@ -1271,7 +1813,7 @@
         ctx.stroke();
       }
 
-      const markerAngle = rightFractionToCanvasAngle(pointerAngle / 360);
+      const markerAngle = rightFractionToCanvasAngle(ballPosDeg / 360);
       const midR = (outerR + innerR) / 2;
       ctx.beginPath();
       ctx.arc(cx + Math.cos(markerAngle) * midR, cy + Math.sin(markerAngle) * midR, 12, 0, Math.PI * 2);
@@ -1335,13 +1877,15 @@
         ? Math.random() * Math.max(2, winDegSpan - 4) + 2
         : Math.min(358, winDegSpan + 4 + Math.random() * Math.max(2, 360 - winDegSpan - 8));
 
-      const startAngle = pointerAngle % 360;
-      let delta = targetDeg - startAngle;
-      if (delta < 0) delta += 360;
-      const totalDelta = 360 * 5 + delta;
+      // Шарик катится в ОБРАТНУЮ сторону (уменьшение ballPosDeg -> по часовой стрелке)
+      const startAngle = ((ballPosDeg % 360) + 360) % 360;
+      let backwardDelta = startAngle - targetDeg;
+      if (backwardDelta < 0) backwardDelta += 360;
+      const totalBackward = 360 * 5 + backwardDelta;
+
       const duration = 3000;
       const startTime = performance.now();
-      let lastTickStep = Math.floor(startAngle / 15);
+      let lastTickStep = 0;
 
       wheelStatus.className = "status-banner";
       wheelStatus.textContent = `Крутим x${selectedMult.mult}...`;
@@ -1349,8 +1893,10 @@
       function stepAnim(now) {
         const t = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - t, 3.2);
-        pointerAngle = (startAngle + totalDelta * eased) % 360;
-        const curTickStep = Math.floor((startAngle + totalDelta * eased) / 15);
+        const traveled = totalBackward * eased;
+        ballPosDeg = (((startAngle - traveled) % 360) + 360) % 360;
+
+        const curTickStep = Math.floor(traveled / 15);
         if (curTickStep !== lastTickStep) {
           lastTickStep = curTickStep;
           playSound("tick");
@@ -1360,7 +1906,7 @@
         if (t < 1) {
           wheelAnimId = requestAnimationFrame(stepAnim);
         } else {
-          pointerAngle = targetDeg;
+          ballPosDeg = targetDeg;
           drawWheel();
           if (isWin) {
             playSound("win");
@@ -1387,7 +1933,7 @@
     };
 
     // ==========================================
-    // 2. САНИ ДЕДА МОРОЗА (САМОЛЁТИК НА CANVAS)
+    // 2. САНИ 3D ДЕДА МОРОЗА
     // ==========================================
     const sleighBetInput = document.getElementById("sleighBetInput");
     const sleighPayoutView = document.getElementById("sleighPayoutView");
@@ -1405,48 +1951,62 @@
     let sleighRaf = null;
     let sleighTrail = [];
 
-    function drawSleighScene(progress, multVal, crashed) {
+    function drawSleighScene(progress, timeSec, crashed) {
       const w = sleighCanvas.width;
       const h = sleighCanvas.height;
       sctx.clearRect(0, 0, w, h);
 
-      // Звёздочки в небе
-      for (let i = 0; i < 24; i++) {
-        const sx = ((i * 97 + progress * 240) % w);
-        const sy = 26 + ((i * 53) % (h - 95));
+      // Звёзды и луна
+      const moonGrad = sctx.createRadialGradient(w - 110, 74, 6, w - 110, 74, 48);
+      moonGrad.addColorStop(0, "rgba(255, 245, 200, 0.9)");
+      moonGrad.addColorStop(0.5, "rgba(255, 232, 160, 0.25)");
+      moonGrad.addColorStop(1, "rgba(255, 232, 160, 0)");
+      sctx.fillStyle = moonGrad;
+      sctx.beginPath();
+      sctx.arc(w - 110, 74, 48, 0, Math.PI * 2);
+      sctx.fill();
+
+      for (let i = 0; i < 28; i++) {
+        const sx = ((i * 97 + timeSec * 45) % w);
+        const sy = 22 + ((i * 53) % (h - 115));
         sctx.beginPath();
-        sctx.arc(sx, sy, (i % 3 === 0) ? 2.6 : 1.5, 0, Math.PI * 2);
-        sctx.fillStyle = "rgba(225, 248, 255, 0.65)";
+        sctx.arc(sx, sy, (i % 3 === 0) ? 2.5 : 1.4, 0, Math.PI * 2);
+        sctx.fillStyle = "rgba(225, 248, 255, 0.7)";
         sctx.fill();
       }
 
-      // Сугробы и ёлочки внизу
-      sctx.fillStyle = "rgba(182, 232, 255, 0.22)";
+      // Заснеженные холмы и ёлки на параллаксе
+      sctx.fillStyle = "rgba(182, 232, 255, 0.2)";
       sctx.beginPath();
-      sctx.moveTo(0, h - 26);
-      sctx.quadraticCurveTo(w * 0.28, h - 46, w * 0.56, h - 28);
-      sctx.quadraticCurveTo(w * 0.8, h - 14, w, h - 32);
+      sctx.moveTo(0, h - 30);
+      sctx.quadraticCurveTo(w * 0.28, h - 54, w * 0.56, h - 32);
+      sctx.quadraticCurveTo(w * 0.8, h - 16, w, h - 36);
       sctx.lineTo(w, h);
       sctx.lineTo(0, h);
       sctx.closePath();
       sctx.fill();
 
-      sctx.font = "28px sans-serif";
-      const treeShift = (progress * 320) % 140;
-      for (let tx = -treeShift; tx < w + 80; tx += 140) {
-        sctx.fillText("🎄", tx, h - 18);
+      const treeShift = (timeSec * 120) % 130;
+      for (let tx = -treeShift; tx < w + 80; tx += 130) {
+        sctx.fillStyle = "#16495c";
+        sctx.beginPath();
+        sctx.moveTo(tx, h - 58);
+        sctx.lineTo(tx - 16, h - 22);
+        sctx.lineTo(tx + 16, h - 22);
+        sctx.closePath();
+        sctx.fill();
       }
 
-      // Траектория полёта саней вверх-вправо
-      const startX = 95;
-      const startY = h - 72;
+      // Позиция 3D Деда Мороза в санях
+      const startX = 135;
+      const startY = h - 88;
       const p = Math.min(1, progress);
-      const curX = startX + p * (w - 230);
-      const curY = startY - Math.pow(p, 0.82) * (h - 155);
+      const curX = startX + p * (w - 310);
+      const curY = startY - Math.pow(p, 0.8) * (h - 185);
 
-      if (p > 0) {
-        sleighTrail.push({ x: curX, y: curY });
-        if (sleighTrail.length > 55) sleighTrail.shift();
+      if (p > 0 && !crashed) {
+        sleighTrail.push({ x: curX - 35, y: curY + 14 });
+        if (sleighTrail.length > 60) sleighTrail.shift();
       }
 
       if (sleighTrail.length > 1) {
@@ -1459,22 +2019,13 @@
         sctx.lineWidth = 6;
         sctx.lineCap = "round";
         sctx.shadowColor = crashed ? "#ff6b8b" : "#ffd45e";
-        sctx.shadowBlur = 16;
+        sctx.shadowBlur = 18;
         sctx.stroke();
         sctx.shadowBlur = 0;
       }
 
-      // Сани + олень
-      sctx.save();
-      sctx.translate(curX, curY);
-      sctx.rotate(crashed ? 0.35 : -p * 0.24);
-      sctx.font = "44px sans-serif";
-      sctx.fillText(crashed ? "❄️" : "🛷", -22, 12);
-      if (!crashed) {
-        sctx.font = "30px sans-serif";
-        sctx.fillText("🦌", 22, -4);
-      }
-      sctx.restore();
+      const tilt = crashed ? 0.38 : -p * 0.24;
+      render3DSantaSleigh(sctx, curX, curY, 1.15, tilt, timeSec, crashed);
     }
 
     function updateSleighUI() {
@@ -1512,9 +2063,9 @@
         refreshAllBalances();
 
         sleighMultEl.className = "sleigh-mult running";
-        sleighSubEl.textContent = "Полёт набран · успей забрать!";
+        sleighSubEl.textContent = "Полёт набран · жми Забрать!";
         sleighStatus.className = "status-banner";
-        sleighStatus.textContent = "Сани летят вверх — нажми «Забрать» до метели!";
+        sleighStatus.textContent = "3D Дед Мороз набирает высоту — успей забрать до метели!";
 
         const startT = performance.now();
         function flyFrame(now) {
@@ -1523,7 +2074,7 @@
           sleighCurrentMult = Number((1 + elapsed * 0.44 + Math.pow(elapsed, 1.55) * 0.15).toFixed(2));
           sleighMultEl.textContent = `${sleighCurrentMult.toFixed(2)}x`;
           const prog = Math.min(1, (sleighCurrentMult - 1) / 3.8);
-          drawSleighScene(prog, sleighCurrentMult, false);
+          drawSleighScene(prog, now / 1000, false);
           updateSleighUI();
 
           if (sleighCurrentMult >= sleighCrashAt) {
@@ -1531,7 +2082,7 @@
             sleighMultEl.textContent = `${sleighCrashAt.toFixed(2)}x`;
             sleighMultEl.className = "sleigh-mult crashed";
             sleighSubEl.textContent = "Накрыла метель";
-            drawSleighScene(prog, sleighCrashAt, true);
+            drawSleighScene(prog, now / 1000, true);
             playSound("lose");
             triggerFrostEffect();
             pushHistory(`🛷 Сани (${sleighCrashAt.toFixed(2)}x)`, false, sleighActiveBet, 0);
@@ -1780,7 +2331,7 @@
     };
 
     // ==========================================
-    // ЕЖЕДНЕВНЫЙ ДРОП НА 7 ДНЕЙ
+    // ЕЖЕДНЕВНЫЙ ДРОП (1-Й СРАЗУ ПРИ ВХОДЕ, ДАЛЬШЕ РАЗ В 24 ЧАСА)
     // ==========================================
     const DAILY_REWARDS = [
       { day: 1, stars: 5 },
@@ -1791,29 +2342,36 @@
       { day: 6, stars: 60 },
       { day: 7, stars: 100 }
     ];
-    const dailyGrid = document.getElementById("dailyGrid");
-    const claimDailyBtn = document.getElementById("claimDailyBtn");
-    const streakBadge = document.getElementById("streakBadge");
 
-    function getNextDayIndex() {
-      return claimedDays.length >= 7 ? 0 : claimedDays.length;
+    function getCooldownRemainingMs() {
+      if (!lastClaimTimestamp) return 0; // Первый вход — 0 мс ожидания!
+      const elapsed = Date.now() - lastClaimTimestamp;
+      return Math.max(0, DAY_MS - elapsed);
     }
 
-    function renderDaily() {
-      if (claimedDays.length >= 7 && lastClaimDayKey !== getTodayKey()) {
-        claimedDays = [];
-        saveState();
-      }
-      const nextIdx = getNextDayIndex();
-      const nextReward = DAILY_REWARDS[nextIdx];
-      const alreadyClaimedToday = lastClaimDayKey === getTodayKey();
+    function formatDuration(ms) {
+      const totalSec = Math.ceil(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
 
-      streakBadge.textContent = `День ${nextReward.day} / 7`;
-      dailyGrid.innerHTML = "";
+    function renderDailyBlock(gridId, btnId, badgeId) {
+      const grid = document.getElementById(gridId);
+      const btn = document.getElementById(btnId);
+      const badge = document.getElementById(badgeId);
+
+      const remMs = getCooldownRemainingMs();
+      const activeIndex = claimedCount >= 7 && remMs === 0 ? 0 : Math.min(6, claimedCount);
+      const rewardObj = DAILY_REWARDS[activeIndex];
+
+      badge.textContent = `День ${rewardObj.day} / 7`;
+      grid.innerHTML = "";
 
       DAILY_REWARDS.forEach((item, idx) => {
-        const isClaimed = claimedDays.includes(item.day);
-        const isCurrent = idx === nextIdx && !alreadyClaimedToday;
+        const isClaimed = idx < (claimedCount >= 7 && remMs === 0 ? 0 : claimedCount);
+        const isCurrent = idx === activeIndex && remMs === 0;
         const slot = document.createElement("div");
         slot.className = `day-slot ${isClaimed ? "claimed" : ""} ${isCurrent ? "current" : ""}`;
         slot.innerHTML = `
@@ -1821,36 +2379,48 @@
           <div class="day-stars">+${item.stars}⭐</div>
           <div class="day-mark">${isClaimed ? "✓" : isCurrent ? "•" : ""}</div>
         `;
-        dailyGrid.appendChild(slot);
+        grid.appendChild(slot);
       });
 
-      if (alreadyClaimedToday) {
-        claimDailyBtn.disabled = true;
-        claimDailyBtn.textContent = "Дроп на сегодня уже забран ✓";
+      if (remMs > 0) {
+        btn.disabled = true;
+        btn.textContent = `Следующий дроп через ${formatDuration(remMs)}`;
       } else {
-        claimDailyBtn.disabled = false;
-        claimDailyBtn.textContent = `Забрать дроп дня ${nextReward.day} (+${nextReward.stars} ⭐)`;
+        btn.disabled = false;
+        btn.textContent = `Забрать дроп дня ${rewardObj.day} (+${rewardObj.stars} ⭐)`;
       }
     }
 
-    claimDailyBtn.onclick = () => {
-      if (lastClaimDayKey === getTodayKey()) return;
-      const reward = DAILY_REWARDS[getNextDayIndex()];
+    function renderAllDaily() {
+      renderDailyBlock("dailyGridHome", "claimDailyBtnHome", "streakBadgeHome");
+      renderDailyBlock("dailyGridTab", "claimDailyBtnTab", "streakBadgeTab");
+    }
+
+    function claimDailyNow() {
+      if (getCooldownRemainingMs() > 0) return;
+      if (claimedCount >= 7) claimedCount = 0;
+      const reward = DAILY_REWARDS[claimedCount];
       playSound("win");
       triggerPartyPopper();
       balance += reward.stars;
-      if (!claimedDays.includes(reward.day)) claimedDays.push(reward.day);
-      lastClaimDayKey = getTodayKey();
+      claimedCount += 1;
+      lastClaimTimestamp = Date.now();
       saveState();
-      renderDaily();
+      renderAllDaily();
       refreshAllBalances();
-    };
+    }
 
-    // Старт
-    drawSleighScene(0, 1.0, false);
+    document.getElementById("claimDailyBtnHome").onclick = claimDailyNow;
+    document.getElementById("claimDailyBtnTab").onclick = claimDailyNow;
+
+    // Обновляем таймер 24ч каждую секунду
+    setInterval(renderAllDaily, 1000);
+
+    // Инициализация
+    drawSleighScene(0, 0, false);
     renderSacks();
     renderSnowGrid(false);
-    renderDaily();
+    renderAllDaily();
     renderHistory();
     refreshAllBalances();
   </script>
