@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FROSTFORGE — Winter Club 2026</title>
+  <title>FROSTFORGE — New Year 2027 Edition</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -38,7 +38,7 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 44px 14px 86px;
+      padding: 44px 14px 88px;
       overflow-x: hidden;
       position: relative;
     }
@@ -86,10 +86,7 @@
       display: block;
     }
 
-    .lamp-glow {
-      animation: lampPulse 2.6s ease-in-out infinite;
-    }
-
+    .lamp-glow { animation: lampPulse 2.6s ease-in-out infinite; }
     .lamp-glow.d1 { animation-delay: 0s; }
     .lamp-glow.d2 { animation-delay: 0.65s; }
     .lamp-glow.d3 { animation-delay: 1.3s; }
@@ -122,6 +119,59 @@
       100% { transform: translateY(106vh) translateX(22px); opacity: 0.12; }
     }
 
+    /* Пасхалка: выпрыгивающий зайчик */
+    .easter-bunny {
+      position: fixed;
+      bottom: 78px;
+      right: 22px;
+      width: 84px;
+      height: 84px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(48px) scale(0.7);
+      transition: none;
+      filter: drop-shadow(0 10px 22px rgba(88, 235, 255, 0.35));
+    }
+
+    .easter-bunny.pop {
+      animation: bunnyHopOut 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bunnyHopOut {
+      0%   { opacity: 0; transform: translateY(54px) scale(0.65) rotate(-8deg); }
+      20%  { opacity: 1; transform: translateY(-10px) scale(1.06) rotate(4deg); }
+      35%  { transform: translateY(4px) scale(0.98) rotate(-2deg); }
+      50%  { transform: translateY(-14px) scale(1.04) rotate(3deg); }
+      80%  { opacity: 1; transform: translateY(-4px) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(46px) scale(0.75) rotate(6deg); }
+    }
+
+    .easter-toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(12, 30, 56, 0.95);
+      border: 1px solid var(--neon-aurora);
+      color: var(--neon-aurora);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 26;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .easter-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .frost-overlay {
       position: fixed;
       inset: 0;
@@ -129,8 +179,8 @@
       z-index: 16;
       opacity: 0;
       background:
-        radial-gradient(circle at center, transparent 46%, rgba(120, 225, 255, 0.16) 76%, rgba(165, 240, 255, 0.45) 100%);
-      box-shadow: inset 0 0 70px rgba(130, 230, 255, 0.48);
+        radial-gradient(circle at center, transparent 44%, rgba(120, 225, 255, 0.18) 74%, rgba(165, 240, 255, 0.48) 100%);
+      box-shadow: inset 0 0 76px rgba(130, 230, 255, 0.52);
     }
 
     .frost-overlay.active {
@@ -185,10 +235,11 @@
 
     .brand-title {
       font-weight: 900;
-      letter-spacing: 1px;
-      font-size: 15px;
+      letter-spacing: 0.8px;
+      font-size: 14px;
       color: var(--neon-ice);
       text-shadow: 0 0 14px rgba(88, 235, 255, 0.45);
+      cursor: pointer;
     }
 
     .brand-sub {
@@ -230,7 +281,42 @@
     .screen-view { display: none; flex-direction: column; gap: 12px; }
     .screen-view.active { display: flex; }
 
-    /* Главное меню */
+    /* Главное меню и посыл к Новому 2027 году */
+    .ny2027-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(255, 212, 94, 0.14), rgba(70, 242, 194, 0.14), rgba(88, 235, 255, 0.14));
+      border: 1px solid rgba(255, 212, 94, 0.36);
+      border-radius: 16px;
+      padding: 10px 13px;
+      font-size: 12px;
+    }
+
+    .ny2027-title {
+      font-weight: 800;
+      color: var(--neon-gold);
+    }
+
+    .ny2027-sub {
+      font-size: 11px;
+      color: var(--text);
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .ny2027-timer {
+      font-weight: 900;
+      font-size: 11px;
+      color: var(--neon-aurora);
+      background: rgba(5, 16, 32, 0.72);
+      border: 1px solid rgba(70, 242, 194, 0.35);
+      padding: 6px 9px;
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+
     .hero-card {
       position: relative;
       background: linear-gradient(155deg, rgba(16, 42, 78, 0.92), rgba(7, 18, 36, 0.95));
@@ -283,6 +369,7 @@
       border-radius: 18px;
       background: linear-gradient(180deg, #071b38 0%, #10325e 75%, #194778 100%);
       border: 1px solid rgba(125, 224, 255, 0.25);
+      cursor: pointer;
     }
 
     .menu-games-grid {
@@ -546,7 +633,7 @@
       border: 1px solid rgba(152, 236, 255, 0.36);
     }
 
-    /* 1. Колесо */
+    /* 1. Колесо без нижней стрелки: катится снежок */
     .wheel-stage {
       position: relative;
       width: 242px;
@@ -557,18 +644,18 @@
       justify-content: center;
     }
 
-    .pointer {
+    .zero-anchor {
       position: absolute;
-      bottom: -8px;
+      bottom: 2px;
       left: 50%;
       transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-bottom: 18px solid var(--neon-gold);
-      filter: drop-shadow(0 0 10px rgba(255, 212, 94, 0.75));
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-ice);
+      box-shadow: 0 0 10px var(--neon-ice);
       z-index: 5;
+      pointer-events: none;
     }
 
     #wheelCanvas {
@@ -629,7 +716,7 @@
     .mult-val { font-weight: 800; font-size: 14px; color: var(--neon-gold); }
     .mult-chance { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    /* 2. Арена 3D Деда Мороза в санях */
+    /* 2. Арена 3D Деда Мороза */
     .sleigh-arena {
       position: relative;
       height: 214px;
@@ -675,7 +762,7 @@
 
     .sleigh-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* 3. Живые «дышащие» мешки Деда Мороза */
+    /* 3. Живые мешки с анимацией открытия и проигрыша */
     .sacks-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -690,24 +777,49 @@
       padding: 14px 10px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.18s, background 0.18s;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, background 0.2s;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 116px;
+      min-height: 118px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .sack-card:active { transform: scale(0.96); }
+    .sack-card:active { transform: scale(0.95); }
+
+    .sack-card.opening {
+      animation: sackPopOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sackPopOpen {
+      0% { transform: scale(0.92); filter: brightness(1.4); }
+      55% { transform: scale(1.08); filter: brightness(1.25); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    .sack-card.lose-shake {
+      animation: frostShake 0.48s ease;
+    }
+
+    @keyframes frostShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-1.5deg); }
+      40% { transform: translateX(6px) rotate(1.5deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
 
     .sack-card.revealed-win {
       border-color: var(--neon-win);
-      background: rgba(53, 245, 156, 0.18);
+      background: radial-gradient(circle at 50% 25%, rgba(53, 245, 156, 0.25), rgba(11, 26, 48, 0.95));
+      box-shadow: 0 0 18px rgba(53, 245, 156, 0.22);
     }
 
     .sack-card.revealed-lose {
-      border-color: rgba(152, 236, 255, 0.35);
-      opacity: 0.78;
+      border-color: rgba(152, 236, 255, 0.45);
+      background: radial-gradient(circle at 50% 25%, rgba(152, 236, 255, 0.16), rgba(9, 22, 42, 0.95));
     }
 
     .santa-sack-svg {
@@ -724,9 +836,7 @@
     .sack-card:nth-child(4) .santa-sack-svg { animation-delay: 1.35s; }
 
     .sack-card.revealed-win .santa-sack-svg,
-    .sack-card.revealed-lose .santa-sack-svg {
-      animation: none;
-    }
+    .sack-card.revealed-lose .santa-sack-svg { animation: none; }
 
     @keyframes sackBreath {
       0%, 100% {
@@ -739,10 +849,20 @@
       }
     }
 
-    .sack-prize-ico { font-size: 32px; margin-bottom: 6px; }
+    .sack-prize-ico {
+      font-size: 32px;
+      margin-bottom: 6px;
+      animation: prizeRevealPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes prizeRevealPop {
+      0% { transform: scale(0.4) translateY(8px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
     .sack-label { font-size: 13px; font-weight: 800; color: var(--neon-gold); }
 
-    /* 4. Сугробы */
+    /* 4. Сугробы с анимацией открытия и проигрыша */
     .mines-difficulty {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -786,20 +906,38 @@
       font-size: 24px;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.15s;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, border-color 0.2s;
     }
 
-    .snow-tile:active { transform: scale(0.95); }
+    .snow-tile:active { transform: scale(0.94); }
+
+    .snow-tile.reveal-anim {
+      animation: snowTileFlip 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes snowTileFlip {
+      0% { transform: scale(0.84) rotateY(45deg); }
+      60% { transform: scale(1.06) rotateY(0deg); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+
+    .snow-tile.trap-hit {
+      animation: frostShake 0.48s ease;
+    }
+
     .snow-tile.safe {
-      background: rgba(53, 245, 156, 0.18);
+      background: radial-gradient(circle at 50% 30%, rgba(53, 245, 156, 0.26), rgba(12, 34, 52, 0.94));
       border-color: var(--neon-win);
       color: var(--neon-win);
+      box-shadow: 0 0 14px rgba(53, 245, 156, 0.2);
     }
+
     .snow-tile.trap {
-      background: rgba(152, 236, 255, 0.18);
+      background: radial-gradient(circle at 50% 30%, rgba(152, 236, 255, 0.28), rgba(14, 30, 56, 0.95));
       border-color: var(--neon-lose);
       color: var(--neon-lose);
     }
+
     .snow-tile span { font-size: 11px; margin-top: 2px; }
 
     /* Ежедневные дропы */
@@ -847,6 +985,71 @@
 
     .claim-btn:disabled { opacity: 0.58; cursor: default; }
 
+    /* Профиль: статы, партнёрка, транзакции */
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .p-stat {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .p-stat-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--neon-gold);
+    }
+
+    .p-stat-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ref-box {
+      background: rgba(8, 20, 40, 0.8);
+      border: 1px dashed rgba(88, 235, 255, 0.42);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .ref-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .ref-link-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--neon-ice);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-action-btn {
+      background: linear-gradient(135deg, rgba(70, 242, 194, 0.25), rgba(88, 235, 255, 0.22));
+      border: 1px solid rgba(70, 242, 194, 0.45);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .history-list { display: flex; flex-direction: column; gap: 7px; }
     .hist-item {
       display: flex;
@@ -862,6 +1065,7 @@
     .hist-lose { color: var(--neon-lose); font-weight: 700; }
     .empty-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 8px 0; }
 
+    /* Нижнее меню: Главная / Игры / Дроп / Профиль */
     .bottom-nav {
       position: fixed;
       bottom: 10px;
@@ -874,8 +1078,8 @@
       border-radius: 18px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       z-index: 20;
       backdrop-filter: blur(16px);
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
@@ -885,10 +1089,10 @@
       background: transparent;
       border: 1px solid transparent;
       border-radius: 12px;
-      padding: 8px 4px;
+      padding: 8px 2px;
       color: var(--muted);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10.5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -896,7 +1100,7 @@
       gap: 2px;
     }
 
-    .nav-btn .nav-ico { font-size: 17px; }
+    .nav-btn .nav-ico { font-size: 16px; }
 
     .nav-btn.active {
       background: rgba(88, 235, 255, 0.16);
@@ -940,11 +1144,33 @@
 
   <div id="fxLayer"></div>
   <div class="frost-overlay" id="frostOverlay"></div>
+  <div class="easter-toast" id="easterToast">🐰 Пасхалка! Лесной зайчик прискакал за удачей!</div>
+
+  <!-- Пасхалка: выпрыгивающий зайчик -->
+  <svg class="easter-bunny" id="easterBunny" viewBox="0 0 100 100">
+    <!-- Уши -->
+    <ellipse cx="38" cy="24" rx="8" ry="22" transform="rotate(-8 38 24)" fill="#f7fbff" stroke="#b8d9f5" stroke-width="2" />
+    <ellipse cx="38" cy="25" rx="3.8" ry="15" transform="rotate(-8 38 25)" fill="#ff9ec4" />
+    <ellipse cx="62" cy="24" rx="8" ry="22" transform="rotate(8 62 24)" fill="#f7fbff" stroke="#b8d9f5" stroke-width="2" />
+    <ellipse cx="62" cy="25" rx="3.8" ry="15" transform="rotate(8 62 25)" fill="#ff9ec4" />
+    <!-- Тело и голова -->
+    <ellipse cx="50" cy="74" rx="22" ry="18" fill="#f7fbff" stroke="#b8d9f5" stroke-width="2" />
+    <circle cx="50" cy="50" r="19" fill="#ffffff" stroke="#b8d9f5" stroke-width="2" />
+    <!-- Шарфик -->
+    <path d="M35,64 Q50,70 65,64 L63,71 Q50,76 37,71 Z" fill="#ff4d5e" />
+    <!-- Глаза и носик -->
+    <circle cx="43" cy="48" r="2.4" fill="#172438" />
+    <circle cx="57" cy="48" r="2.4" fill="#172438" />
+    <ellipse cx="50" cy="53" rx="3.2" ry="2.2" fill="#ff6b9d" />
+    <!-- Щёчки -->
+    <circle cx="38" cy="53" r="3" fill="rgba(255, 130, 170, 0.45)" />
+    <circle cx="62" cy="53" r="3" fill="rgba(255, 130, 170, 0.45)" />
+  </svg>
 
   <div class="app">
     <div class="hud-bar">
       <div>
-        <div class="brand-title">FROSTFORGE // 2026</div>
+        <div class="brand-title" id="secretBrandBtn">FROSTFORGE // 2027</div>
         <div class="brand-sub" id="playerLabel">Winter Club · Звёзды</div>
       </div>
       <div class="balance-box">
@@ -955,15 +1181,23 @@
 
     <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
     <div class="screen-view active" id="screen-home">
+      <div class="ny2027-banner">
+        <div>
+          <div class="ny2027-title">🎄 Навстречу Новому 2027 году!</div>
+          <div class="ny2027-sub">Зимние розыгрыши, подарки и морозный драйв</div>
+        </div>
+        <div class="ny2027-timer" id="ny2027Countdown">До 2027: --д --ч</div>
+      </div>
+
       <div class="hero-card">
         <div class="hero-top">
           <div>
-            <div class="hero-badge">Зимний клуб · 2026</div>
+            <div class="hero-badge">Зимний сезон · 2027</div>
             <h1 class="hero-title">Дед Мороз уже в пути</h1>
             <p class="hero-desc">4 зимних режима с мгновенными ⭐ и ежедневным дропом раз в 24 часа.</p>
             <button class="primary-btn" style="padding: 11px 14px; font-size: 13px;" id="goGamesBtn">К ИГРАМ</button>
           </div>
-          <canvas id="santaHeroCanvas" width="284" height="284"></canvas>
+          <canvas id="santaHeroCanvas" width="284" height="284" title="Нажми на меня"></canvas>
         </div>
       </div>
 
@@ -974,7 +1208,7 @@
             <span class="mg-tag">до x10</span>
           </div>
           <div class="mg-name">Колесо шансов</div>
-          <div class="mg-sub">0% снизу · шарик по кругу</div>
+          <div class="mg-sub">0% снизу · катится снежок</div>
         </div>
 
         <div class="menu-game-tile" data-open-game="sleigh">
@@ -983,7 +1217,7 @@
             <span class="mg-tag">3D Полёт</span>
           </div>
           <div class="mg-name">Сани Мороза</div>
-          <div class="mg-sub">Успей забрать до метели</div>
+          <div class="mg-sub">Плавный рост до метели</div>
         </div>
 
         <div class="menu-game-tile" data-open-game="sacks">
@@ -1036,7 +1270,7 @@
         </button>
       </div>
 
-      <!-- 1. КОЛЕСО -->
+      <!-- 1. КОЛЕСО (БЕЗ СТРЕЛКИ, КАТИТСЯ СНЕЖОК) -->
       <div class="game-panel active" id="panel-wheel">
         <div class="card">
           <div class="section-row">
@@ -1060,7 +1294,7 @@
           </div>
 
           <div class="wheel-stage" id="wheelStage">
-            <div class="pointer"></div>
+            <div class="zero-anchor" title="0%"></div>
             <canvas id="wheelCanvas" width="484" height="484"></canvas>
             <div class="wheel-hud">
               <div class="chance-num" id="chanceText">65%</div>
@@ -1090,7 +1324,7 @@
           </div>
 
           <button class="primary-btn" id="spinBtn">КРУТИТЬ x1.5 ЗА 20 ⭐</button>
-          <div class="status-banner" id="wheelStatus">Выбирай множитель и запускай шарик!</div>
+          <div class="status-banner" id="wheelStatus">Снежок катится по кольцу — попади в зелёную шкалу!</div>
         </div>
       </div>
 
@@ -1099,7 +1333,7 @@
         <div class="card">
           <div class="section-row">
             <div class="section-title">3D Дед Мороз · Полёт</div>
-            <div class="pill-note">Режим полёта</div>
+            <div class="pill-note">Плавный темп</div>
           </div>
 
           <div class="sleigh-arena">
@@ -1130,7 +1364,7 @@
           </div>
 
           <button class="primary-btn" id="sleighBtn">ЗАПУСТИТЬ САНИ ЗА 20 ⭐</button>
-          <div class="status-banner" id="sleighStatus">Запусти 3D сани Деда Мороза и забери ⭐ до метели!</div>
+          <div class="status-banner" id="sleighStatus">Множитель растёт плавно — забери ⭐ до северного вихря!</div>
         </div>
       </div>
 
@@ -1200,7 +1434,7 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 3: ДРОП И ИСТОРИЯ -->
+    <!-- ЭКРАН 3: ЕЖЕДНЕВНЫЙ ДРОП -->
     <div class="screen-view" id="screen-rewards">
       <div class="card">
         <div class="section-row">
@@ -1212,15 +1446,57 @@
       </div>
 
       <div class="card">
-        <div class="section-title" style="margin-bottom: 10px;">Последние раунды</div>
+        <div class="section-title" style="margin-bottom: 8px;">Новогодний бонус 2027</div>
+        <div class="status-banner" style="margin-top: 0;">
+          Забирай ⭐ каждые 24 часа и следи за таймером до 2027 года на главной странице!
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 4: ПРОФИЛЬ (ТРАНЗАКЦИИ + ПАРТНЁРКА) -->
+    <div class="screen-view" id="screen-profile">
+      <div class="card">
+        <div class="section-row">
+          <div class="section-title">Профиль игрока</div>
+          <div class="pill-note">2027 Club</div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="p-stat">
+            <div class="p-stat-val" id="statRounds">0</div>
+            <div class="p-stat-lbl">Раундов</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val" id="statWins">0</div>
+            <div class="p-stat-lbl">Побед</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val" id="statRefs">0</div>
+            <div class="p-stat-lbl">Партнёров</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 6px;">Партнёрская программа (+15 ⭐ за друга)</div>
+        <div class="ref-box">
+          <div style="font-size: 11px; color: var(--muted);">Твоя реферальная ссылка:</div>
+          <div class="ref-code-row">
+            <span class="ref-link-text" id="refLinkText">https://t.me/FrostForge2027Bot?start=ref_1024</span>
+            <button class="mini-action-btn" id="copyRefBtn">Копировать</button>
+          </div>
+        </div>
+        <button class="claim-btn" id="simInviteBtn">Зачислить бонус партнёра (+15 ⭐)</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-bottom: 10px;">История транзакций</div>
         <div class="history-list" id="historyList">
-          <div class="empty-msg">Пока нет сыгранных раундов!</div>
+          <div class="empty-msg">Транзакций пока нет!</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Нижнее главное меню -->
+  <!-- Нижнее меню: Главная / Игры / Дроп / Профиль -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-screen="home">
       <span class="nav-ico">🏠</span>
@@ -1232,7 +1508,11 @@
     </button>
     <button class="nav-btn" data-screen="rewards">
       <span class="nav-ico">🎁</span>
-      <span>Дроп 24ч</span>
+      <span>Дроп</span>
+    </button>
+    <button class="nav-btn" data-screen="profile">
+      <span class="nav-ico">👤</span>
+      <span>Профиль</span>
     </button>
   </nav>
 
@@ -1299,6 +1579,56 @@
       fxLayer.appendChild(flake);
     }
 
+    // Пасхалки (зайчик + секретный тост)
+    const easterBunny = document.getElementById("easterBunny");
+    const easterToast = document.getElementById("easterToast");
+    let bunnyCooldown = false;
+    let secretTapCount = 0;
+
+    function showToast(msg) {
+      easterToast.textContent = msg;
+      easterToast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => easterToast.classList.remove("show"), 2200);
+    }
+
+    function summonBunnyEasterEgg() {
+      if (bunnyCooldown) return;
+      bunnyCooldown = true;
+      easterBunny.classList.remove("pop");
+      void easterBunny.offsetWidth;
+      easterBunny.classList.add("pop");
+      playSound("win");
+      balance += 1;
+      pushTx("🐰 Пасхалка зайчика", true, 0, 1);
+      saveState();
+      refreshAllBalances();
+      showToast("🐰 Выпрыгнул зайчик и принёс +1 ⭐!");
+      setTimeout(() => { bunnyCooldown = false; }, 1900);
+    }
+
+    document.getElementById("secretBrandBtn").onclick = () => {
+      secretTapCount += 1;
+      if (secretTapCount === 3) {
+        secretTapCount = 0;
+        summonBunnyEasterEgg();
+      } else {
+        playSound("click");
+      }
+    };
+
+    // Отсчёт до Нового 2027 года
+    const nyTimerEl = document.getElementById("ny2027Countdown");
+    function updateNY2027Timer() {
+      const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      nyTimerEl.textContent = `До 2027: ${days}д ${hours}ч`;
+    }
+    updateNY2027Timer();
+    setInterval(updateNY2027Timer, 60000);
+
     const frostOverlay = document.getElementById("frostOverlay");
     const wheelStage = document.getElementById("wheelStage");
 
@@ -1331,7 +1661,7 @@
       "Не повезло, в следующий раз точно зайдёт!",
       "Не повезло — мороз слегка прихватил ставку.",
       "Не повезло, но северное сияние ещё принесёт удачу!",
-      "Не повезло — попробуем крутануть ещё разок?"
+      "Не повезло — попробуем ещё разок?"
     ];
     function randomLosePhrase() {
       return LOSE_PHRASES[Math.floor(Math.random() * LOSE_PHRASES.length)];
@@ -1393,8 +1723,8 @@
       } catch (_) {}
     }
 
-    // Состояние и 24-часовой дроп
-    const STORAGE_KEY = "frostforge_state_2026_v3";
+    // Состояние, транзакции и партнёрка
+    const STORAGE_KEY = "frostforge_state_2027_v1";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
@@ -1408,43 +1738,58 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           balance,
-          history,
+          txHistory,
           claimedCount,
-          lastClaimTimestamp
+          lastClaimTimestamp,
+          totalRounds,
+          totalWins,
+          partnersCount
         }));
       } catch (_) {}
     }
 
     const saved = loadState();
     let balance = saved && typeof saved.balance === "number" ? saved.balance : 150;
-    let history = saved && Array.isArray(saved.history) ? saved.history : [];
+    let txHistory = saved && Array.isArray(saved.txHistory) ? saved.txHistory : [];
     let claimedCount = saved && typeof saved.claimedCount === "number" ? saved.claimedCount : 0;
     let lastClaimTimestamp = saved && typeof saved.lastClaimTimestamp === "number" ? saved.lastClaimTimestamp : 0;
+    let totalRounds = saved && typeof saved.totalRounds === "number" ? saved.totalRounds : 0;
+    let totalWins = saved && typeof saved.totalWins === "number" ? saved.totalWins : 0;
+    let partnersCount = saved && typeof saved.partnersCount === "number" ? saved.partnersCount : 0;
 
     const balanceEl = document.getElementById("balanceVal");
     const historyList = document.getElementById("historyList");
 
-    function pushHistory(gameLabel, win, bet, payout) {
-      history.unshift({ game: gameLabel, win, bet, payout });
-      if (history.length > 12) history.length = 12;
+    function pushTx(label, isPositive, betOrCost, deltaStars) {
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      txHistory.unshift({ label, isPositive, betOrCost, deltaStars, timeStr });
+      if (txHistory.length > 20) txHistory.length = 20;
+      if (betOrCost > 0) totalRounds += 1;
+      if (isPositive && betOrCost > 0) totalWins += 1;
       saveState();
-      renderHistory();
+      renderProfileAndTx();
     }
 
-    function renderHistory() {
-      if (!history.length) {
-        historyList.innerHTML = `<div class="empty-msg">Пока нет сыгранных раундов!</div>`;
+    function renderProfileAndTx() {
+      document.getElementById("statRounds").textContent = totalRounds;
+      document.getElementById("statWins").textContent = totalWins;
+      document.getElementById("statRefs").textContent = partnersCount;
+
+      if (!txHistory.length) {
+        historyList.innerHTML = `<div class="empty-msg">Транзакций пока нет!</div>`;
         return;
       }
       historyList.innerHTML = "";
-      history.slice(0, 8).forEach((entry) => {
+      txHistory.slice(0, 12).forEach((entry) => {
         const row = document.createElement("div");
         row.className = "hist-item";
+        const signText = entry.isPositive
+          ? `+${entry.deltaStars} ⭐`
+          : `-${entry.betOrCost} ⭐`;
         row.innerHTML = `
-          <span>${entry.game} · ${entry.bet} ⭐</span>
-          <span class="${entry.win ? "hist-win" : "hist-lose"}">
-            ${entry.win ? `+${entry.payout} ⭐` : `-${entry.bet} ⭐`}
-          </span>
+          <span>${entry.label} <small style="color:var(--muted)">${entry.timeStr}</small></span>
+          <span class="${entry.isPositive ? "hist-win" : "hist-lose"}">${signText}</span>
         `;
         historyList.appendChild(row);
       });
@@ -1461,8 +1806,29 @@
     document.getElementById("addStarsBtn").onclick = () => {
       playSound("click");
       balance += 100;
+      pushTx("⚡ Пополнение баланса", true, 0, 100);
       saveState();
       refreshAllBalances();
+    };
+
+    document.getElementById("copyRefBtn").onclick = () => {
+      playSound("click");
+      const txt = document.getElementById("refLinkText").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      showToast("🔗 Реферальная ссылка скопирована!");
+    };
+
+    document.getElementById("simInviteBtn").onclick = () => {
+      playSound("win");
+      triggerPartyPopper();
+      partnersCount += 1;
+      balance += 15;
+      pushTx("🤝 Партнёрский бонус", true, 0, 15);
+      saveState();
+      refreshAllBalances();
+      showToast("🤝 Начислено +15 ⭐ по партнёрской программе!");
     };
 
     // Навигация
@@ -1526,21 +1892,21 @@
     });
 
     // 3D-рендер Деда Мороза в санях
-    function render3DSantaSleigh(ctx, cx, cy, scale, tiltRad, timeSec, crashed) {
+    function render3DSantaSleigh(ctx, cx, cy, scale, tiltRad, timeSec, swirlMode) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(scale, scale);
       ctx.rotate(tiltRad);
 
-      const bob = Math.sin(timeSec * 4.5) * 2.5;
+      const bob = swirlMode ? Math.sin(timeSec * 14) * 5 : Math.sin(timeSec * 4.5) * 2.5;
       ctx.translate(0, bob);
 
-      const aura = ctx.createRadialGradient(0, 8, 8, 0, 8, 105);
-      aura.addColorStop(0, crashed ? "rgba(255, 107, 139, 0.34)" : "rgba(88, 235, 255, 0.25)");
+      const aura = ctx.createRadialGradient(0, 8, 8, 0, 8, 108);
+      aura.addColorStop(0, swirlMode ? "rgba(88, 235, 255, 0.42)" : "rgba(88, 235, 255, 0.25)");
       aura.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(0, 8, 105, 0, Math.PI * 2);
+      ctx.arc(0, 8, 108, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.strokeStyle = "#ffd45e";
@@ -1712,16 +2078,17 @@
       ctx.restore();
     }
 
-    // Обновлённая сцена Деда Мороза на главном экране (полёт над заснеженным лесом с сиянием)
+    // Сцена на главном экране (клик по саням вызывает пасхалку зайчика!)
     const heroCanvas = document.getElementById("santaHeroCanvas");
     const hctx = heroCanvas.getContext("2d");
+    heroCanvas.onclick = () => summonBunnyEasterEgg();
+
     function animateHeroSanta(now) {
       const t = now / 1000;
       const w = heroCanvas.width;
       const h = heroCanvas.height;
       hctx.clearRect(0, 0, w, h);
 
-      // Лента северного сияния в окне героя
       const auroraGrad = hctx.createLinearGradient(0, 20, w, 120);
       auroraGrad.addColorStop(0, "rgba(70, 242, 194, 0.05)");
       auroraGrad.addColorStop(0.5, "rgba(70, 242, 194, 0.24)");
@@ -1735,7 +2102,6 @@
       hctx.closePath();
       hctx.fill();
 
-      // Звёзды
       for (let i = 0; i < 14; i++) {
         const sx = (i * 53 + t * 22) % w;
         const sy = 16 + ((i * 37) % (h - 90));
@@ -1745,7 +2111,6 @@
         hctx.fill();
       }
 
-      // Нижний заснеженный лес с параллаксом
       hctx.fillStyle = "#163f66";
       hctx.beginPath();
       hctx.moveTo(0, h - 22);
@@ -1766,7 +2131,6 @@
         hctx.fill();
       }
 
-      // Плавное кружение/парение саней в мини-окне
       const orbitX = w * 0.44 + Math.cos(t * 1.4) * 14;
       const orbitY = h * 0.54 + Math.sin(t * 2.2) * 12;
       const tilt = Math.cos(t * 2.2) * 0.08 - 0.06;
@@ -1776,7 +2140,7 @@
     }
     requestAnimationFrame(animateHeroSanta);
 
-    // 1. Колесо
+    // 1. Колесо (катится снежок, стрелки внизу нет)
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
       { mult: 2.0, chance: 47.5 },
@@ -1849,13 +2213,22 @@
         ctx.stroke();
       }
 
+      // Катящийся снежок с объёмным бликом
       const markerAngle = rightFractionToCanvasAngle(ballPosDeg / 360);
       const midR = (outerR + innerR) / 2;
+      const bx = cx + Math.cos(markerAngle) * midR;
+      const by = cy + Math.sin(markerAngle) * midR;
+
+      const snowBallGrad = ctx.createRadialGradient(bx - 4, by - 4, 2, bx, by, 14);
+      snowBallGrad.addColorStop(0, "#ffffff");
+      snowBallGrad.addColorStop(0.65, "#d9f4ff");
+      snowBallGrad.addColorStop(1, "#7cc8eb");
+
       ctx.beginPath();
-      ctx.arc(cx + Math.cos(markerAngle) * midR, cy + Math.sin(markerAngle) * midR, 12, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#ffd45e";
-      ctx.shadowBlur = 20;
+      ctx.arc(bx, by, 14, 0, Math.PI * 2);
+      ctx.fillStyle = snowBallGrad;
+      ctx.shadowColor = "rgba(165, 238, 255, 0.9)";
+      ctx.shadowBlur = 18;
       ctx.fill();
       ctx.shadowBlur = 0;
     }
@@ -1903,6 +2276,7 @@
       isWheelSpinning = true;
       spinBtn.disabled = true;
       balance -= bet;
+      pushTx(`🎡 Ставка в Колесе x${selectedMult.mult}`, false, bet, 0);
       const payout = Math.floor(bet * selectedMult.mult);
       saveState();
       refreshAllBalances();
@@ -1923,7 +2297,7 @@
       let lastTickStep = 0;
 
       wheelStatus.className = "status-banner";
-      wheelStatus.textContent = `Крутим x${selectedMult.mult}...`;
+      wheelStatus.textContent = `Снежок катится (x${selectedMult.mult})...`;
 
       function stepAnim(now) {
         const t = Math.min(1, (now - startTime) / duration);
@@ -1947,13 +2321,12 @@
             playSound("win");
             triggerPartyPopper();
             balance += payout;
-            pushHistory(`🎡 Колесо x${selectedMult.mult}`, true, bet, payout);
+            pushTx(`🎡 Выигрыш Колесо x${selectedMult.mult}`, true, 0, payout);
             wheelStatus.className = "status-banner win";
-            wheelStatus.textContent = `🎉 Победа! Выпало x${selectedMult.mult} (+${payout} ⭐)`;
+            wheelStatus.textContent = `🎉 Победа! Снежок в зоне x${selectedMult.mult} (+${payout} ⭐)`;
           } else {
             playSound("lose");
             triggerFrostEffect();
-            pushHistory(`🎡 Колесо x${selectedMult.mult}`, false, bet, 0);
             wheelStatus.className = "status-banner lose";
             wheelStatus.textContent = `❄ ${randomLosePhrase()}`;
           }
@@ -1967,7 +2340,7 @@
       wheelAnimId = requestAnimationFrame(stepAnim);
     };
 
-    // 2. Сани 3D Деда Мороза
+    // 2. Сани 3D Деда Мороза (медленнее рост множителя + красивая вихревая анимация проигрыша)
     const sleighBetInput = document.getElementById("sleighBetInput");
     const sleighPayoutView = document.getElementById("sleighPayoutView");
     const sleighMultEl = document.getElementById("sleighMult");
@@ -1983,8 +2356,9 @@
     let sleighActiveBet = 0;
     let sleighRaf = null;
     let sleighTrail = [];
+    let crashAnimTimer = null;
 
-    function drawSleighScene(progress, timeSec, crashed) {
+    function drawSleighScene(progress, timeSec, swirlProgress) {
       const w = sleighCanvas.width;
       const h = sleighCanvas.height;
       sctx.clearRect(0, 0, w, h);
@@ -1999,7 +2373,7 @@
       sctx.fill();
 
       for (let i = 0; i < 28; i++) {
-        const sx = ((i * 97 + timeSec * 45) % w);
+        const sx = ((i * 97 + timeSec * 40) % w);
         const sy = 22 + ((i * 53) % (h - 115));
         sctx.beginPath();
         sctx.arc(sx, sy, (i % 3 === 0) ? 2.5 : 1.4, 0, Math.PI * 2);
@@ -2017,7 +2391,7 @@
       sctx.closePath();
       sctx.fill();
 
-      const treeShift = (timeSec * 120) % 130;
+      const treeShift = (timeSec * 105) % 130;
       for (let tx = -treeShift; tx < w + 80; tx += 130) {
         sctx.fillStyle = "#16495c";
         sctx.beginPath();
@@ -2031,10 +2405,11 @@
       const startX = 135;
       const startY = h - 88;
       const p = Math.min(1, progress);
-      const curX = startX + p * (w - 310);
-      const curY = startY - Math.pow(p, 0.8) * (h - 185);
+      let curX = startX + p * (w - 310);
+      let curY = startY - Math.pow(p, 0.82) * (h - 185);
+      let tilt = -p * 0.22;
 
-      if (p > 0 && !crashed) {
+      if (p > 0 && swirlProgress <= 0) {
         sleighTrail.push({ x: curX - 35, y: curY + 14 });
         if (sleighTrail.length > 60) sleighTrail.shift();
       }
@@ -2045,17 +2420,47 @@
         for (let i = 1; i < sleighTrail.length; i++) {
           sctx.lineTo(sleighTrail[i].x, sleighTrail[i].y);
         }
-        sctx.strokeStyle = crashed ? "rgba(255, 107, 139, 0.75)" : "#ffd45e";
+        sctx.strokeStyle = swirlProgress > 0 ? "rgba(88, 235, 255, 0.55)" : "#ffd45e";
         sctx.lineWidth = 6;
         sctx.lineCap = "round";
-        sctx.shadowColor = crashed ? "#ff6b8b" : "#ffd45e";
+        sctx.shadowColor = swirlProgress > 0 ? "#58ebff" : "#ffd45e";
         sctx.shadowBlur = 18;
         sctx.stroke();
         sctx.shadowBlur = 0;
       }
 
-      const tilt = crashed ? 0.38 : -p * 0.24;
-      render3DSantaSleigh(sctx, curX, curY, 1.15, tilt, timeSec, crashed);
+      // Красивая вихревая анимация при проигрыше (плавный вираж + кольца северного вихря)
+      if (swirlProgress > 0) {
+        curX += Math.sin(swirlProgress * Math.PI * 2) * 26 * swirlProgress;
+        curY += swirlProgress * 28;
+        tilt = -p * 0.22 - Math.sin(swirlProgress * Math.PI) * 0.22;
+
+        sctx.save();
+        sctx.strokeStyle = `rgba(88, 235, 255, ${0.75 * (1 - swirlProgress)})`;
+        sctx.lineWidth = 3;
+        for (let r = 1; r <= 3; r++) {
+          sctx.beginPath();
+          sctx.ellipse(curX, curY + 12, r * 36 * swirlProgress, r * 12 * swirlProgress, -0.15, 0, Math.PI * 2);
+          sctx.stroke();
+        }
+        sctx.restore();
+      }
+
+      render3DSantaSleigh(sctx, curX, curY, 1.15, tilt, timeSec, swirlProgress > 0);
+    }
+
+    function playSwirlLoseAnimation(prog) {
+      const start = performance.now();
+      const dur = 850;
+      function frame(now) {
+        const sp = Math.min(1, (now - start) / dur);
+        drawSleighScene(prog, now / 1000, sp);
+        if (sp < 1) {
+          crashAnimTimer = requestAnimationFrame(frame);
+        }
+      }
+      if (crashAnimTimer) cancelAnimationFrame(crashAnimTimer);
+      crashAnimTimer = requestAnimationFrame(frame);
     }
 
     function updateSleighUI() {
@@ -2083,41 +2488,42 @@
           return;
         }
         balance -= bet;
+        pushTx("🛷 Ставка · Сани 3D", false, bet, 0);
         sleighActiveBet = bet;
         sleighRunning = true;
         sleighCurrentMult = 1.0;
         sleighTrail = [];
         const r = Math.random();
-        sleighCrashAt = r < 0.08 ? 1.02 : Number((1 + Math.pow(Math.random(), 2.1) * 7.5).toFixed(2));
+        sleighCrashAt = r < 0.08 ? 1.04 : Number((1.08 + Math.pow(Math.random(), 2.0) * 6.5).toFixed(2));
         saveState();
         refreshAllBalances();
 
         sleighMultEl.className = "sleigh-mult running";
-        sleighSubEl.textContent = "Полёт набран · жми Забрать!";
+        sleighSubEl.textContent = "Плавный полёт · жми Забрать!";
         sleighStatus.className = "status-banner";
-        sleighStatus.textContent = "3D Дед Мороз набирает высоту — успей забрать до метели!";
+        sleighStatus.textContent = "Множитель идёт плавно — успей забрать до вихря!";
 
         const startT = performance.now();
         function flyFrame(now) {
           if (!sleighRunning) return;
           const elapsed = (now - startT) / 1000;
-          sleighCurrentMult = Number((1 + elapsed * 0.44 + Math.pow(elapsed, 1.55) * 0.15).toFixed(2));
+          // Замедленный и плавный рост множителя
+          sleighCurrentMult = Number((1 + elapsed * 0.24 + Math.pow(elapsed, 1.45) * 0.065).toFixed(2));
           sleighMultEl.textContent = `${sleighCurrentMult.toFixed(2)}x`;
-          const prog = Math.min(1, (sleighCurrentMult - 1) / 3.8);
-          drawSleighScene(prog, now / 1000, false);
+          const prog = Math.min(1, (sleighCurrentMult - 1) / 3.6);
+          drawSleighScene(prog, now / 1000, 0);
           updateSleighUI();
 
           if (sleighCurrentMult >= sleighCrashAt) {
             sleighRunning = false;
             sleighMultEl.textContent = `${sleighCrashAt.toFixed(2)}x`;
             sleighMultEl.className = "sleigh-mult crashed";
-            sleighSubEl.textContent = "Накрыла метель";
-            drawSleighScene(prog, now / 1000, true);
+            sleighSubEl.textContent = "Северный вихрь";
+            playSwirlLoseAnimation(prog);
             playSound("lose");
             triggerFrostEffect();
-            pushHistory(`🛷 Сани (${sleighCrashAt.toFixed(2)}x)`, false, sleighActiveBet, 0);
             sleighStatus.className = "status-banner lose";
-            sleighStatus.textContent = `❄ Метель накрыла сани на ${sleighCrashAt.toFixed(2)}x! ${randomLosePhrase()}`;
+            sleighStatus.textContent = `❄ Вихрь увёл сани на ${sleighCrashAt.toFixed(2)}x! ${randomLosePhrase()}`;
             updateSleighUI();
             return;
           }
@@ -2130,19 +2536,19 @@
         sleighRunning = false;
         const payout = Math.floor(sleighActiveBet * sleighCurrentMult);
         balance += payout;
+        pushTx(`🛷 Выигрыш Сани ${sleighCurrentMult.toFixed(2)}x`, true, 0, payout);
         saveState();
         sleighMultEl.className = "sleigh-mult";
         sleighSubEl.textContent = "Успешный забор!";
         playSound("win");
         triggerPartyPopper();
-        pushHistory(`🛷 Сани (${sleighCurrentMult.toFixed(2)}x)`, true, sleighActiveBet, payout);
         sleighStatus.className = "status-banner win";
         sleighStatus.textContent = `🎉 Успел! Забрано +${payout} ⭐ на ${sleighCurrentMult.toFixed(2)}x`;
         refreshAllBalances();
       }
     };
 
-    // 3. Живые «дышащие» мешки Деда Мороза
+    // 3. Живые мешки с анимацией открытия и проигрыша
     const sacksGrid = document.getElementById("sacksGrid");
     const sacksBetInput = document.getElementById("sacksBetInput");
     const sacksMaxView = document.getElementById("sacksMaxView");
@@ -2158,15 +2564,10 @@
             <stop offset="100%" stop-color="#690712" />
           </radialGradient>
         </defs>
-        <!-- Горловина мешка -->
         <path d="M27,18 C22,12 24,7 30,9 C35,11 45,11 50,9 C56,7 58,12 53,18 Z" fill="#d92338" stroke="#ffd45e" stroke-width="1.5" />
-        <!-- Золотая завязка -->
         <rect x="27" y="17" width="26" height="5.5" rx="2.5" fill="#ffd45e" />
-        <!-- Объёмный мешок -->
         <path d="M28,22 C13,32 10,56 20,66 C28,73 52,73 60,66 C70,56 67,32 52,22 Z" fill="url(#sackRed)" stroke="#ffd45e" stroke-width="1.8" />
-        <!-- Блик на ткани -->
         <path d="M24,33 C20,42 20,52 24,59" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3" stroke-linecap="round" />
-        <!-- Золотая звезда на мешке -->
         <polygon points="40,36 42.8,42 49.3,42.8 44.5,47.2 45.8,53.6 40,50.4 34.2,53.6 35.5,47.2 30.7,42.8 37.2,42" fill="#ffd45e" />
       </svg>
     `;
@@ -2199,6 +2600,7 @@
 
       sacksLocked = true;
       balance -= bet;
+      pushTx("🎅 Ставка · Мешки", false, bet, 0);
 
       const pool = [3.0, 1.5, 0.5, 0];
       for (let i = pool.length - 1; i > 0; i--) {
@@ -2209,7 +2611,9 @@
       const cards = sacksGrid.querySelectorAll(".sack-card");
       cards.forEach((c, idx) => {
         const m = pool[idx];
-        c.classList.add(m >= 1 ? "revealed-win" : "revealed-lose");
+        const isWinCard = m >= 1;
+        c.classList.add(isWinCard ? "revealed-win" : "revealed-lose", "opening");
+        if (idx === chosenIdx && !isWinCard) c.classList.add("lose-shake");
         c.innerHTML = `
           <div class="sack-prize-ico">${m === 3 ? "👑" : m === 1.5 ? "⭐" : m === 0.5 ? "🍬" : "🧊"}</div>
           <div class="sack-label">${m > 0 ? `x${m} (${Math.floor(bet * m)} ⭐)` : "Ледышка (0 ⭐)"}</div>
@@ -2220,16 +2624,18 @@
       const payout = Math.floor(bet * wonMult);
       if (payout >= bet) {
         balance += payout;
+        pushTx(`🎅 Выигрыш Мешок x${wonMult}`, true, 0, payout);
         playSound("win");
         triggerPartyPopper();
-        pushHistory(`🎅 Мешок x${wonMult}`, true, bet, payout);
         sacksStatus.className = "status-banner win";
         sacksStatus.textContent = `🎉 В мешке #${chosenIdx + 1} приз x${wonMult} (+${payout} ⭐)!`;
       } else {
-        if (payout > 0) balance += payout;
+        if (payout > 0) {
+          balance += payout;
+          pushTx(`🎅 Возврат Мешок x${wonMult}`, true, 0, payout);
+        }
         playSound("lose");
         triggerFrostEffect();
-        pushHistory(`🎅 Мешок x${wonMult}`, false, bet, payout);
         sacksStatus.className = "status-banner lose";
         sacksStatus.textContent = payout > 0
           ? `❄ В мешке утешительные ${payout} ⭐. ${randomLosePhrase()}`
@@ -2242,10 +2648,10 @@
       setTimeout(() => {
         sacksLocked = false;
         renderSacks();
-      }, 1700);
+      }, 1750);
     }
 
-    // 4. Сугробы
+    // 4. Сугробы с анимацией открытия и проигрыша
     const snowGrid = document.getElementById("snowGrid");
     const snowBetInput = document.getElementById("snowBetInput");
     const snowPayoutView = document.getElementById("snowPayoutView");
@@ -2295,13 +2701,16 @@
 
     snowBetInput.addEventListener("input", updateSnowUI);
 
-    function renderSnowGrid(revealAll = false) {
+    function renderSnowGrid(revealAll = false, animatedIdx = -1, hitTrapIdx = -1) {
       snowGrid.innerHTML = "";
       for (let i = 0; i < 9; i++) {
         const tile = document.createElement("div");
         tile.className = "snow-tile";
         const isOpened = snowOpened.includes(i);
         const isTrap = snowTrapSet.has(i);
+
+        if (i === animatedIdx) tile.classList.add("reveal-anim");
+        if (i === hitTrapIdx) tile.classList.add("trap", "trap-hit");
 
         if (isOpened && !isTrap) {
           tile.classList.add("safe");
@@ -2326,15 +2735,14 @@
         snowActive = false;
         playSound("lose");
         triggerFrostEffect();
-        renderSnowGrid(true);
-        pushHistory(`⛄ Сугробы (${snowTrapsCount} лов.)`, false, snowBet, 0);
+        renderSnowGrid(true, -1, idx);
         snowStatus.className = "status-banner lose";
         snowStatus.textContent = `❄ Ледяная ловушка! ${randomLosePhrase()}`;
         updateSnowUI();
       } else {
         snowOpened.push(idx);
         playSound("tick");
-        renderSnowGrid(false);
+        renderSnowGrid(false, idx, -1);
         updateSnowUI();
         snowStatus.className = "status-banner win";
         snowStatus.textContent = `⭐ Найдены звёзды! Множитель ${getSnowMult().toFixed(2)}x`;
@@ -2350,6 +2758,7 @@
           return;
         }
         balance -= bet;
+        pushTx(`⛄ Ставка · Сугробы (${snowTrapsCount} лов.)`, false, bet, 0);
         snowBet = bet;
         snowActive = true;
         snowOpened = [];
@@ -2366,12 +2775,12 @@
         const mult = getSnowMult();
         const payout = Math.floor(snowBet * mult);
         balance += payout;
+        pushTx(`⛄ Выигрыш Сугробы ${mult.toFixed(2)}x`, true, 0, payout);
         snowActive = false;
         saveState();
         renderSnowGrid(true);
         playSound("win");
         triggerPartyPopper();
-        pushHistory(`⛄ Сугробы (${mult.toFixed(2)}x)`, true, snowBet, payout);
         snowStatus.className = "status-banner win";
         snowStatus.textContent = `🎉 Забрано +${payout} ⭐ (${mult.toFixed(2)}x)!`;
         refreshAllBalances();
@@ -2449,6 +2858,7 @@
       playSound("win");
       triggerPartyPopper();
       balance += reward.stars;
+      pushTx(`🎁 Ежедневный дроп · День ${reward.day}`, true, 0, reward.stars);
       claimedCount += 1;
       lastClaimTimestamp = Date.now();
       saveState();
@@ -2462,11 +2872,11 @@
     setInterval(renderAllDaily, 1000);
 
     // Старт
-    drawSleighScene(0, 0, false);
+    drawSleighScene(0, 0, 0);
     renderSacks();
     renderSnowGrid(false);
     renderAllDaily();
-    renderHistory();
+    renderProfileAndTx();
     refreshAllBalances();
   </script>
 </body>
