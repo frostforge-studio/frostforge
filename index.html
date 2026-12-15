@@ -1,0 +1,640 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FROSTFORGE — Winter Edition</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-1: #070d19;
+      --bg-2: #0f1d36;
+      --card: rgba(16, 28, 52, 0.85);
+      --border: rgba(125, 211, 252, 0.25);
+      --accent: #38bdf8;
+      --accent-2: #fbbf24;
+      --success: #34d399;
+      --danger: #f87171;
+      --text: #f0f9ff;
+      --muted: #94a3b8;
+      --glow: rgba(56, 189, 248, 0.45);
+    }
+
+    body.cyber-mode {
+      --bg-1: #090514;
+      --bg-2: #170b2e;
+      --card: rgba(24, 14, 46, 0.88);
+      --border: rgba(217, 70, 239, 0.3);
+      --accent: #e879f9;
+      --accent-2: #22d3ee;
+      --glow: rgba(232, 121, 249, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 75%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      padding: 16px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand { display: flex; flex-direction: column; }
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .player-name { font-size: 12px; color: var(--muted); }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--accent-2); }
+    .stat-val.cyan { color: var(--accent); }
+
+    .forge-zone {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .item-tier {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .core-btn {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: radial-gradient(circle, rgba(255,255,255,0.18), rgba(56,189,248,0.08) 65%, transparent);
+      box-shadow: 0 0 32px var(--glow), inset 0 0 24px var(--glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .core-btn:active { transform: scale(0.93); }
+    .core-icon { font-size: 46px; line-height: 1; }
+    .core-sub { font-size: 12px; font-weight: 700; margin-top: 6px; color: var(--text); }
+
+    .floater {
+      position: absolute;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-2);
+      pointer-events: none;
+      animation: floatUp 0.8s ease-out forwards;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-55px) scale(1.15); }
+    }
+
+    .upgrade-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .chance-badge {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .roulette-bar {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(248, 113, 113, 0.28);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .roulette-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--success), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .roulette-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 4px;
+      background: #fff;
+      box-shadow: 0 0 8px #fff;
+      left: 0%;
+      opacity: 0;
+    }
+
+    .insure-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .insure-row input { width: 16px; height: 16px; accent-color: var(--accent-2); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #06101f;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: opacity 0.2s, transform 0.08s;
+    }
+    .primary-btn:active { transform: scale(0.98); }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .status-log {
+      text-align: center;
+      font-size: 13px;
+      min-height: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .shop {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .shop-title { font-size: 14px; font-weight: 800; color: var(--text); }
+
+    .shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .shop-info { display: flex; flex-direction: column; gap: 2px; }
+    .shop-name { font-size: 13px; font-weight: 700; }
+    .shop-desc { font-size: 11px; color: var(--muted); }
+
+    .buy-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-title">FROSTFORGE</span>
+        <span class="player-name" id="player-label">Мастер кузни</span>
+      </div>
+      <button class="theme-btn" id="theme-toggle">❄️ Зима</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Осколки</div>
+        <div class="stat-val" id="coins-val">100</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Ранг клинка</div>
+        <div class="stat-val cyan" id="level-val">+1</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">В секунду</div>
+        <div class="stat-val" id="auto-val">0/с</div>
+      </div>
+    </div>
+
+    <div class="forge-zone" id="forge-zone">
+      <div class="item-tier" id="tier-name">Ледяной осколок</div>
+      <button class="core-btn" id="core-btn">
+        <span class="core-icon" id="core-icon">❄️</span>
+        <span class="core-sub" id="click-power">+10 за удар</span>
+      </button>
+    </div>
+
+    <div class="upgrade-card">
+      <div class="upg-head">
+        <span>Заточка до <strong id="next-lvl">+2</strong></span>
+        <span class="chance-badge" id="chance-label">Шанс 85%</span>
+      </div>
+
+      <div class="roulette-bar">
+        <div class="roulette-fill" id="roulette-fill" style="width: 85%"></div>
+        <div class="roulette-needle" id="roulette-needle"></div>
+      </div>
+
+      <label class="insure-row">
+        <span>🛡️ Страховка синтеза (+35% цены, возврат 50%)</span>
+        <input type="checkbox" id="insure-check" />
+      </label>
+
+      <button class="primary-btn" id="forge-btn">Заточить (50)</button>
+      <div class="status-log" id="status-log">Нажми на ядро, чтобы добыть осколки</div>
+    </div>
+
+    <div class="shop">
+      <div class="shop-title">Модули кузни</div>
+
+      <div class="shop-item">
+        <div class="shop-info">
+          <span class="shop-name" id="m1-name">Крио-молот (ур. 1)</span>
+          <span class="shop-desc">Усиливает добычу за каждый клик</span>
+        </div>
+        <button class="buy-btn" id="m1-btn">40</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="shop-info">
+          <span class="shop-name" id="m2-name">Авто-горн (ур. 0)</span>
+          <span class="shop-desc">Добывает осколки каждую секунду</span>
+        </div>
+        <button class="buy-btn" id="m2-btn">75</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="shop-info">
+          <span class="shop-name" id="m3-name">Гирлянда удачи (ур. 0)</span>
+          <span class="shop-desc">+3% к шансу успешной заточки</span>
+        </div>
+        <button class="buy-btn" id="m3-btn">120</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user && user.first_name) {
+        document.getElementById("player-label").textContent = `Кузнец: ${user.first_name}`;
+      }
+    }
+
+    function haptic(type) {
+      if (!tg || !tg.HapticFeedback) return;
+      if (type === "light") tg.HapticFeedback.impactOccurred("light");
+      if (type === "success") tg.HapticFeedback.notificationOccurred("success");
+      if (type === "error") tg.HapticFeedback.notificationOccurred("error");
+    }
+
+    const TIERS = [
+      { min: 1, name: "Ледяной осколок", icon: "❄️" },
+      { min: 3, name: "Крио-клинок", icon: "🗡️" },
+      { min: 6, name: "Северный реактор", icon: "💠" },
+      { min: 10, name: "Звезда Солнцестояния", icon: "🌟" },
+      { min: 15, name: "Артефакт FROSTFORGE", icon: "👑" }
+    ];
+
+    const defaultState = {
+      coins: 100,
+      level: 1,
+      hammer: 1,
+      autoForge: 0,
+      luck: 0,
+      winter: true
+    };
+
+    let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem("FROSTFORGE_save") || "{}"));
+    let spinning = false;
+
+    function save() {
+      localStorage.setItem("FROSTFORGE_save", JSON.stringify(state));
+    }
+
+    function getClickPower() {
+      return (8 + state.hammer * 4) * state.level;
+    }
+
+    function getAutoIncome() {
+      return state.autoForge * 5 * state.level;
+    }
+
+    function getSuccessChance() {
+      const base = Math.max(22, 90 - (state.level - 1) * 6);
+      return Math.min(95, base + state.luck * 3);
+    }
+
+    function getUpgradeCost() {
+      const raw = Math.floor(50 * Math.pow(1.48, state.level - 1));
+      const insured = document.getElementById("insure-check").checked;
+      return insured ? Math.floor(raw * 1.35) : raw;
+    }
+
+    function getHammerCost() { return Math.floor(40 * Math.pow(1.45, state.hammer - 1)); }
+    function getAutoCost() { return Math.floor(75 * Math.pow(1.5, state.autoForge)); }
+    function getLuckCost() { return Math.floor(120 * Math.pow(1.65, state.luck)); }
+
+    function updateTheme() {
+      document.body.classList.toggle("cyber-mode", !state.winter);
+      document.getElementById("theme-toggle").textContent = state.winter ? "❄️ Зима" : "⚡ Неон";
+      document.getElementById("m1-name").textContent = `${state.winter ? "Крио-молот" : "Плазма-молот"} (ур. ${state.hammer})`;
+      document.getElementById("m2-name").textContent = `${state.winter ? "Мастерская мороза" : "Авто-горн"} (ур. ${state.autoForge})`;
+      document.getElementById("m3-name").textContent = `${state.winter ? "Гирлянда удачи" : "Квантовый чип"} (ур. ${state.luck})`;
+    }
+
+    function render() {
+      updateTheme();
+      const chance = getSuccessChance();
+      const cost = getUpgradeCost();
+      const tier = [...TIERS].reverse().find(t => state.level >= t.min) || TIERS[0];
+
+      document.getElementById("coins-val").textContent = Math.floor(state.coins);
+      document.getElementById("level-val").textContent = `+${state.level}`;
+      document.getElementById("auto-val").textContent = `${getAutoIncome()}/с`;
+      document.getElementById("tier-name").textContent = tier.name;
+      document.getElementById("core-icon").textContent = tier.icon;
+      document.getElementById("click-power").textContent = `+${getClickPower()} за удар`;
+
+      document.getElementById("next-lvl").textContent = `+${state.level + 1}`;
+      document.getElementById("chance-label").textContent = `Шанс ${chance}%`;
+      document.getElementById("roulette-fill").style.width = `${chance}%`;
+
+      const forgeBtn = document.getElementById("forge-btn");
+      forgeBtn.textContent = spinning ? "Синтез..." : `Заточить (${cost})`;
+      forgeBtn.disabled = spinning || state.coins < cost;
+
+      const m1Btn = document.getElementById("m1-btn");
+      const m2Btn = document.getElementById("m2-btn");
+      const m3Btn = document.getElementById("m3-btn");
+
+      m1Btn.textContent = getHammerCost();
+      m2Btn.textContent = getAutoCost();
+      m3Btn.textContent = state.luck >= 12 ? "MAX" : getLuckCost();
+
+      m1Btn.disabled = state.coins < getHammerCost();
+      m2Btn.disabled = state.coins < getAutoCost();
+      m3Btn.disabled = state.luck >= 12 || state.coins < getLuckCost();
+    }
+
+    function spawnFloater(x, y, text) {
+      const zone = document.getElementById("forge-zone");
+      const rect = zone.getBoundingClientRect();
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = text;
+      el.style.left = `${(x ? x - rect.left : rect.width / 2) - 18}px`;
+      el.style.top = `${(y ? y - rect.top : rect.height / 2) - 10}px`;
+      zone.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }
+
+    document.getElementById("core-btn").addEventListener("click", (e) => {
+      const gain = getClickPower();
+      state.coins += gain;
+      haptic("light");
+      spawnFloater(e.clientX, e.clientY, `+${gain}`);
+      save();
+      render();
+    });
+
+    document.getElementById("forge-btn").addEventListener("click", () => {
+      const cost = getUpgradeCost();
+      const insured = document.getElementById("insure-check").checked;
+      if (spinning || state.coins < cost) return;
+
+      state.coins -= cost;
+      spinning = true;
+      render();
+
+      const chance = getSuccessChance();
+      const roll = Math.random() * 100;
+      const needle = document.getElementById("roulette-needle");
+      const log = document.getElementById("status-log");
+
+      needle.style.opacity = "1";
+      needle.style.transition = "none";
+      needle.style.left = "0%";
+
+      requestAnimationFrame(() => {
+        needle.style.transition = "left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        needle.style.left = `${Math.min(98, Math.max(2, roll))}%`;
+      });
+
+      setTimeout(() => {
+        spinning = false;
+        if (roll <= chance) {
+          state.level += 1;
+          log.style.color = "var(--success)";
+          log.textContent = `Успех! Ранг повышен до +${state.level}`;
+          haptic("success");
+        } else {
+          const refund = insured ? Math.floor(cost * 0.5) : 0;
+          state.coins += refund;
+          log.style.color = "var(--danger)";
+          log.textContent = insured
+            ? `Сбой синтеза! Страховка вернула ${refund} осколков`
+            : "Сбой синтеза! Попробуй еще раз";
+          haptic("error");
+        }
+        save();
+        render();
+      }, 780);
+    });
+
+    document.getElementById("m1-btn").addEventListener("click", () => {
+      const c = getHammerCost();
+      if (state.coins < c) return;
+      state.coins -= c;
+      state.hammer += 1;
+      haptic("light");
+      save();
+      render();
+    });
+
+    document.getElementById("m2-btn").addEventListener("click", () => {
+      const c = getAutoCost();
+      if (state.coins < c) return;
+      state.coins -= c;
+      state.autoForge += 1;
+      haptic("light");
+      save();
+      render();
+    });
+
+    document.getElementById("m3-btn").addEventListener("click", () => {
+      const c = getLuckCost();
+      if (state.coins < c || state.luck >= 12) return;
+      state.coins -= c;
+      state.luck += 1;
+      haptic("light");
+      save();
+      render();
+    });
+
+    document.getElementById("insure-check").addEventListener("change", render);
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      state.winter = !state.winter;
+      haptic("light");
+      save();
+      render();
+    });
+
+    setInterval(() => {
+      const inc = getAutoIncome();
+      if (inc > 0) {
+        state.coins += inc;
+        save();
+        render();
+      }
+    }, 1000);
+
+    // Снег на фоне
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 1,
+        s: Math.random() * 0.9 + 0.4
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (state.winter) {
+        ctx.fillStyle = "rgba(224, 242, 254, 0.55)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          f.x += Math.sin(f.y * 0.015) * 0.4;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+    drawSnow();
+    render();
+  </script>
+</body>
+</html>
