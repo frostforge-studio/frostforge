@@ -751,10 +751,16 @@
       background: var(--bg-card-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 8px 11px;
+      padding: 8px 10px;
     }
 
     .input-box label { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
+
+    .bet-field-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
 
     .input-box input.bet-digits-only,
     .input-box input.mult-decimal-input {
@@ -765,6 +771,19 @@
       font-size: 15px;
       font-weight: 800;
       outline: none;
+      min-width: 0;
+    }
+
+    .ok-bet-btn {
+      background: rgba(53, 245, 156, 0.18);
+      border: 1px solid rgba(53, 245, 156, 0.45);
+      color: var(--neon-win);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .input-box input[readonly] {
@@ -867,6 +886,15 @@
 
     #wheelCanvas { width: 228px; height: 228px; border-radius: 50%; }
 
+    #wheelBurstCanvas {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      pointer-events: none;
+      z-index: 7;
+    }
+
     .wheel-hud {
       position: absolute;
       width: 88px;
@@ -885,6 +913,7 @@
     .chance-num { font-size: 18px; font-weight: 900; color: var(--neon-win); }
     .chance-lbl { font-size: 10px; color: var(--muted); }
 
+    /* Переливающееся свечение кнопок множителей */
     .mult-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -892,18 +921,36 @@
       margin-bottom: 11px;
     }
 
+    @keyframes multGlowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
     .mult-btn {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
+      position: relative;
+      background: linear-gradient(135deg, rgba(53, 245, 156, 0.14), rgba(88, 235, 255, 0.16), rgba(255, 212, 94, 0.15), rgba(255, 102, 223, 0.14));
+      background-size: 260% 260%;
+      animation: multGlowShift 4.2s ease infinite;
+      border: 1px solid rgba(125, 224, 255, 0.34);
+      box-shadow: 0 0 12px rgba(70, 242, 194, 0.14);
       border-radius: 12px;
       padding: 7px 3px;
       cursor: pointer;
       text-align: center;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .mult-btn.active { border-color: var(--neon-ice); background: rgba(88, 235, 255, 0.16); }
-    .mult-val { font-weight: 800; font-size: 13.5px; color: var(--neon-gold); }
-    .mult-chance { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .mult-btn.active {
+      border-color: #ffffff;
+      background: linear-gradient(135deg, rgba(53, 245, 156, 0.36), rgba(88, 235, 255, 0.36), rgba(255, 212, 94, 0.36), rgba(255, 102, 223, 0.32));
+      background-size: 260% 260%;
+      box-shadow: 0 0 18px rgba(70, 242, 194, 0.55), 0 0 10px rgba(255, 212, 94, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .mult-val { font-weight: 800; font-size: 13.5px; color: var(--neon-gold); text-shadow: 0 0 8px rgba(255, 212, 94, 0.35); }
+    .mult-chance { font-size: 10px; color: var(--text); opacity: 0.85; margin-top: 2px; }
 
     .sleigh-arena {
       position: relative;
@@ -1283,7 +1330,7 @@
   </style>
 </head>
 <body>
-  <!-- Чёткий 3D экран загрузки с ёлочкой, Дедом Морозом, оленем и зайчиком -->
+  <!-- Чёткий 3D экран загрузки -->
   <div class="splash-screen" id="splashScreen">
     <div class="splash-brand">FROSTFORGE</div>
     <div class="splash-sub">NEW YEAR 2027 EDITION</div>
@@ -1468,6 +1515,7 @@
           <div class="wheel-stage" id="wheelStage">
             <div class="zero-anchor" title="0%"></div>
             <canvas id="wheelCanvas" width="456" height="456"></canvas>
+            <canvas id="wheelBurstCanvas" width="552" height="552"></canvas>
             <div class="wheel-hud">
               <div class="chance-num" id="chanceText">65%</div>
               <div class="chance-lbl">ШАНС</div>
@@ -1478,8 +1526,11 @@
 
           <div class="bet-top">
             <div class="input-box">
-              <label for="betInput">Ставка (цифры)</label>
-              <input type="text" inputmode="numeric" pattern="[0-9]*" class="bet-digits-only" id="betInput" value="20" />
+              <label for="betInput">Ставка (Enter / ✓)</label>
+              <div class="bet-field-row">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" class="bet-digits-only" id="betInput" value="20" />
+                <button type="button" class="ok-bet-btn" data-confirm-for="betInput" title="Подтвердить ставку">✓</button>
+              </div>
             </div>
             <div class="input-box">
               <label>Выигрыш (⭐)</label>
@@ -1517,12 +1568,18 @@
 
           <div class="bet-top">
             <div class="input-box">
-              <label for="sleighBetInput">Ставка (цифры)</label>
-              <input type="text" inputmode="numeric" pattern="[0-9]*" class="bet-digits-only" id="sleighBetInput" value="20" />
+              <label for="sleighBetInput">Ставка (Enter / ✓)</label>
+              <div class="bet-field-row">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" class="bet-digits-only" id="sleighBetInput" value="20" />
+                <button type="button" class="ok-bet-btn" data-confirm-for="sleighBetInput" title="Подтвердить ставку">✓</button>
+              </div>
             </div>
             <div class="input-box">
               <label for="sleighAutoInput">Автозабор (x, пусто = выкл)</label>
-              <input type="text" inputmode="decimal" class="mult-decimal-input" id="sleighAutoInput" value="2.20" placeholder="напр. 2.20" />
+              <div class="bet-field-row">
+                <input type="text" inputmode="decimal" enterkeyhint="done" class="mult-decimal-input" id="sleighAutoInput" value="2.20" placeholder="напр. 2.20" />
+                <button type="button" class="ok-bet-btn" data-confirm-for="sleighAutoInput" title="Подтвердить автозабор">✓</button>
+              </div>
             </div>
           </div>
 
@@ -1561,8 +1618,11 @@
 
           <div class="bet-top">
             <div class="input-box">
-              <label for="sacksBetInput">Ставка (цифры)</label>
-              <input type="text" inputmode="numeric" pattern="[0-9]*" class="bet-digits-only" id="sacksBetInput" value="20" />
+              <label for="sacksBetInput">Ставка (Enter / ✓)</label>
+              <div class="bet-field-row">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" class="bet-digits-only" id="sacksBetInput" value="20" />
+                <button type="button" class="ok-bet-btn" data-confirm-for="sacksBetInput" title="Подтвердить ставку">✓</button>
+              </div>
             </div>
             <div class="input-box">
               <label>Макс. куш (⭐)</label>
@@ -1599,8 +1659,11 @@
 
           <div class="bet-top">
             <div class="input-box">
-              <label for="snowBetInput">Ставка (цифры)</label>
-              <input type="text" inputmode="numeric" pattern="[0-9]*" class="bet-digits-only" id="snowBetInput" value="20" />
+              <label for="snowBetInput">Ставка (Enter / ✓)</label>
+              <div class="bet-field-row">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" class="bet-digits-only" id="snowBetInput" value="20" />
+                <button type="button" class="ok-bet-btn" data-confirm-for="snowBetInput" title="Подтвердить ставку">✓</button>
+              </div>
             </div>
             <div class="input-box">
               <label>Можно забрать (⭐)</label>
@@ -1716,11 +1779,10 @@
       }
     }
 
-    // Чёткий 3D экран загрузки (ёлочка + Дед Мороз с оленем + зайчик)
+    // Чёткий 3D экран загрузки
     const splashScreen = document.getElementById("splashScreen");
     const splashBarFill = document.getElementById("splashBarFill");
     const splashCanvas = document.getElementById("splashCanvas");
-    const spCtx = splashCanvas.getContext("2d");
 
     function setupHighDpiCanvas(cvs, cssW, cssH) {
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -1737,7 +1799,6 @@
       const { c, w, h } = setupHighDpiCanvas(splashCanvas, 296, 184);
       c.clearRect(0, 0, w, h);
 
-      // Северное сияние
       const aurora = c.createLinearGradient(0, 12, w, 90);
       aurora.addColorStop(0, "rgba(70, 242, 194, 0.04)");
       aurora.addColorStop(0.5, "rgba(70, 242, 194, 0.26)");
@@ -1751,7 +1812,6 @@
       c.closePath();
       c.fill();
 
-      // Искры и снежинки
       for (let i = 0; i < 20; i++) {
         const sx = (i * 41 + t * 24) % w;
         const sy = 12 + ((i * 29 + t * 14) % (h - 45));
@@ -1761,7 +1821,6 @@
         c.fill();
       }
 
-      // Сугроб снизу
       const snowFloor = c.createLinearGradient(0, h - 42, 0, h);
       snowFloor.addColorStop(0, "#d9f3ff");
       snowFloor.addColorStop(1, "#79b9df");
@@ -1774,7 +1833,7 @@
       c.closePath();
       c.fill();
 
-      // Объёмная 3D ёлочка слева
+      // Ёлочка слева
       c.save();
       c.translate(46, h - 26);
       const trunkGrad = c.createLinearGradient(-7, 0, 7, 0);
@@ -1804,7 +1863,6 @@
         c.fill();
       });
 
-      // Звезда на верхушке ёлки
       c.save();
       c.translate(0, -94);
       c.rotate(Math.sin(t * 2.5) * 0.14);
@@ -1822,7 +1880,6 @@
       c.fill();
       c.restore();
 
-      // Шарики на ёлке
       const orbs = [
         { x: -10, y: -56, col: "#ff58d6" },
         { x: 11, y: -44, col: "#ffd45e" },
@@ -1841,12 +1898,11 @@
       });
       c.restore();
 
-      // Дед Мороз и олень в центре/справа
+      // Дед Мороз и олень
       c.save();
       c.translate(154 + Math.cos(t * 1.8) * 6, 86 + Math.sin(t * 3.2) * 5);
       c.rotate(Math.cos(t * 3.2) * 0.05 - 0.04);
 
-      // Полозья саней
       c.strokeStyle = "#ffd45e";
       c.lineWidth = 3;
       c.lineCap = "round";
@@ -1856,7 +1912,6 @@
       c.quadraticCurveTo(35, 20, 33, 10);
       c.stroke();
 
-      // Корпус саней с объёмом
       const sleighG = c.createLinearGradient(0, -4, 0, 16);
       sleighG.addColorStop(0, "#ff4d61");
       sleighG.addColorStop(0.6, "#b01224");
@@ -1874,7 +1929,6 @@
       c.lineWidth = 1.8;
       c.stroke();
 
-      // Дед Мороз
       const coatG = c.createRadialGradient(-4, -12, 2, -2, -8, 22);
       coatG.addColorStop(0, "#ff5c6e");
       coatG.addColorStop(0.7, "#c9182b");
@@ -1884,7 +1938,6 @@
       c.ellipse(-2, -9, 14, 16, 0, 0, Math.PI * 2);
       c.fill();
 
-      // Лицо и борода
       c.fillStyle = "#ffe5d4";
       c.beginPath();
       c.arc(1, -25, 8.2, 0, Math.PI * 2);
@@ -1897,7 +1950,6 @@
       c.closePath();
       c.fill();
 
-      // Шапка
       c.fillStyle = "#d91c30";
       c.beginPath();
       c.moveTo(-8, -30);
@@ -1910,7 +1962,6 @@
       c.arc(-15, -38, 3.8, 0, Math.PI * 2);
       c.fill();
 
-      // Олень впереди саней
       c.save();
       c.translate(58, -4);
       c.rotate(Math.sin(t * 9) * 0.08);
@@ -1927,7 +1978,6 @@
       c.beginPath();
       c.ellipse(20, -14, 8.5, 5.5, 0.1, 0, Math.PI * 2);
       c.fill();
-      // Нос
       c.fillStyle = "#ff4d6d";
       c.shadowColor = "#ff4d6d";
       c.shadowBlur = 8;
@@ -1935,7 +1985,6 @@
       c.arc(28, -13, 3.2, 0, Math.PI * 2);
       c.fill();
       c.shadowBlur = 0;
-      // Рога
       c.strokeStyle = "#f5d7ad";
       c.lineWidth = 2.2;
       c.beginPath();
@@ -1945,7 +1994,7 @@
 
       c.restore();
 
-      // Прыгающий 3D зайчик справа внизу
+      // Прыгающий зайчик справа
       const bunnyHop = Math.abs(Math.sin(t * 5.2)) * 9;
       c.save();
       c.translate(256, h - 25 - bunnyHop);
@@ -1959,7 +2008,6 @@
       c.beginPath();
       c.arc(0, -5, 7.5, 0, Math.PI * 2);
       c.fill();
-      // Ушки
       c.beginPath();
       c.ellipse(-3.5, -16, 2.8, 8.5, -0.15, 0, Math.PI * 2);
       c.ellipse(3.5, -16, 2.8, 8.5, 0.15, 0, Math.PI * 2);
@@ -2007,10 +2055,45 @@
       } catch (_) {}
     }
 
+    // Подтверждение ставок и автозабора с закрытием клавиатуры (blur)
+    function confirmInputField(inp, closeKeyboard = true) {
+      if (!inp) return;
+      if (inp.classList.contains("bet-digits-only")) {
+        const clean = inp.value.replace(/[^0-9]/g, "");
+        let num = parseInt(clean, 10);
+        if (isNaN(num) || num < 1) num = 1;
+        if (balance > 0 && num > balance) num = balance;
+        inp.value = String(num);
+      } else if (inp.classList.contains("mult-decimal-input")) {
+        let clean = inp.value.replace(/[^0-9.]/g, "");
+        const parts = clean.split(".");
+        if (parts.length > 2) clean = `${parts[0]}.${parts.slice(1).join("")}`;
+        const val = parseFloat(clean);
+        if (!clean || isNaN(val)) {
+          inp.value = "";
+        } else {
+          inp.value = String(Math.min(50, Math.max(1.05, Number(val.toFixed(2)))));
+        }
+      }
+      inp.dispatchEvent(new Event("input"));
+      if (closeKeyboard && typeof inp.blur === "function") {
+        inp.blur();
+      }
+    }
+
     document.querySelectorAll("input.bet-digits-only").forEach((inp) => {
       inp.addEventListener("input", () => {
         const clean = inp.value.replace(/[^0-9]/g, "");
         if (inp.value !== clean) inp.value = clean;
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          confirmInputField(inp, true);
+        }
+      });
+      inp.addEventListener("blur", () => {
+        confirmInputField(inp, false);
       });
     });
 
@@ -2023,6 +2106,25 @@
       if (sleighAutoInput.value !== clean) sleighAutoInput.value = clean;
       const val = parseFloat(clean);
       sleighAutoTargetView.value = !isNaN(val) && val >= 1.05 ? `${val.toFixed(2)}x` : "Выкл";
+    });
+    sleighAutoInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        confirmInputField(sleighAutoInput, true);
+      }
+    });
+    sleighAutoInput.addEventListener("blur", () => {
+      confirmInputField(sleighAutoInput, false);
+    });
+
+    document.querySelectorAll(".ok-bet-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const target = document.getElementById(btn.dataset.confirmFor);
+        confirmInputField(target, true);
+        playSound("click");
+        vibrateFeedback("click");
+        showToast("✅ Значение подтверждено");
+      };
     });
 
     function getAutoCashoutMult() {
@@ -2075,7 +2177,7 @@
       fxLayer.appendChild(flake);
     }
 
-    // Салют
+    // Общий салют по экрану
     const fwCanvas = document.getElementById("fireworksCanvas");
     const fwCtx = fwCanvas.getContext("2d");
     let fwParticles = [];
@@ -2136,6 +2238,63 @@
       setTimeout(() => spawnBurst(w * 0.72, h * 0.24), 180);
       setTimeout(() => spawnBurst(w * 0.5, h * 0.34), 360);
       if (!fwRaf) fwRaf = requestAnimationFrame(loopFireworks);
+    }
+
+    // Отдельный салют по центру колеса при победе
+    const wheelBurstCanvas = document.getElementById("wheelBurstCanvas");
+    const wbCtx = wheelBurstCanvas.getContext("2d");
+    let wheelSparks = [];
+    let wheelBurstRaf = null;
+
+    function triggerWheelCenterFirework() {
+      const cx = wheelBurstCanvas.width / 2;
+      const cy = wheelBurstCanvas.height / 2;
+      const colors = ["#35f59c", "#58ebff", "#ffd45e", "#ff66df", "#ffffff"];
+      for (let ring = 0; ring < 2; ring++) {
+        const count = ring === 0 ? 28 : 18;
+        const baseSpeed = ring === 0 ? 3.2 : 1.9;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + ring * 0.2;
+          const spd = baseSpeed + Math.random() * 1.8;
+          wheelSparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            alpha: 1,
+            decay: 0.022 + Math.random() * 0.012,
+            color: colors[(i + ring) % colors.length],
+            size: 2.6 + Math.random() * 2.2
+          });
+        }
+      }
+      if (!wheelBurstRaf) wheelBurstRaf = requestAnimationFrame(loopWheelBurst);
+    }
+
+    function loopWheelBurst() {
+      wbCtx.clearRect(0, 0, wheelBurstCanvas.width, wheelBurstCanvas.height);
+      wheelSparks = wheelSparks.filter((s) => s.alpha > 0.02);
+      wheelSparks.forEach((s) => {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.96;
+        s.vy *= 0.96;
+        s.alpha -= s.decay;
+        wbCtx.save();
+        wbCtx.globalAlpha = Math.max(0, s.alpha);
+        wbCtx.shadowColor = s.color;
+        wbCtx.shadowBlur = 10;
+        wbCtx.fillStyle = s.color;
+        wbCtx.beginPath();
+        wbCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        wbCtx.fill();
+        wbCtx.restore();
+      });
+      if (wheelSparks.length > 0) {
+        wheelBurstRaf = requestAnimationFrame(loopWheelBurst);
+      } else {
+        wheelBurstRaf = null;
+      }
     }
 
     const frostOverlay = document.getElementById("frostOverlay");
@@ -2270,7 +2429,7 @@
     }
 
     // Состояние
-    const STORAGE_KEY = "frostforge_state_2027_v5";
+    const STORAGE_KEY = "frostforge_state_2027_v6";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
@@ -2333,7 +2492,7 @@
       showToast(soundEnabled ? "🔊 Звуковые эффекты включены" : "🔇 Звук выключен");
     };
 
-    // Новогодние квесты
+    // Квесты
     function getQuestsData() {
       return [
         { id: "q_rounds_5", title: "Сыграть 5 раундов в любых играх", progress: Math.min(5, totalRounds), target: 5, reward: 12 },
@@ -2707,7 +2866,7 @@
           if (btn.dataset.add) inputEl.value = String(getNumericBet(inputEl) + Number(btn.dataset.add));
           else if (btn.dataset.set) inputEl.value = String(Number(btn.dataset.set));
           else if (btn.dataset.all) inputEl.value = String(Math.max(1, balance));
-          inputEl.dispatchEvent(new Event("input"));
+          confirmInputField(inputEl, true);
         };
       });
     });
@@ -3017,7 +3176,7 @@
     }
     requestAnimationFrame(animateHeroSanta);
 
-    // 1. Колесо с переливающейся шкалой шанса
+    // 1. Колесо с переливающейся шкалой + салют по центру при победе
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
       { mult: 2.0, chance: 47.5 },
@@ -3053,7 +3212,6 @@
 
       ctx.clearRect(0, 0, size, size);
 
-      // Внешнее переливающееся кольцо-ореол
       const ringShift = (t * 0.25) % 1;
       const ringGrad = ctx.createLinearGradient(
         cx + Math.cos(ringShift * Math.PI * 2) * outerR,
@@ -3076,7 +3234,6 @@
       const aWin = rightFractionToCanvasAngle(winFrac);
       const aEnd = rightFractionToCanvasAngle(1);
 
-      // Тёмная зона шанса
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, aWin, aEnd, true);
       ctx.arc(cx, cy, innerR, aEnd, aWin, false);
@@ -3084,7 +3241,6 @@
       ctx.fillStyle = "rgba(15, 36, 66, 0.94)";
       ctx.fill();
 
-      // Переливающаяся шкала шанса
       const pulsePhase = t * 1.6;
       const gX1 = cx + Math.cos(pulsePhase) * outerR;
       const gY1 = cy + Math.sin(pulsePhase) * outerR;
@@ -3108,7 +3264,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Насечки шкалы
       for (let i = 0; i < 24; i++) {
         const a = rightFractionToCanvasAngle(i / 24);
         ctx.beginPath();
@@ -3119,7 +3274,6 @@
         ctx.stroke();
       }
 
-      // Снежок
       const markerAngle = rightFractionToCanvasAngle(ballPosDeg / 360);
       const midR = (outerR + innerR) / 2;
       const bx = cx + Math.cos(markerAngle) * midR;
@@ -3181,6 +3335,7 @@
 
     spinBtn.onclick = () => {
       if (isWheelSpinning) return;
+      confirmInputField(betInput, true);
       const bet = getNumericBet(betInput);
       if (bet < 1 || bet > balance) {
         wheelStatus.className = "status-banner lose";
@@ -3235,6 +3390,7 @@
           drawWheel(now);
           if (isWin) {
             const bigWin = selectedMult.mult >= 3 || payout >= 100;
+            triggerWheelCenterFirework();
             playSound(bigWin ? "firework" : "win");
             vibrateFeedback("win");
             triggerPartyPopper(bigWin);
@@ -3412,6 +3568,8 @@
 
     sleighBtn.onclick = () => {
       if (!sleighRunning) {
+        confirmInputField(sleighBetInput, false);
+        confirmInputField(sleighAutoInput, true);
         const bet = getNumericBet(sleighBetInput);
         if (bet < 1 || bet > balance) {
           sleighStatus.className = "status-banner lose";
@@ -3526,6 +3684,7 @@
 
     function pickSack(chosenIdx) {
       if (sacksLocked) return;
+      confirmInputField(sacksBetInput, true);
       const bet = getNumericBet(sacksBetInput);
       if (bet < 1 || bet > balance) {
         sacksStatus.className = "status-banner lose";
@@ -3704,6 +3863,7 @@
 
     snowActionBtn.onclick = () => {
       if (!snowActive) {
+        confirmInputField(snowBetInput, true);
         const bet = getNumericBet(snowBetInput);
         if (bet < 1 || bet > balance) {
           snowStatus.className = "status-banner lose";
