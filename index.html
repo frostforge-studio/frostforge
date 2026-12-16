@@ -73,7 +73,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    button, .tile-card, .flip-card, .snow-flip, .mult-btn, .q-btn, .diff-btn, .av-choice {
+    button, .tile-card, .flip-card, .snow-flip, .mult-btn, .q-btn, .diff-btn, .av-choice, .case-box-card {
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
@@ -82,7 +82,8 @@
     .mult-btn:active,
     .q-btn:active,
     .diff-btn:active,
-    .av-choice:active {
+    .av-choice:active,
+    .case-box-card:active {
       transform: scale(0.965);
     }
 
@@ -104,7 +105,16 @@
       100% { opacity: 0; transform: translate(-50%, -14px) scale(0.96); }
     }
 
+    @keyframes caseShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.04); }
+      40% { transform: rotate(6deg) scale(1.06); }
+      60% { transform: rotate(-4deg) scale(1.04); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+
     .balance-pop { animation: balancePop 0.35s ease; }
+    .case-shaking { animation: caseShake 0.45s ease-in-out infinite; }
 
     /* ================= HUD GARLAND ================= */
     .hud-garland-wrap {
@@ -306,6 +316,7 @@
       border-radius: 20px; padding: 14px; cursor: pointer;
       display: flex; flex-direction: column; gap: 6px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
     }
+    .tile-card.wide-tile { grid-column: span 2; }
     .tile-card:hover { border-color: var(--stroke-glow); }
     .tile-top { display: flex; align-items: center; justify-content: space-between; }
     .tile-ico-wrap {
@@ -345,12 +356,12 @@
 
     /* ================= SEGMENTED TABS ================= */
     .seg-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
       background: var(--surface-1); border: 1px solid var(--stroke); border-radius: 16px; padding: 5px;
     }
     .seg-btn {
       background: transparent; border: 1px solid transparent; border-radius: 12px;
-      padding: 8px 4px; color: var(--text-dim); font-weight: 800; font-size: 11px;
+      padding: 8px 2px; color: var(--text-dim); font-weight: 800; font-size: 10px;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
     .seg-btn.active {
@@ -359,6 +370,84 @@
 
     .game-panel { display: none; }
     .game-panel.active { display: block; animation: fadeSlideUp 0.2s ease; }
+
+    /* ================= CASES ARENA (GURMANCASE / FROSTICASE / FROGE্CASE) ================= */
+    .cases-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .case-box-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--stroke);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .case-box-card.selected {
+      border-color: var(--accent-gold-bright);
+      background: rgba(251, 191, 36, 0.12);
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.18);
+    }
+    .case-box-ico { font-size: 26px; line-height: 1.1; }
+    .case-box-name { font-size: 11px; font-weight: 900; letter-spacing: 0.2px; }
+    .case-box-price { font-size: 11px; font-weight: 800; color: var(--accent-gold-bright); }
+
+    .case-spinner-stage {
+      background: linear-gradient(155deg, rgba(16, 37, 66, 0.65), rgba(9, 15, 30, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 16px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    body.light-theme .case-spinner-stage {
+      background: linear-gradient(155deg, #f0f9ff, #e0f2fe);
+    }
+    .case-hero-icon {
+      font-size: 48px;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .case-title-big { font-size: 16px; font-weight: 900; margin-bottom: 3px; }
+    .case-desc-small { font-size: 11.5px; color: var(--text-dim); margin-bottom: 10px; }
+
+    .case-loot-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      justify-content: flex-start;
+      scrollbar-width: none;
+    }
+    .case-loot-strip::-webkit-scrollbar { display: none; }
+    .loot-chip {
+      flex-shrink: 0;
+      background: var(--surface-1);
+      border: 1px solid var(--stroke);
+      border-radius: 11px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .loot-chip.hit {
+      border-color: var(--accent-mint);
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      transform: scale(1.06);
+    }
 
     /* ================= SLEIGH CRASH ARENA ================= */
     .crash-history-bar { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
@@ -774,6 +863,15 @@
       </div>
 
       <div class="modes-grid">
+        <div class="tile-card wide-tile" data-open-game="cases">
+          <div class="tile-top">
+            <div class="tile-ico-wrap">📦</div>
+            <span class="tile-pill">3 КЕЙСА · 2027</span>
+          </div>
+          <div class="tile-title">GurmanCase · FrostiCase · FrogeCase</div>
+          <div class="tile-sub">Открывай новогодние кейсы с дропом звёзд до 120 ⭐</div>
+        </div>
+
         <div class="tile-card" data-open-game="sleigh">
           <div class="tile-top">
             <div class="tile-ico-wrap">🛷</div>
@@ -826,6 +924,7 @@
       <div class="seg-tabs">
         <button class="seg-btn active" data-tab="sleigh"><span>🛷</span><span>Сани</span></button>
         <button class="seg-btn" data-tab="wheel"><span>⚡</span><span>Апгрейд</span></button>
+        <button class="seg-btn" data-tab="cases"><span>📦</span><span>Кейсы</span></button>
         <button class="seg-btn" data-tab="sacks"><span>🎅</span><span>Мешки</span></button>
         <button class="seg-btn" data-tab="snow"><span>⛄</span><span>Сугробы</span></button>
       </div>
@@ -954,7 +1053,45 @@
         </div>
       </div>
 
-      <!-- TAB 3: SANTA GIFT SACKS -->
+      <!-- TAB 3: CASES (GURMANCASE / FROSTICASE / FROGE্CASE) -->
+      <div class="game-panel" id="panel-cases">
+        <div class="glass-card">
+          <div class="card-head">
+            <span class="card-label">Кейсы · FrostForge 2027</span>
+            <span class="badge-chip" id="selectedCaseBadge">GurmanCase</span>
+          </div>
+
+          <div class="cases-picker-grid" id="casesPickerGrid">
+            <div class="case-box-card selected" data-case="GurmanCase">
+              <div class="case-box-ico">🍽️</div>
+              <div class="case-box-name">GurmanCase</div>
+              <div class="case-box-price mono">25 ⭐</div>
+            </div>
+            <div class="case-box-card" data-case="FrostiCase">
+              <div class="case-box-ico">❄️</div>
+              <div class="case-box-name">FrostiCase</div>
+              <div class="case-box-price mono">15 ⭐</div>
+            </div>
+            <div class="case-box-card" data-case="FrogeCase">
+              <div class="case-box-ico">🐸</div>
+              <div class="case-box-name">FrogeCase</div>
+              <div class="case-box-price mono">40 ⭐</div>
+            </div>
+          </div>
+
+          <div class="case-spinner-stage">
+            <div class="case-hero-icon" id="caseHeroIcon">🍽️</div>
+            <div class="case-title-big" id="caseTitleBig">GurmanCase</div>
+            <div class="case-desc-small" id="caseDescSmall">Праздничный гурман-бокс: от 5 до 60 ⭐</div>
+            <div class="case-loot-strip mono" id="caseLootStrip"></div>
+          </div>
+
+          <button class="cta-main" id="openCaseBtn">ОТКРЫТЬ GURMANCASE ЗА 25 ⭐</button>
+          <div class="status-strip" id="caseStatus">Выбери кейс и жми открыть — дроп сразу упадёт на баланс.</div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SANTA GIFT SACKS -->
       <div class="game-panel" id="panel-sacks">
         <div class="glass-card">
           <div class="card-head">
@@ -993,7 +1130,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: SNOW 4x4 -->
+      <!-- TAB 5: SNOW 4x4 -->
       <div class="game-panel" id="panel-snow">
         <div class="glass-card">
           <div class="card-head">
@@ -1630,12 +1767,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v20";
+    const STORAGE_KEY = "frostforge_state_2027_v21";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v19");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v20");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -1860,6 +1997,7 @@
       }
       updateSleighButtonUI();
       updateUpgraderUI();
+      updateCaseUI();
       updateSacksUI();
       updateSnowUI();
     }
@@ -1953,6 +2091,7 @@
       document.querySelector(`.seg-btn[data-tab="${tab}"]`).classList.add("active");
       document.getElementById(`panel-${tab}`).classList.add("active");
       if (tab === "wheel") drawUpgraderRing();
+      if (tab === "cases") updateCaseUI();
       if (tab === "sacks") drawAllSackCanvases();
     }
     document.querySelectorAll(".dock-btn").forEach((b) => (b.onclick = () => { playSound("click"); switchScreen(b.dataset.screen); }));
@@ -2230,7 +2369,7 @@
     requestAnimationFrame(renderSleighFrame);
 
     // =========================================================================
-    // 2. 2D/3D UPGRADER RING (SMOOTH NO-JERK DECEL + CLEAN 2027 CORE)
+    // 2. 2D/3D UPGRADER RING
     // =========================================================================
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
@@ -2433,7 +2572,170 @@
     };
 
     // =========================================================================
-    // 3. SANTA GIFT SACKS
+    // 3. CASES (GURMANCASE / FROSTICASE / FROGE্CASE)
+    // =========================================================================
+    const CASES_CATALOG = {
+      GurmanCase: {
+        name: "GurmanCase",
+        icon: "🍽️",
+        price: 25,
+        desc: "Гурман-бокс: от 5 до 60 ⭐ с праздничными угощениями",
+        pool: [
+          { label: "5 ⭐", stars: 5, weight: 28 },
+          { label: "15 ⭐", stars: 15, weight: 26 },
+          { label: "25 ⭐", stars: 25, weight: 22 },
+          { label: "40 ⭐", stars: 40, weight: 15 },
+          { label: "60 ⭐", stars: 60, weight: 9 }
+        ]
+      },
+      FrostiCase: {
+        name: "FrostiCase",
+        icon: "❄️",
+        price: 15,
+        desc: "Ледяной кейс: быстрые дропы от 3 до 35 ⭐",
+        pool: [
+          { label: "3 ⭐", stars: 3, weight: 28 },
+          { label: "10 ⭐", stars: 10, weight: 28 },
+          { label: "18 ⭐", stars: 18, weight: 22 },
+          { label: "25 ⭐", stars: 25, weight: 14 },
+          { label: "35 ⭐", stars: 35, weight: 8 }
+        ]
+      },
+      FrogeCase: {
+        name: "FrogeCase",
+        icon: "🐸",
+        price: 40,
+        desc: "Крупный кейс с прыжком удачи от 10 до 120 ⭐",
+        pool: [
+          { label: "10 ⭐", stars: 10, weight: 26 },
+          { label: "25 ⭐", stars: 25, weight: 26 },
+          { label: "45 ⭐", stars: 45, weight: 22 },
+          { label: "75 ⭐", stars: 75, weight: 16 },
+          { label: "120 ⭐", stars: 120, weight: 10 }
+        ]
+      }
+    };
+
+    let currentCaseKey = "GurmanCase";
+    let isOpeningCase = false;
+
+    const selectedCaseBadge = document.getElementById("selectedCaseBadge");
+    const caseHeroIcon = document.getElementById("caseHeroIcon");
+    const caseTitleBig = document.getElementById("caseTitleBig");
+    const caseDescSmall = document.getElementById("caseDescSmall");
+    const caseLootStrip = document.getElementById("caseLootStrip");
+    const openCaseBtn = document.getElementById("openCaseBtn");
+    const caseStatus = document.getElementById("caseStatus");
+
+    function renderCaseLootStrip(highlightIdx = -1) {
+      const cfg = CASES_CATALOG[currentCaseKey];
+      caseLootStrip.innerHTML = "";
+      cfg.pool.forEach((item, idx) => {
+        const chip = document.createElement("div");
+        chip.className = `loot-chip ${idx === highlightIdx ? "hit" : ""}`;
+        chip.textContent = item.label;
+        caseLootStrip.appendChild(chip);
+      });
+    }
+
+    function updateCaseUI() {
+      const cfg = CASES_CATALOG[currentCaseKey];
+      selectedCaseBadge.textContent = cfg.name;
+      caseHeroIcon.textContent = cfg.icon;
+      caseTitleBig.textContent = cfg.name;
+      caseDescSmall.textContent = cfg.desc;
+      openCaseBtn.textContent = isOpeningCase
+        ? `ОТКРЫВАЕМ ${cfg.name.toUpperCase()}...`
+        : `ОТКРЫТЬ ${cfg.name.toUpperCase()} ЗА ${cfg.price} ⭐`;
+      openCaseBtn.disabled = isOpeningCase;
+
+      document.querySelectorAll(".case-box-card").forEach((card) => {
+        card.classList.toggle("selected", card.dataset.case === currentCaseKey);
+      });
+      renderCaseLootStrip(-1);
+    }
+
+    document.querySelectorAll(".case-box-card").forEach((card) => {
+      card.onclick = () => {
+        if (isOpeningCase) return;
+        playSound("click");
+        currentCaseKey = card.dataset.case;
+        caseStatus.className = "status-strip";
+        caseStatus.textContent = `Выбран ${currentCaseKey} — жми открыть!`;
+        updateCaseUI();
+      };
+    });
+
+    function pickWeightedLoot(pool) {
+      const totalW = pool.reduce((acc, p) => acc + p.weight, 0);
+      let roll = Math.random() * totalW;
+      for (let i = 0; i < pool.length; i++) {
+        roll -= pool[i].weight;
+        if (roll <= 0) return i;
+      }
+      return pool.length - 1;
+    }
+
+    openCaseBtn.onclick = () => {
+      if (isOpeningCase) return;
+      const cfg = CASES_CATALOG[currentCaseKey];
+      if (balance < cfg.price) {
+        caseStatus.className = "status-strip lose";
+        caseStatus.textContent = `Не хватает звёзд для ${cfg.name} (${cfg.price} ⭐)!`;
+        return;
+      }
+
+      isOpeningCase = true;
+      balance -= cfg.price;
+      pushTx(`📦 Кейс ${cfg.name}`, false, cfg.price, 0);
+      refreshAllBalances(false);
+      playSound("click");
+      vibrate("light");
+
+      caseHeroIcon.classList.add("case-shaking");
+      caseStatus.className = "status-strip info";
+      caseStatus.textContent = `✨ Вскрываем ${cfg.name}...`;
+
+      const winIdx = pickWeightedLoot(cfg.pool);
+      const winItem = cfg.pool[winIdx];
+
+      let step = 0;
+      const maxSteps = 12;
+      const tickTimer = setInterval(() => {
+        playSound("tick");
+        renderCaseLootStrip(step % cfg.pool.length);
+        step += 1;
+        if (step >= maxSteps) {
+          clearInterval(tickTimer);
+          caseHeroIcon.classList.remove("case-shaking");
+          renderCaseLootStrip(winIdx);
+
+          balance += winItem.stars;
+          const isProfit = winItem.stars >= cfg.price;
+          recordGameOutcome(isProfit, false);
+          pushTx(`📦 Дроп ${cfg.name}: ${winItem.label}`, true, 0, winItem.stars);
+          pushLiveEvent(`🎁 ${tgUserName} выбил ${winItem.label} из ${cfg.name}`);
+
+          if (isProfit) {
+            playSound("win");
+            vibrate("win");
+            celebrateWin(winItem.stars, winItem.stars >= 50);
+            caseStatus.className = "status-strip win";
+            caseStatus.textContent = `🎉 Из ${cfg.name} выпало ${winItem.label}!`;
+          } else {
+            playSound("click");
+            caseStatus.className = "status-strip info";
+            caseStatus.textContent = `📦 Из ${cfg.name} выпало ${winItem.label} — пробуй ещё!`;
+          }
+
+          isOpeningCase = false;
+          refreshAllBalances(isProfit);
+        }
+      }, 95);
+    };
+
+    // =========================================================================
+    // 4. SANTA GIFT SACKS
     // =========================================================================
     const sacksGrid = document.getElementById("sacksGrid");
     const sacksBetInput = document.getElementById("sacksBetInput");
@@ -2512,7 +2814,7 @@
     };
 
     // =========================================================================
-    // 4. SNOW 4x4
+    // 5. SNOW 4x4
     // =========================================================================
     const snowGrid = document.getElementById("snowGrid");
     const snowBetInput = document.getElementById("snowBetInput");
