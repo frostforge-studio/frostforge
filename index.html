@@ -288,9 +288,7 @@
       flex-shrink: 0; cursor: pointer;
     }
 
-    .home-toys-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    }
+    .home-toys-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .toy-card {
       background: var(--surface-1); border: 1px solid var(--stroke); border-radius: 18px;
       padding: 11px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
@@ -449,7 +447,7 @@
     body.light-theme .status-strip.lose { background: #ffe4e6; color: #9f1239; }
     body.light-theme .status-strip.info { background: #e0f2fe; color: #075985; }
 
-    /* ================= CLASSIC SPINNING WHEEL (TOP POINTER, SOLID SECTORS) ================= */
+    /* ================= CLEAN POINTER-SPINNING CHANCE WHEEL ================= */
     .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .tele-cell { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 13px; padding: 7px 6px; text-align: center; }
     .tele-k { font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
@@ -457,32 +455,21 @@
     .tele-v.gold { color: var(--accent-gold-bright); }
     .tele-v.mint { color: var(--accent-mint); }
 
-    .classic-wheel-box {
-      position: relative; width: 244px; height: 256px; margin: 4px auto 12px;
-      display: flex; align-items: flex-end; justify-content: center;
+    .clean-wheel-wrap {
+      position: relative; width: 224px; height: 224px; margin: 6px auto 12px;
+      display: flex; align-items: center; justify-content: center;
     }
-    .top-fixed-pointer {
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0;
-      border-left: 13px solid transparent; border-right: 13px solid transparent;
-      border-top: 24px solid #fbbf24;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
-      z-index: 8;
+    #cleanWheelCanvas {
+      width: 224px; height: 224px; border-radius: 50%; display: block;
     }
-    #classicWheelCanvas {
-      width: 236px; height: 236px; border-radius: 50%;
-      background: #070d1c;
-    }
-    .classic-wheel-center {
-      position: absolute; bottom: 86px; left: 50%; transform: translateX(-50%);
-      width: 64px; height: 64px; border-radius: 50%;
-      background: #0b1324; border: 3px solid #fbbf24;
+    .clean-wheel-center {
+      position: absolute; width: 66px; height: 66px; border-radius: 50%;
+      background: var(--surface-1); border: 2px solid var(--accent-mint);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      pointer-events: none; z-index: 6;
+      pointer-events: none; z-index: 5;
     }
-    body.light-theme .classic-wheel-center { background: #ffffff; }
-    .classic-wheel-pct { font-size: 14px; font-weight: 900; color: var(--accent-mint); line-height: 1.05; }
-    .classic-wheel-lbl { font-size: 8px; font-weight: 800; color: var(--text-dim); letter-spacing: 0.6px; margin-top: 2px; }
+    .clean-wheel-pct { font-size: 14px; font-weight: 900; color: var(--accent-mint); line-height: 1.05; }
+    .clean-wheel-lbl { font-size: 8px; font-weight: 800; color: var(--text-dim); letter-spacing: 0.7px; margin-top: 2px; }
 
     .mult-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .mult-btn { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 12px; padding: 8px 3px; cursor: pointer; text-align: center; }
@@ -491,7 +478,7 @@
     .mult-v { font-weight: 800; font-size: 13px; color: var(--accent-gold-bright); }
     .mult-c { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
 
-    /* ================= SANTA GIFT SACKS (CANVAS MODEL, NOT SHOPPING BAGS) ================= */
+    /* ================= SANTA GIFT SACKS ================= */
     .sacks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; perspective: 900px; }
     .flip-card { position: relative; height: 124px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1.15, 0.36, 1); }
     .flip-card.is-flipped { transform: rotateY(180deg); }
@@ -725,7 +712,7 @@
             <span class="tile-pill">до x10</span>
           </div>
           <div class="tile-title">Колесо шансов</div>
-          <div class="tile-sub">Вращение под стрелкой</div>
+          <div class="tile-sub">Шкала шанса и стрелка</div>
         </div>
 
         <div class="tile-card" data-open-game="sacks">
@@ -830,12 +817,12 @@
         </div>
       </div>
 
-      <!-- TAB 2: CLASSIC SPINNING WHEEL -->
+      <!-- TAB 2: CLEAN CHANCE WHEEL WITH SPINNING POINTER -->
       <div class="game-panel" id="panel-wheel">
         <div class="glass-card">
           <div class="card-head">
             <span class="card-label">Колесо шансов</span>
-            <span class="badge-chip">Классика</span>
+            <span class="badge-chip">Шкала шанса</span>
           </div>
 
           <div class="telemetry-grid">
@@ -844,12 +831,11 @@
             <div class="tele-cell"><div class="tele-k">Куш</div><div class="tele-v mono" id="hudWheelPayout">30 ⭐</div></div>
           </div>
 
-          <div class="classic-wheel-box">
-            <div class="top-fixed-pointer"></div>
-            <canvas id="classicWheelCanvas" width="472" height="472"></canvas>
-            <div class="classic-wheel-center">
-              <div class="classic-wheel-pct mono" id="chanceText">65%</div>
-              <div class="classic-wheel-lbl">ШАНС</div>
+          <div class="clean-wheel-wrap">
+            <canvas id="cleanWheelCanvas" width="448" height="448"></canvas>
+            <div class="clean-wheel-center">
+              <div class="clean-wheel-pct mono" id="chanceText">65%</div>
+              <div class="clean-wheel-lbl">ШАНС</div>
             </div>
           </div>
 
@@ -877,12 +863,12 @@
             <button class="q-btn" data-all="1">MAX</button>
           </div>
 
-          <button class="cta-main" id="spinBtn">КРУТИТЬ КОЛЕСО x1.5 ЗА 20 ⭐</button>
-          <div class="status-strip" id="wheelStatus">Стрелка сверху неподвижна — крутится само колесо.</div>
+          <button class="cta-main" id="spinBtn">КРУТИТЬ СТРЕЛКУ x1.5 ЗА 20 ⭐</button>
+          <div class="status-strip" id="wheelStatus">Попади стрелкой в зелёную шкалу шанса.</div>
         </div>
       </div>
 
-      <!-- TAB 3: SANTA GIFT SACKS (WITH QUICK RESTART) -->
+      <!-- TAB 3: SANTA GIFT SACKS -->
       <div class="game-panel" id="panel-sacks">
         <div class="glass-card">
           <div class="card-head">
@@ -921,7 +907,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: SNOW 4x4 (WITH QUICK RESTART) -->
+      <!-- TAB 4: SNOW 4x4 -->
       <div class="game-panel" id="panel-snow">
         <div class="glass-card">
           <div class="card-head">
@@ -1065,15 +1051,13 @@
       hudGarland.appendChild(b);
     }
 
-    // ================= SANTA GIFT SACK DRAWER (REAL SACK WITH GIFTS) =================
+    // ================= SANTA GIFT SACK DRAWER =================
     function drawSantaGiftSack(ctx, w, h, t = 0, variant = 0) {
       ctx.clearRect(0, 0, w, h);
       ctx.save();
       ctx.translate(w / 2, h / 2 + 4);
-      const sway = Math.sin(t * 2.4 + variant) * 0.04;
-      ctx.rotate(sway);
+      ctx.rotate(Math.sin(t * 2.4 + variant) * 0.04);
 
-      // Торчащие сверху подарки и леденец из горловины мешка
       ctx.fillStyle = "#38bdf8";
       ctx.fillRect(-13, -29, 10, 10);
       ctx.fillStyle = "#fbbf24";
@@ -1084,7 +1068,6 @@
       ctx.fillStyle = "#f43f5e";
       ctx.fillRect(7.5, -27, 2, 9);
 
-      // Пухлое тело красного мешка Деда Мороза
       const bodyGrad = ctx.createLinearGradient(-22, -16, 22, 24);
       bodyGrad.addColorStop(0, "#f43f5e");
       bodyGrad.addColorStop(0.5, "#dc2626");
@@ -1099,26 +1082,19 @@
       ctx.closePath();
       ctx.fill();
 
-      // Оборка горловины мешка
       ctx.fillStyle = "#991b1b";
       ctx.beginPath();
-      ctx.moveTo(-11, -21);
-      ctx.lineTo(11, -21);
-      ctx.lineTo(8, -14);
-      ctx.lineTo(-8, -14);
+      ctx.moveTo(-11, -21); ctx.lineTo(11, -21); ctx.lineTo(8, -14); ctx.lineTo(-8, -14);
       ctx.closePath();
       ctx.fill();
 
-      // Золотая перевязь / шнурок
       ctx.strokeStyle = "#fbbf24";
       ctx.lineWidth = 3.2;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(-9, -14);
-      ctx.quadraticCurveTo(0, -11, 9, -14);
+      ctx.moveTo(-9, -14); ctx.quadraticCurveTo(0, -11, 9, -14);
       ctx.stroke();
 
-      // Золотая звёздочка на мешке
       ctx.fillStyle = "#fde047";
       ctx.beginPath();
       ctx.arc(0, 5, 5.5, 0, Math.PI * 2);
@@ -1167,20 +1143,16 @@
         ctx.closePath(); ctx.fill();
       }
 
-      // Олень
       ctx.save();
       ctx.translate(68, -4);
       ctx.translate(0, stride * (isFlew ? 0.8 : 2.1));
 
-      ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(-42, -2); ctx.quadraticCurveTo(-20, 8 + breath * 2.5, -2, -2);
       ctx.stroke();
 
-      ctx.strokeStyle = "#78350f";
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = "round";
+      ctx.strokeStyle = "#78350f"; ctx.lineWidth = 2.5; ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(-9, 7); ctx.lineTo(-14 + strideBack * 5, 18);
       ctx.moveTo(6, 7); ctx.lineTo(11 - strideBack * 5, 18);
@@ -1203,8 +1175,7 @@
       ctx.beginPath(); ctx.ellipse(0, 5.5, 8.5, 2.6, -0.08, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      ctx.strokeStyle = "#92400e";
-      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(-7, 7); ctx.lineTo(-12 - stride * 5, 18);
       ctx.moveTo(7, 7); ctx.lineTo(12 + stride * 5, 18);
@@ -1213,8 +1184,7 @@
       ctx.fillStyle = "#92400e";
       ctx.beginPath(); ctx.ellipse(12, -16, 4.2, 1.8, -0.5, 0, Math.PI * 2); ctx.fill();
 
-      ctx.strokeStyle = "#fef3c7";
-      ctx.lineWidth = 1.9;
+      ctx.strokeStyle = "#fef3c7"; ctx.lineWidth = 1.9;
       ctx.beginPath();
       ctx.moveTo(16, -17); ctx.lineTo(13, -28);
       ctx.moveTo(14, -22); ctx.lineTo(19, -25);
@@ -1238,7 +1208,6 @@
       }
       ctx.restore();
 
-      // Красный мешок внутри саней
       ctx.save();
       ctx.translate(-17, -9 + breath * 0.8);
       ctx.fillStyle = "#dc2626";
@@ -1247,7 +1216,6 @@
       ctx.fillRect(-4, -6.5, 8, 3);
       ctx.restore();
 
-      // Сани + гирлянда
       const sGrad = ctx.createLinearGradient(-35, -14, 29, 12);
       sGrad.addColorStop(0, "#fb7185"); sGrad.addColorStop(0.45, "#e11d48"); sGrad.addColorStop(1, "#7f1d1d");
       ctx.fillStyle = sGrad;
@@ -1273,7 +1241,6 @@
         ctx.restore();
       }
 
-      // Дед Мороз
       ctx.save();
       ctx.translate(-4, -13 + breath * 1.2);
       ctx.rotate(Math.sin(t * 3.4) * 0.06);
@@ -1308,7 +1275,6 @@
       ctx.beginPath(); ctx.arc(-15.5, -11.5, 2.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Полозья
       ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(-32, 15); ctx.lineTo(25, 15); ctx.quadraticCurveTo(36, 15, 35, 6); ctx.stroke();
       ctx.lineWidth = 2;
@@ -1365,7 +1331,6 @@
 
     // ================= FIREWORKS & SNOW VORTEX =================
     const fxLayer = document.getElementById("fxLayer");
-    const ambientFlakes = [];
     for (let i = 0; i < 20; i++) {
       const f = document.createElement("div");
       f.className = "ambient-flake";
@@ -1373,7 +1338,6 @@
       f.style.animationDuration = `${8 + Math.random() * 8}s`;
       f.style.animationDelay = `${-Math.random() * 10}s`;
       fxLayer.appendChild(f);
-      ambientFlakes.push(f);
     }
 
     const fwCanvas = document.getElementById("fireworksCanvas");
@@ -1422,7 +1386,6 @@
     function loopFw() {
       fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
 
-      // Снежный вихрь
       vortexParticles = vortexParticles.filter((vp) => vp.life > 0.02);
       vortexParticles.forEach((vp) => {
         vp.angle += vp.spin;
@@ -1466,7 +1429,6 @@
       fwRaf = (fwParticles.length || fwRings.length || vortexParticles.length) ? requestAnimationFrame(loopFw) : null;
     }
 
-    // Главный экран: интерактив с ёлкой и снежным вихрем
     const homeTreeToy = document.getElementById("homeTreeToy");
     const homeDriftToy = document.getElementById("homeDriftToy");
     homeTreeToy.onclick = () => {
@@ -1582,12 +1544,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v14";
+    const STORAGE_KEY = "frostforge_state_2027_v15";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v13");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v14");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -1600,12 +1562,6 @@
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); }
       catch (_) { payload.customAvatarDataUrl = ""; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (__) {} }
-      try {
-        if (tg && tg.CloudStorage && tg.CloudStorage.setItem) {
-          tg.CloudStorage.setItem("ff_av_choice", String(avatarChoice || "🧑🏻"), () => {});
-          if (customAvatarDataUrl && customAvatarDataUrl.length < 24000) tg.CloudStorage.setItem("ff_av_img", customAvatarDataUrl, () => {});
-        }
-      } catch (_) {}
     }
 
     const saved = loadState();
@@ -1643,26 +1599,10 @@
       return Math.max(1, Math.floor(basePayout * Math.min(0.15, (winStreak - 1) * 0.03)));
     }
     function recordGameOutcome(won, isSleighOrSnow = false) {
-      if (won) {
-        winStreak += 1;
-      } else if (isSleighOrSnow) {
-        winStreak = 0;
-      }
+      if (won) winStreak += 1;
+      else if (isSleighOrSnow) winStreak = 0;
       updateStreakBadge();
       saveState();
-    }
-
-    if (tg && tg.CloudStorage && tg.CloudStorage.getItems) {
-      try {
-        tg.CloudStorage.getItems(["ff_av_choice", "ff_av_img"], (err, vals) => {
-          if (!err && vals) {
-            let changed = false;
-            if (vals.ff_av_img && !customAvatarDataUrl) { customAvatarDataUrl = vals.ff_av_img; changed = true; }
-            if (vals.ff_av_choice && !customAvatarDataUrl) { avatarChoice = vals.ff_av_choice; changed = true; }
-            if (changed) { renderAvatar(); saveState(); }
-          }
-        });
-      } catch (_) {}
     }
 
     const soundToggleBtn = document.getElementById("soundToggleBtn");
@@ -1682,7 +1622,7 @@
     applyTheme();
     themeToggleBtn.onclick = () => {
       playSound("click"); themeMode = themeMode === "dark" ? "light" : "dark";
-      saveState(); applyTheme(); drawClassicWheel();
+      saveState(); applyTheme(); drawCleanWheel();
     };
 
     const profileAvatarBox = document.getElementById("profileAvatarBox");
@@ -1833,7 +1773,7 @@
         starBadgeEl.classList.add("balance-pop");
       }
       updateSleighButtonUI();
-      updateClassicWheelUI();
+      updateCleanWheelUI();
       updateSacksUI();
       updateSnowUI();
     }
@@ -1926,7 +1866,7 @@
       document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
       document.querySelector(`.seg-btn[data-tab="${tab}"]`).classList.add("active");
       document.getElementById(`panel-${tab}`).classList.add("active");
-      if (tab === "wheel") drawClassicWheel();
+      if (tab === "wheel") drawCleanWheel();
       if (tab === "sacks") drawAllSackCanvases();
     }
     document.querySelectorAll(".dock-btn").forEach((b) => (b.onclick = () => { playSound("click"); switchScreen(b.dataset.screen); }));
@@ -1948,7 +1888,7 @@
     });
 
     // =========================================================================
-    // 1. SLEIGH CRASH (WITH STREAK BONUS)
+    // 1. SLEIGH CRASH
     // =========================================================================
     const sleighCanvas = document.getElementById("sleighCanvas");
     const sctx = sleighCanvas.getContext("2d");
@@ -2204,7 +2144,7 @@
     requestAnimationFrame(renderSleighFrame);
 
     // =========================================================================
-    // 2. CLASSIC SPINNING WHEEL (REVERTED & REBUILT: WHEEL SPINS, POINTER TOP)
+    // 2. CLEAN CHANCE WHEEL WITH SPINNING POINTER (NO EXTRA TEXTURES)
     // =========================================================================
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
@@ -2214,81 +2154,71 @@
       { mult: 10.0, chance: 8.5 }
     ];
     let selectedMult = MULTIPLIERS[0];
-    let isWheelSpinning = false;
-    let wheelAngleRad = 0;
+    let isPointerSpinning = false;
+    let pointerAngleRad = -Math.PI / 2;
 
     const betInput = document.getElementById("betInput");
     const payoutView = document.getElementById("payoutView");
     const multGrid = document.getElementById("multGrid");
-    const classicWheelCanvas = document.getElementById("classicWheelCanvas");
-    const cwctx = classicWheelCanvas.getContext("2d");
+    const cleanWheelCanvas = document.getElementById("cleanWheelCanvas");
+    const clwctx = cleanWheelCanvas.getContext("2d");
     const chanceText = document.getElementById("chanceText");
     const spinBtn = document.getElementById("spinBtn");
     const wheelStatus = document.getElementById("wheelStatus");
 
-    function drawClassicWheel() {
-      const sz = classicWheelCanvas.width;
+    function drawCleanWheel() {
+      const sz = cleanWheelCanvas.width;
       const cx = sz / 2;
       const cy = sz / 2;
-      const r = 216;
-      const totalSlices = 12;
-      const winSlices = Math.max(1, Math.round((selectedMult.chance / 100) * totalSlices));
-      const arc = (Math.PI * 2) / totalSlices;
+      const r = 204;
 
-      cwctx.globalAlpha = 1;
-      cwctx.fillStyle = themeMode === "light" ? "#eef4fb" : "#060b17";
-      cwctx.fillRect(0, 0, sz, sz);
+      clwctx.clearRect(0, 0, sz, sz);
 
-      cwctx.save();
-      cwctx.translate(cx, cy);
-      cwctx.rotate(wheelAngleRad);
+      const startWin = -Math.PI / 2;
+      const winSpan = (Math.PI * 2) * (selectedMult.chance / 100);
+      const endWin = startWin + winSpan;
 
-      for (let i = 0; i < totalSlices; i++) {
-        const startA = -Math.PI / 2 + i * arc;
-        const endA = startA + arc;
-        const isWin = i < winSlices;
+      // Невыигрышная часть шкалы (чистый фон без текстур)
+      clwctx.beginPath();
+      clwctx.moveTo(cx, cy);
+      clwctx.arc(cx, cy, r, endWin, startWin + Math.PI * 2);
+      clwctx.closePath();
+      clwctx.fillStyle = themeMode === "light" ? "#dbeafe" : "#162238";
+      clwctx.fill();
 
-        cwctx.beginPath();
-        cwctx.moveTo(0, 0);
-        cwctx.arc(0, 0, r, startA, endA);
-        cwctx.closePath();
+      // Шкала шанса (чистый сектор)
+      clwctx.beginPath();
+      clwctx.moveTo(cx, cy);
+      clwctx.arc(cx, cy, r, startWin, endWin);
+      clwctx.closePath();
+      clwctx.fillStyle = "#10b981";
+      clwctx.fill();
 
-        if (isWin) {
-          cwctx.fillStyle = i % 2 === 0 ? "#10b981" : "#059669";
-        } else {
-          cwctx.fillStyle = themeMode === "light"
-            ? (i % 2 === 0 ? "#cbd5e1" : "#94a3b8")
-            : (i % 2 === 0 ? "#1b2844" : "#111b30");
-        }
-        cwctx.fill();
+      // Вращающаяся стрелка от центра к ободу
+      clwctx.save();
+      clwctx.translate(cx, cy);
+      clwctx.rotate(pointerAngleRad);
 
-        cwctx.strokeStyle = themeMode === "light" ? "#ffffff" : "#2b3d63";
-        cwctx.lineWidth = 3;
-        cwctx.beginPath();
-        cwctx.moveTo(0, 0);
-        cwctx.lineTo(Math.cos(startA) * r, Math.sin(startA) * r);
-        cwctx.stroke();
+      clwctx.strokeStyle = "#fbbf24";
+      clwctx.lineWidth = 5;
+      clwctx.lineCap = "round";
+      clwctx.beginPath();
+      clwctx.moveTo(0, 0);
+      clwctx.lineTo(r - 12, 0);
+      clwctx.stroke();
 
-        // Штифт на ободе каждого сектора
-        const pinX = Math.cos(startA) * (r - 10);
-        const pinY = Math.sin(startA) * (r - 10);
-        cwctx.fillStyle = "#fde047";
-        cwctx.beginPath();
-        cwctx.arc(pinX, pinY, 4.5, 0, Math.PI * 2);
-        cwctx.fill();
-      }
+      clwctx.fillStyle = "#fbbf24";
+      clwctx.beginPath();
+      clwctx.moveTo(r + 6, 0);
+      clwctx.lineTo(r - 16, -11);
+      clwctx.lineTo(r - 16, 11);
+      clwctx.closePath();
+      clwctx.fill();
 
-      // Внешний золотой обод
-      cwctx.beginPath();
-      cwctx.arc(0, 0, r, 0, Math.PI * 2);
-      cwctx.strokeStyle = "#f59e0b";
-      cwctx.lineWidth = 6;
-      cwctx.stroke();
-
-      cwctx.restore();
+      clwctx.restore();
     }
 
-    function updateClassicWheelUI() {
+    function updateCleanWheelUI() {
       const bet = Math.max(1, getNumericBet(betInput));
       const pay = Math.floor(bet * selectedMult.mult);
       payoutView.value = `${pay} ⭐`;
@@ -2296,8 +2226,8 @@
       document.getElementById("hudWheelMult").textContent = `x${selectedMult.mult}`;
       document.getElementById("hudWheelChance").textContent = `${selectedMult.chance}%`;
       document.getElementById("hudWheelPayout").textContent = `${pay} ⭐`;
-      spinBtn.textContent = `КРУТИТЬ КОЛЕСО x${selectedMult.mult} ЗА ${bet} ⭐`;
-      drawClassicWheel();
+      spinBtn.textContent = `КРУТИТЬ СТРЕЛКУ x${selectedMult.mult} ЗА ${bet} ⭐`;
+      drawCleanWheel();
       document.querySelectorAll(".mult-btn").forEach((el) => el.classList.toggle("active", Number(el.dataset.mult) === selectedMult.mult));
     }
 
@@ -2306,13 +2236,13 @@
       b.className = "mult-btn";
       b.dataset.mult = m.mult;
       b.innerHTML = `<div class="mult-v mono">x${m.mult}</div><div class="mult-c">${m.chance}%</div>`;
-      b.onclick = () => { if (!isWheelSpinning) { playSound("click"); selectedMult = m; updateClassicWheelUI(); } };
+      b.onclick = () => { if (!isPointerSpinning) { playSound("click"); selectedMult = m; updateCleanWheelUI(); } };
       multGrid.appendChild(b);
     });
-    betInput.addEventListener("input", updateClassicWheelUI);
+    betInput.addEventListener("input", updateCleanWheelUI);
 
     spinBtn.onclick = () => {
-      if (isWheelSpinning) return;
+      if (isPointerSpinning) return;
       confirmInputField(betInput, true);
       const bet = getNumericBet(betInput);
       if (bet < 1 || bet > balance) {
@@ -2320,62 +2250,65 @@
         wheelStatus.textContent = bet < 1 ? "Ставка от 1 ⭐" : "Не хватает звёзд!";
         return;
       }
-      isWheelSpinning = true; spinBtn.disabled = true; playSound("click");
+      isPointerSpinning = true; spinBtn.disabled = true; playSound("click");
       balance -= bet; pushTx(`🎡 Ставка Колесо x${selectedMult.mult}`, false, bet, 0);
       const payout = Math.floor(bet * selectedMult.mult);
       refreshAllBalances(false);
 
-      const totalSlices = 12;
-      const arc = (Math.PI * 2) / totalSlices;
-      const winSlices = Math.max(1, Math.round((selectedMult.chance / 100) * totalSlices));
+      const startWin = -Math.PI / 2;
+      const winSpan = (Math.PI * 2) * (selectedMult.chance / 100);
       const isWin = Math.random() * 100 < selectedMult.chance;
 
-      const chosenSlice = isWin
-        ? Math.floor(Math.random() * winSlices)
-        : winSlices + Math.floor(Math.random() * Math.max(1, totalSlices - winSlices));
+      let chosenAngle;
+      if (isWin) {
+        const margin = Math.min(0.06, winSpan * 0.12);
+        chosenAngle = startWin + margin + Math.random() * Math.max(0.02, winSpan - margin * 2);
+      } else {
+        const loseStart = startWin + winSpan + 0.06;
+        const loseSpan = Math.max(0.06, (Math.PI * 2) - winSpan - 0.12);
+        chosenAngle = loseStart + Math.random() * loseSpan;
+      }
 
-      const sliceCenter = chosenSlice * arc + arc / 2 + (Math.random() - 0.5) * arc * 0.5;
-      const targetMod = (((-sliceCenter) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      const curMod = ((wheelAngleRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      let delta = targetMod - curMod;
+      const norm = (a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      let delta = norm(chosenAngle) - norm(pointerAngleRad);
       if (delta < 0) delta += Math.PI * 2;
 
       const totalSpin = Math.PI * 2 * 6 + delta;
-      const startRad = wheelAngleRad;
-      const dur = 3000, t0 = performance.now();
-      let lastPin = 0;
+      const startRad = pointerAngleRad;
+      const dur = 2800, t0 = performance.now();
+      let lastTickIdx = 0;
 
-      function animWheel(now) {
+      function animPointer(now) {
         const p = Math.min(1, (now - t0) / dur);
-        const eased = 1 - Math.pow(1 - p, 3.6);
+        const eased = 1 - Math.pow(1 - p, 3.5);
         const moved = totalSpin * eased;
-        wheelAngleRad = startRad + moved;
+        pointerAngleRad = startRad + moved;
 
-        const pinIdx = Math.floor(moved / arc);
-        if (pinIdx !== lastPin) { lastPin = pinIdx; playSound("tick"); }
+        const tickIdx = Math.floor(moved / (Math.PI / 6));
+        if (tickIdx !== lastTickIdx) { lastTickIdx = tickIdx; playSound("tick"); }
 
-        drawClassicWheel();
+        drawCleanWheel();
         if (p < 1) {
-          requestAnimationFrame(animWheel);
+          requestAnimationFrame(animPointer);
         } else {
-          wheelAngleRad = startRad + totalSpin;
-          drawClassicWheel();
+          pointerAngleRad = startRad + totalSpin;
+          drawCleanWheel();
           if (isWin) {
             balance += payout; pushTx(`🎡 Выигрыш Колесо x${selectedMult.mult}`, true, 0, payout);
             playSound("win"); vibrate("win"); celebrateWin(payout, selectedMult.mult >= 3);
-            wheelStatus.className = "status-strip win"; wheelStatus.textContent = `🎉 Победа! Выпало x${selectedMult.mult} (+${payout} ⭐)`;
+            wheelStatus.className = "status-strip win"; wheelStatus.textContent = `🎉 Стрелка в шкале шанса! +${payout} ⭐`;
           } else {
             playSound("lose"); vibrate("lose"); triggerFrost();
-            wheelStatus.className = "status-strip lose"; wheelStatus.textContent = "❄ Стрелка остановилась на пустом секторе";
+            wheelStatus.className = "status-strip lose"; wheelStatus.textContent = "❄ Стрелка остановилась вне шкалы шанса";
           }
-          isWheelSpinning = false; spinBtn.disabled = false; refreshAllBalances(isWin);
+          isPointerSpinning = false; spinBtn.disabled = false; refreshAllBalances(isWin);
         }
       }
-      requestAnimationFrame(animWheel);
+      requestAnimationFrame(animPointer);
     };
 
     // =========================================================================
-    // 3. SANTA GIFT SACKS (REAL SACKS + QUICK RESTART)
+    // 3. SANTA GIFT SACKS
     // =========================================================================
     const sacksGrid = document.getElementById("sacksGrid");
     const sacksBetInput = document.getElementById("sacksBetInput");
@@ -2454,7 +2387,7 @@
     };
 
     // =========================================================================
-    // 4. SNOW 4x4 (WITH STREAK BONUS + QUICK RESTART)
+    // 4. SNOW 4x4
     // =========================================================================
     const snowGrid = document.getElementById("snowGrid");
     const snowBetInput = document.getElementById("snowBetInput");
