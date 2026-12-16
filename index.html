@@ -447,7 +447,25 @@
     body.light-theme .status-strip.lose { background: #ffe4e6; color: #9f1239; }
     body.light-theme .status-strip.info { background: #e0f2fe; color: #075985; }
 
-    /* ================= 2D/3D UPGRADER RING ================= */
+    /* ================= PERSONAL BANNER & 2D/3D UPGRADER RING ================= */
+    .personal-club-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.36); border-radius: 15px;
+      padding: 9px 12px; margin-bottom: 10px;
+    }
+    body.light-theme .personal-club-banner {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.1), rgba(217, 119, 6, 0.12));
+    }
+    .pcb-title { font-size: 11.5px; font-weight: 900; letter-spacing: 0.6px; color: var(--text-main); }
+    .pcb-sub { font-size: 10.5px; color: var(--text-dim); font-weight: 600; margin-top: 1px; }
+    .pcb-tag {
+      font-size: 10.5px; font-weight: 800; color: var(--accent-gold-bright);
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 4px 8px; border-radius: 9px;
+    }
+    body.light-theme .pcb-tag { background: #ffffff; }
+
     .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .tele-cell { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 13px; padding: 7px 6px; text-align: center; }
     .tele-k { font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
@@ -457,16 +475,27 @@
 
     .upgrader-stage {
       position: relative;
-      width: 244px;
-      height: 244px;
+      width: 248px;
+      height: 248px;
       margin: 4px auto 12px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.14) 0%, rgba(16, 185, 129, 0.06) 46%, rgba(5, 8, 17, 0.25) 74%, transparent 100%);
+      box-shadow:
+        inset 0 0 36px rgba(56, 189, 248, 0.14),
+        0 14px 32px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    body.light-theme .upgrader-stage {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.12) 0%, rgba(16, 185, 129, 0.06) 48%, rgba(255, 255, 255, 0.4) 76%, transparent 100%);
+      box-shadow: inset 0 0 28px rgba(2, 132, 199, 0.12), 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
     #upgraderCanvas {
-      width: 244px;
-      height: 244px;
+      width: 248px;
+      height: 248px;
       display: block;
     }
     .upgrader-core-3d {
@@ -494,14 +523,19 @@
       border-color: rgba(2, 132, 199, 0.35);
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14), inset 0 2px 6px rgba(255, 255, 255, 0.9);
     }
-    .upgrader-gem {
-      font-size: 22px;
-      line-height: 1;
-      filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.45));
-      margin-bottom: 2px;
+    .upgrader-year-pill {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent-gold-bright);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      margin-bottom: 3px;
     }
     .upgrader-pct {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--accent-mint);
       line-height: 1.05;
@@ -860,12 +894,20 @@
         </div>
       </div>
 
-      <!-- TAB 2: 2D/3D UPGRADER RING -->
+      <!-- TAB 2: 2D/3D UPGRADER RING WITH PERSONAL BANNER -->
       <div class="game-panel" id="panel-wheel">
         <div class="glass-card">
           <div class="card-head">
             <span class="card-label">Апгрейдер · 2D/3D</span>
             <span class="badge-chip">Шанс &amp; X</span>
+          </div>
+
+          <div class="personal-club-banner">
+            <div>
+              <div class="pcb-title">FROSTFORGE · PRIVATE 2027</div>
+              <div class="pcb-sub">Личный апгрейд-зал · плавная стрелка</div>
+            </div>
+            <span class="pcb-tag mono">2027</span>
           </div>
 
           <div class="telemetry-grid">
@@ -875,9 +917,9 @@
           </div>
 
           <div class="upgrader-stage">
-            <canvas id="upgraderCanvas" width="488" height="488"></canvas>
+            <canvas id="upgraderCanvas" width="496" height="496"></canvas>
             <div class="upgrader-core-3d">
-              <div class="upgrader-gem" id="upgraderGemIcon">🎁</div>
+              <div class="upgrader-year-pill mono">2027</div>
               <div class="upgrader-pct mono" id="chanceText">65%</div>
               <div class="upgrader-tag">ШАНС</div>
             </div>
@@ -1588,12 +1630,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v18";
+    const STORAGE_KEY = "frostforge_state_2027_v20";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v17");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v19");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -2188,14 +2230,14 @@
     requestAnimationFrame(renderSleighFrame);
 
     // =========================================================================
-    // 2. 2D/3D UPGRADER RING (MOVING ARROW ALONG RING + 3D CORE)
+    // 2. 2D/3D UPGRADER RING (SMOOTH NO-JERK DECEL + CLEAN 2027 CORE)
     // =========================================================================
     const MULTIPLIERS = [
-      { mult: 1.5, chance: 65.0, gem: "🎁" },
-      { mult: 2.0, chance: 47.5, gem: "❄️" },
-      { mult: 3.0, chance: 31.0, gem: "⭐" },
-      { mult: 5.0, chance: 18.0, gem: "💎" },
-      { mult: 10.0, chance: 8.5, gem: "👑" }
+      { mult: 1.5, chance: 65.0 },
+      { mult: 2.0, chance: 47.5 },
+      { mult: 3.0, chance: 31.0 },
+      { mult: 5.0, chance: 18.0 },
+      { mult: 10.0, chance: 8.5 }
     ];
     let selectedMult = MULTIPLIERS[0];
     let isUpgraderSpinning = false;
@@ -2206,7 +2248,6 @@
     const multGrid = document.getElementById("multGrid");
     const upgraderCanvas = document.getElementById("upgraderCanvas");
     const ugctx = upgraderCanvas.getContext("2d");
-    const upgraderGemIcon = document.getElementById("upgraderGemIcon");
     const chanceText = document.getElementById("chanceText");
     const spinBtn = document.getElementById("spinBtn");
     const wheelStatus = document.getElementById("wheelStatus");
@@ -2220,11 +2261,20 @@
 
       ugctx.clearRect(0, 0, sz, sz);
 
+      for (let i = 0; i < 12; i++) {
+        const ra = (Math.PI * 2 * i) / 12;
+        ugctx.beginPath();
+        ugctx.moveTo(cx, cy);
+        ugctx.lineTo(cx + Math.cos(ra) * 224, cy + Math.sin(ra) * 224);
+        ugctx.strokeStyle = themeMode === "light" ? "rgba(2, 132, 199, 0.06)" : "rgba(56, 189, 248, 0.06)";
+        ugctx.lineWidth = 1.5;
+        ugctx.stroke();
+      }
+
       const startWin = -Math.PI / 2;
       const winSpan = (Math.PI * 2) * (selectedMult.chance / 100);
       const endWin = startWin + winSpan;
 
-      // Мягкое внешнее свечение под дугой шанса
       ugctx.save();
       ugctx.shadowColor = "rgba(16, 185, 129, 0.35)";
       ugctx.shadowBlur = 22;
@@ -2236,14 +2286,12 @@
       ugctx.stroke();
       ugctx.restore();
 
-      // Базовое кольцо (остальной путь)
       ugctx.beginPath();
       ugctx.arc(cx, cy, ringR, 0, Math.PI * 2);
       ugctx.strokeStyle = themeMode === "light" ? "rgba(15, 23, 42, 0.1)" : "rgba(30, 45, 77, 0.9)";
       ugctx.lineWidth = ringW;
       ugctx.stroke();
 
-      // Градиентная дуга шанса поверх
       const arcGrad = ugctx.createLinearGradient(cx - ringR, cy - ringR, cx + ringR, cy + ringR);
       arcGrad.addColorStop(0, "#34d399");
       arcGrad.addColorStop(1, "#059669");
@@ -2254,7 +2302,6 @@
       ugctx.lineCap = "round";
       ugctx.stroke();
 
-      // Аккуратные деления по внешнему ободу (36 рисок)
       const ticks = 36;
       for (let i = 0; i < ticks; i++) {
         const a = (Math.PI * 2 * i) / ticks - Math.PI / 2;
@@ -2269,7 +2316,6 @@
         ugctx.stroke();
       }
 
-      // Маленькая стрелочка-маркер, движущаяся по орбите кольца
       const markerR = ringR + ringW / 2 + 16;
       const mx = cx + Math.cos(upgraderArrowAngle) * markerR;
       const my = cy + Math.sin(upgraderArrowAngle) * markerR;
@@ -2302,7 +2348,6 @@
       const pay = Math.floor(bet * selectedMult.mult);
       payoutView.value = `${pay} ⭐`;
       chanceText.textContent = `${selectedMult.chance}%`;
-      upgraderGemIcon.textContent = selectedMult.gem;
       document.getElementById("hudWheelMult").textContent = `x${selectedMult.mult}`;
       document.getElementById("hudWheelChance").textContent = `${selectedMult.chance}%`;
       document.getElementById("hudWheelPayout").textContent = `${pay} ⭐`;
@@ -2360,9 +2405,8 @@
 
       function animUpgraderArrow(now) {
         const p = Math.min(1, (now - t0) / dur);
-        const baseEase = 1 - Math.pow(1 - p, 3.6);
-        const microSettle = p > 0.88 ? Math.sin(((p - 0.88) / 0.12) * Math.PI) * 0.012 : 0;
-        const moved = totalSweep * (baseEase - microSettle);
+        const smoothEase = 1 - Math.pow(1 - p, 4);
+        const moved = totalSweep * smoothEase;
         upgraderArrowAngle = startAngle + moved;
 
         const tickIdx = Math.floor(moved / (Math.PI / 6));
