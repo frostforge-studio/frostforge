@@ -447,7 +447,7 @@
     body.light-theme .status-strip.lose { background: #ffe4e6; color: #9f1239; }
     body.light-theme .status-strip.info { background: #e0f2fe; color: #075985; }
 
-    /* ================= CLEAN POINTER-SPINNING CHANCE WHEEL ================= */
+    /* ================= NEXT-GEN ORBIT ARROW CHANCE WHEEL ================= */
     .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .tele-cell { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 13px; padding: 7px 6px; text-align: center; }
     .tele-k { font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
@@ -455,21 +455,23 @@
     .tele-v.gold { color: var(--accent-gold-bright); }
     .tele-v.mint { color: var(--accent-mint); }
 
-    .clean-wheel-wrap {
-      position: relative; width: 224px; height: 224px; margin: 6px auto 12px;
+    .orbit-wheel-stage {
+      position: relative; width: 236px; height: 236px; margin: 6px auto 12px;
       display: flex; align-items: center; justify-content: center;
     }
-    #cleanWheelCanvas {
-      width: 224px; height: 224px; border-radius: 50%; display: block;
+    #orbitWheelCanvas {
+      width: 236px; height: 236px; display: block;
     }
-    .clean-wheel-center {
-      position: absolute; width: 66px; height: 66px; border-radius: 50%;
-      background: var(--surface-1); border: 2px solid var(--accent-mint);
+    .orbit-wheel-hub {
+      position: absolute; width: 74px; height: 74px; border-radius: 50%;
+      background: var(--surface-1);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       pointer-events: none; z-index: 5;
     }
-    .clean-wheel-pct { font-size: 14px; font-weight: 900; color: var(--accent-mint); line-height: 1.05; }
-    .clean-wheel-lbl { font-size: 8px; font-weight: 800; color: var(--text-dim); letter-spacing: 0.7px; margin-top: 2px; }
+    .orbit-wheel-pct { font-size: 15px; font-weight: 900; color: var(--accent-mint); line-height: 1.05; }
+    .orbit-wheel-sub { font-size: 8.5px; font-weight: 800; color: var(--text-dim); letter-spacing: 0.8px; margin-top: 2px; }
 
     .mult-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .mult-btn { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 12px; padding: 8px 3px; cursor: pointer; text-align: center; }
@@ -712,7 +714,7 @@
             <span class="tile-pill">до x10</span>
           </div>
           <div class="tile-title">Колесо шансов</div>
-          <div class="tile-sub">Шкала шанса и стрелка</div>
+          <div class="tile-sub">Стрелка по шкале · 2027</div>
         </div>
 
         <div class="tile-card" data-open-game="sacks">
@@ -817,12 +819,12 @@
         </div>
       </div>
 
-      <!-- TAB 2: CLEAN CHANCE WHEEL WITH SPINNING POINTER -->
+      <!-- TAB 2: NEXT-GEN ORBIT ARROW CHANCE WHEEL -->
       <div class="game-panel" id="panel-wheel">
         <div class="glass-card">
           <div class="card-head">
             <span class="card-label">Колесо шансов</span>
-            <span class="badge-chip">Шкала шанса</span>
+            <span class="badge-chip">Шкала · 2027</span>
           </div>
 
           <div class="telemetry-grid">
@@ -831,11 +833,11 @@
             <div class="tele-cell"><div class="tele-k">Куш</div><div class="tele-v mono" id="hudWheelPayout">30 ⭐</div></div>
           </div>
 
-          <div class="clean-wheel-wrap">
-            <canvas id="cleanWheelCanvas" width="448" height="448"></canvas>
-            <div class="clean-wheel-center">
-              <div class="clean-wheel-pct mono" id="chanceText">65%</div>
-              <div class="clean-wheel-lbl">ШАНС</div>
+          <div class="orbit-wheel-stage">
+            <canvas id="orbitWheelCanvas" width="472" height="472"></canvas>
+            <div class="orbit-wheel-hub">
+              <div class="orbit-wheel-pct mono" id="chanceText">65%</div>
+              <div class="orbit-wheel-sub">ШАНС</div>
             </div>
           </div>
 
@@ -863,8 +865,8 @@
             <button class="q-btn" data-all="1">MAX</button>
           </div>
 
-          <button class="cta-main" id="spinBtn">КРУТИТЬ СТРЕЛКУ x1.5 ЗА 20 ⭐</button>
-          <div class="status-strip" id="wheelStatus">Попади стрелкой в зелёную шкалу шанса.</div>
+          <button class="cta-main" id="spinBtn">ЗАПУСТИТЬ СТРЕЛКУ x1.5 ЗА 20 ⭐</button>
+          <div class="status-strip" id="wheelStatus">Стрелочка движется по шкале — остановись в зелёной зоне.</div>
         </div>
       </div>
 
@@ -1544,12 +1546,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v15";
+    const STORAGE_KEY = "frostforge_state_2027_v17";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v14");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v16");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -1622,7 +1624,7 @@
     applyTheme();
     themeToggleBtn.onclick = () => {
       playSound("click"); themeMode = themeMode === "dark" ? "light" : "dark";
-      saveState(); applyTheme(); drawCleanWheel();
+      saveState(); applyTheme(); drawOrbitWheel();
     };
 
     const profileAvatarBox = document.getElementById("profileAvatarBox");
@@ -1773,7 +1775,7 @@
         starBadgeEl.classList.add("balance-pop");
       }
       updateSleighButtonUI();
-      updateCleanWheelUI();
+      updateOrbitWheelUI();
       updateSacksUI();
       updateSnowUI();
     }
@@ -1866,7 +1868,7 @@
       document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
       document.querySelector(`.seg-btn[data-tab="${tab}"]`).classList.add("active");
       document.getElementById(`panel-${tab}`).classList.add("active");
-      if (tab === "wheel") drawCleanWheel();
+      if (tab === "wheel") drawOrbitWheel();
       if (tab === "sacks") drawAllSackCanvases();
     }
     document.querySelectorAll(".dock-btn").forEach((b) => (b.onclick = () => { playSound("click"); switchScreen(b.dataset.screen); }));
@@ -2144,7 +2146,7 @@
     requestAnimationFrame(renderSleighFrame);
 
     // =========================================================================
-    // 2. CLEAN CHANCE WHEEL WITH SPINNING POINTER (NO EXTRA TEXTURES)
+    // 2. NEXT-GEN ORBIT ARROW CHANCE WHEEL (STATIC WHEEL + SMALL MOVING ARROW)
     // =========================================================================
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
@@ -2154,71 +2156,80 @@
       { mult: 10.0, chance: 8.5 }
     ];
     let selectedMult = MULTIPLIERS[0];
-    let isPointerSpinning = false;
-    let pointerAngleRad = -Math.PI / 2;
+    let isOrbitSpinning = false;
+    let orbitArrowAngle = -Math.PI / 2;
 
     const betInput = document.getElementById("betInput");
     const payoutView = document.getElementById("payoutView");
     const multGrid = document.getElementById("multGrid");
-    const cleanWheelCanvas = document.getElementById("cleanWheelCanvas");
-    const clwctx = cleanWheelCanvas.getContext("2d");
+    const orbitWheelCanvas = document.getElementById("orbitWheelCanvas");
+    const owctx = orbitWheelCanvas.getContext("2d");
     const chanceText = document.getElementById("chanceText");
     const spinBtn = document.getElementById("spinBtn");
     const wheelStatus = document.getElementById("wheelStatus");
 
-    function drawCleanWheel() {
-      const sz = cleanWheelCanvas.width;
+    function drawOrbitWheel() {
+      const sz = orbitWheelCanvas.width;
       const cx = sz / 2;
       const cy = sz / 2;
-      const r = 204;
+      const r = 194;
 
-      clwctx.clearRect(0, 0, sz, sz);
+      owctx.clearRect(0, 0, sz, sz);
 
       const startWin = -Math.PI / 2;
       const winSpan = (Math.PI * 2) * (selectedMult.chance / 100);
       const endWin = startWin + winSpan;
 
-      // Невыигрышная часть шкалы (чистый фон без текстур)
-      clwctx.beginPath();
-      clwctx.moveTo(cx, cy);
-      clwctx.arc(cx, cy, r, endWin, startWin + Math.PI * 2);
-      clwctx.closePath();
-      clwctx.fillStyle = themeMode === "light" ? "#dbeafe" : "#162238";
-      clwctx.fill();
+      // Чистый остаток шкалы (без лишних текстур и штрихов)
+      owctx.beginPath();
+      owctx.moveTo(cx, cy);
+      owctx.arc(cx, cy, r, endWin, startWin + Math.PI * 2);
+      owctx.closePath();
+      owctx.fillStyle = themeMode === "light" ? "#e2ecf9" : "#121d33";
+      owctx.fill();
 
-      // Шкала шанса (чистый сектор)
-      clwctx.beginPath();
-      clwctx.moveTo(cx, cy);
-      clwctx.arc(cx, cy, r, startWin, endWin);
-      clwctx.closePath();
-      clwctx.fillStyle = "#10b981";
-      clwctx.fill();
+      // Чистая шкала шанса с мягким градиентом
+      const winGrad = owctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      winGrad.addColorStop(0, "#34d399");
+      winGrad.addColorStop(1, "#059669");
+      owctx.beginPath();
+      owctx.moveTo(cx, cy);
+      owctx.arc(cx, cy, r, startWin, endWin);
+      owctx.closePath();
+      owctx.fillStyle = winGrad;
+      owctx.fill();
 
-      // Вращающаяся стрелка от центра к ободу
-      clwctx.save();
-      clwctx.translate(cx, cy);
-      clwctx.rotate(pointerAngleRad);
+      // Тонкий внешний контур колеса
+      owctx.beginPath();
+      owctx.arc(cx, cy, r, 0, Math.PI * 2);
+      owctx.strokeStyle = themeMode === "light" ? "rgba(15, 23, 42, 0.14)" : "rgba(148, 163, 184, 0.24)";
+      owctx.lineWidth = 3;
+      owctx.stroke();
 
-      clwctx.strokeStyle = "#fbbf24";
-      clwctx.lineWidth = 5;
-      clwctx.lineCap = "round";
-      clwctx.beginPath();
-      clwctx.moveTo(0, 0);
-      clwctx.lineTo(r - 12, 0);
-      clwctx.stroke();
+      // Маленькая аккуратная стрелочка, движущаяся по краю шкалы
+      const arrowOrbitR = r + 7;
+      const ax = cx + Math.cos(orbitArrowAngle) * arrowOrbitR;
+      const ay = cy + Math.sin(orbitArrowAngle) * arrowOrbitR;
 
-      clwctx.fillStyle = "#fbbf24";
-      clwctx.beginPath();
-      clwctx.moveTo(r + 6, 0);
-      clwctx.lineTo(r - 16, -11);
-      clwctx.lineTo(r - 16, 11);
-      clwctx.closePath();
-      clwctx.fill();
+      owctx.save();
+      owctx.translate(ax, ay);
+      owctx.rotate(orbitArrowAngle + Math.PI);
 
-      clwctx.restore();
+      owctx.shadowColor = "rgba(251, 191, 36, 0.65)";
+      owctx.shadowBlur = 10;
+      owctx.fillStyle = "#fbbf24";
+      owctx.beginPath();
+      owctx.moveTo(13, 0);
+      owctx.lineTo(-7, -7.5);
+      owctx.lineTo(-4, 0);
+      owctx.lineTo(-7, 7.5);
+      owctx.closePath();
+      owctx.fill();
+
+      owctx.restore();
     }
 
-    function updateCleanWheelUI() {
+    function updateOrbitWheelUI() {
       const bet = Math.max(1, getNumericBet(betInput));
       const pay = Math.floor(bet * selectedMult.mult);
       payoutView.value = `${pay} ⭐`;
@@ -2226,8 +2237,8 @@
       document.getElementById("hudWheelMult").textContent = `x${selectedMult.mult}`;
       document.getElementById("hudWheelChance").textContent = `${selectedMult.chance}%`;
       document.getElementById("hudWheelPayout").textContent = `${pay} ⭐`;
-      spinBtn.textContent = `КРУТИТЬ СТРЕЛКУ x${selectedMult.mult} ЗА ${bet} ⭐`;
-      drawCleanWheel();
+      spinBtn.textContent = `ЗАПУСТИТЬ СТРЕЛКУ x${selectedMult.mult} ЗА ${bet} ⭐`;
+      drawOrbitWheel();
       document.querySelectorAll(".mult-btn").forEach((el) => el.classList.toggle("active", Number(el.dataset.mult) === selectedMult.mult));
     }
 
@@ -2236,13 +2247,13 @@
       b.className = "mult-btn";
       b.dataset.mult = m.mult;
       b.innerHTML = `<div class="mult-v mono">x${m.mult}</div><div class="mult-c">${m.chance}%</div>`;
-      b.onclick = () => { if (!isPointerSpinning) { playSound("click"); selectedMult = m; updateCleanWheelUI(); } };
+      b.onclick = () => { if (!isOrbitSpinning) { playSound("click"); selectedMult = m; updateOrbitWheelUI(); } };
       multGrid.appendChild(b);
     });
-    betInput.addEventListener("input", updateCleanWheelUI);
+    betInput.addEventListener("input", updateOrbitWheelUI);
 
     spinBtn.onclick = () => {
-      if (isPointerSpinning) return;
+      if (isOrbitSpinning) return;
       confirmInputField(betInput, true);
       const bet = getNumericBet(betInput);
       if (bet < 1 || bet > balance) {
@@ -2250,7 +2261,7 @@
         wheelStatus.textContent = bet < 1 ? "Ставка от 1 ⭐" : "Не хватает звёзд!";
         return;
       }
-      isPointerSpinning = true; spinBtn.disabled = true; playSound("click");
+      isOrbitSpinning = true; spinBtn.disabled = true; playSound("click");
       balance -= bet; pushTx(`🎡 Ставка Колесо x${selectedMult.mult}`, false, bet, 0);
       const payout = Math.floor(bet * selectedMult.mult);
       refreshAllBalances(false);
@@ -2259,40 +2270,42 @@
       const winSpan = (Math.PI * 2) * (selectedMult.chance / 100);
       const isWin = Math.random() * 100 < selectedMult.chance;
 
-      let chosenAngle;
+      let targetAngle;
       if (isWin) {
         const margin = Math.min(0.06, winSpan * 0.12);
-        chosenAngle = startWin + margin + Math.random() * Math.max(0.02, winSpan - margin * 2);
+        targetAngle = startWin + margin + Math.random() * Math.max(0.02, winSpan - margin * 2);
       } else {
         const loseStart = startWin + winSpan + 0.06;
         const loseSpan = Math.max(0.06, (Math.PI * 2) - winSpan - 0.12);
-        chosenAngle = loseStart + Math.random() * loseSpan;
+        targetAngle = loseStart + Math.random() * loseSpan;
       }
 
       const norm = (a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      let delta = norm(chosenAngle) - norm(pointerAngleRad);
+      let delta = norm(targetAngle) - norm(orbitArrowAngle);
       if (delta < 0) delta += Math.PI * 2;
 
-      const totalSpin = Math.PI * 2 * 6 + delta;
-      const startRad = pointerAngleRad;
-      const dur = 2800, t0 = performance.now();
-      let lastTickIdx = 0;
+      const totalSweep = Math.PI * 2 * 6 + delta;
+      const startAngle = orbitArrowAngle;
+      const dur = 2850, t0 = performance.now();
+      let lastTick = 0;
 
-      function animPointer(now) {
+      function animOrbitArrow(now) {
         const p = Math.min(1, (now - t0) / dur);
-        const eased = 1 - Math.pow(1 - p, 3.5);
-        const moved = totalSpin * eased;
-        pointerAngleRad = startRad + moved;
+        // Плавное замедление с лёгкой микро-оттяжкой в самом конце
+        const baseEase = 1 - Math.pow(1 - p, 3.6);
+        const microSettle = p > 0.88 ? Math.sin(((p - 0.88) / 0.12) * Math.PI) * 0.012 : 0;
+        const moved = totalSweep * (baseEase - microSettle);
+        orbitArrowAngle = startAngle + moved;
 
         const tickIdx = Math.floor(moved / (Math.PI / 6));
-        if (tickIdx !== lastTickIdx) { lastTickIdx = tickIdx; playSound("tick"); }
+        if (tickIdx !== lastTick) { lastTick = tickIdx; playSound("tick"); }
 
-        drawCleanWheel();
+        drawOrbitWheel();
         if (p < 1) {
-          requestAnimationFrame(animPointer);
+          requestAnimationFrame(animOrbitArrow);
         } else {
-          pointerAngleRad = startRad + totalSpin;
-          drawCleanWheel();
+          orbitArrowAngle = startAngle + totalSweep;
+          drawOrbitWheel();
           if (isWin) {
             balance += payout; pushTx(`🎡 Выигрыш Колесо x${selectedMult.mult}`, true, 0, payout);
             playSound("win"); vibrate("win"); celebrateWin(payout, selectedMult.mult >= 3);
@@ -2301,10 +2314,10 @@
             playSound("lose"); vibrate("lose"); triggerFrost();
             wheelStatus.className = "status-strip lose"; wheelStatus.textContent = "❄ Стрелка остановилась вне шкалы шанса";
           }
-          isPointerSpinning = false; spinBtn.disabled = false; refreshAllBalances(isWin);
+          isOrbitSpinning = false; spinBtn.disabled = false; refreshAllBalances(isWin);
         }
       }
-      requestAnimationFrame(animPointer);
+      requestAnimationFrame(animOrbitArrow);
     };
 
     // =========================================================================
