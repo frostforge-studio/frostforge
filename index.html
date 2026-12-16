@@ -8,8 +8,8 @@
   <style>
     :root {
       --bg-dark: #060b16;
-      --bg-card: rgba(13, 21, 38, 0.9);
-      --bg-card-2: rgba(20, 32, 56, 0.94);
+      --bg-card: rgba(13, 21, 38, 0.92);
+      --bg-card-2: rgba(20, 32, 56, 0.96);
       --neon-ice: #4fd8ff;
       --neon-aurora: #34e89e;
       --neon-pink: #ff58d6;
@@ -18,19 +18,20 @@
       --neon-lose: #7cb8ff;
       --text: #f3f7ff;
       --muted: #8fa3c4;
-      --border: rgba(148, 178, 224, 0.18);
+      --border: rgba(148, 178, 224, 0.2);
       --bg-grad:
-        radial-gradient(ellipse at 50% -10%, rgba(56, 132, 255, 0.24), transparent 55%),
-        radial-gradient(ellipse at 15% 15%, rgba(52, 232, 158, 0.10), transparent 45%),
-        linear-gradient(180deg, #0b1326 0%, #060a14 100%);
+        radial-gradient(ellipse at 50% -12%, rgba(79, 216, 255, 0.26), transparent 55%),
+        radial-gradient(ellipse at 85% 10%, rgba(255, 190, 59, 0.12), transparent 45%),
+        radial-gradient(ellipse at 15% 20%, rgba(52, 232, 158, 0.12), transparent 45%),
+        linear-gradient(180deg, #0b1429 0%, #060a14 100%);
       --hud-bg: rgba(13, 21, 38, 0.92);
       --nav-bg: rgba(10, 17, 32, 0.96);
     }
 
     body.light-theme {
       --bg-dark: #e8f2fc;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-card-2: rgba(238, 246, 255, 0.96);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-2: rgba(238, 246, 255, 0.98);
       --neon-ice: #0284c7;
       --neon-aurora: #059669;
       --neon-pink: #db2777;
@@ -40,7 +41,9 @@
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(15, 23, 42, 0.14);
-      --bg-grad: linear-gradient(180deg, #e2effc 0%, #f5f9ff 100%);
+      --bg-grad:
+        radial-gradient(ellipse at 50% -10%, rgba(2, 132, 199, 0.16), transparent 55%),
+        linear-gradient(180deg, #e2effc 0%, #f5f9ff 100%);
       --hud-bg: rgba(255, 255, 255, 0.95);
       --nav-bg: rgba(255, 255, 255, 0.97);
     }
@@ -90,35 +93,54 @@
 
     .balance-bump { animation: balanceBump 0.32s ease; }
 
+    /* Полноценный экран загрузки */
     .splash-screen {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: linear-gradient(180deg, #0b152b 0%, #050912 100%);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(79, 216, 255, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 190, 59, 0.14), transparent 50%),
+        linear-gradient(180deg, #091327 0%, #050913 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
       text-align: center;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
     .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-brand { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; color: var(--neon-ice); margin-bottom: 4px; }
-    .splash-sub { font-size: 11px; font-weight: 800; color: var(--neon-gold); letter-spacing: 1px; margin-bottom: 14px; }
+    .splash-brand {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #7ce6ff, #ffbe3b, #34e89e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .splash-sub { font-size: 11.5px; font-weight: 800; color: var(--neon-gold); letter-spacing: 1.4px; margin-bottom: 16px; }
     .splash-stage {
-      width: 280px;
-      height: 168px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #0c1d38 0%, #142f59 100%);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
+      width: 310px;
+      height: 184px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #091933 0%, #112c54 65%, #193d70 100%);
+      border: 1px solid rgba(79, 216, 255, 0.35);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(79, 216, 255, 0.14);
+      margin-bottom: 16px;
       overflow: hidden;
     }
     #splashCanvas { width: 100%; height: 100%; display: block; }
-    .splash-bar-wrap { width: 210px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
-    .splash-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--neon-ice), var(--neon-gold)); transition: width 0.15s ease; }
+    .splash-status { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .splash-bar-wrap { width: 240px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .splash-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #4fd8ff, #34e89e, #ffbe3b);
+      transition: width 0.16s ease;
+    }
 
     #fxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 8; overflow: hidden; }
     #fireworksCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 24; }
@@ -126,12 +148,12 @@
     .snowflake {
       position: absolute;
       top: -14px;
-      color: rgba(210, 240, 255, 0.55);
+      color: rgba(210, 240, 255, 0.65);
       animation: snowfall linear infinite;
     }
     @keyframes snowfall {
       0% { transform: translateY(-12px); opacity: 0; }
-      15% { opacity: 0.75; }
+      15% { opacity: 0.8; }
       100% { transform: translateY(105vh); opacity: 0.1; }
     }
 
@@ -183,7 +205,7 @@
       pointer-events: none;
       z-index: 16;
       opacity: 0;
-      box-shadow: inset 0 0 70px rgba(124, 184, 255, 0.5);
+      box-shadow: inset 0 0 70px rgba(124, 184, 255, 0.55);
     }
     .frost-overlay.active { animation: frostPulse 1.1s ease forwards; }
     @keyframes frostPulse {
@@ -237,8 +259,8 @@
     .balance-box { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .stars-badge {
-      background: rgba(255, 190, 59, 0.14);
-      border: 1px solid rgba(255, 190, 59, 0.38);
+      background: linear-gradient(135deg, rgba(255, 190, 59, 0.2), rgba(255, 138, 36, 0.12));
+      border: 1px solid rgba(255, 190, 59, 0.45);
       color: var(--neon-gold);
       font-weight: 800;
       font-size: 12px;
@@ -299,11 +321,16 @@
     .screen-view.active { display: flex; animation: screenPopIn 0.2s ease; }
 
     .hero-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(19, 32, 58, 0.95), rgba(11, 18, 34, 0.96));
+      border: 1px solid rgba(79, 216, 255, 0.25);
       border-radius: 20px;
       padding: 14px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    body.light-theme .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
     }
 
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -313,7 +340,7 @@
       font-weight: 800;
       color: var(--neon-gold);
       background: rgba(255, 190, 59, 0.14);
-      border: 1px solid rgba(255, 190, 59, 0.32);
+      border: 1px solid rgba(255, 190, 59, 0.34);
       padding: 3px 8px;
       border-radius: 999px;
       margin-bottom: 6px;
@@ -322,12 +349,12 @@
     .hero-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin: 0 0 10px; }
 
     #santaHeroCanvas {
-      width: 124px;
-      height: 124px;
+      width: 126px;
+      height: 126px;
       flex-shrink: 0;
       border-radius: 16px;
-      background: linear-gradient(180deg, #0b1b36 0%, #132d54 100%);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #091933 0%, #13315c 100%);
+      border: 1px solid rgba(79, 216, 255, 0.3);
       cursor: pointer;
     }
 
@@ -342,7 +369,7 @@
       flex-direction: column;
       gap: 4px;
     }
-    .menu-game-tile:hover { border-color: rgba(79, 216, 255, 0.45); }
+    .menu-game-tile:hover { border-color: rgba(79, 216, 255, 0.5); box-shadow: 0 8px 22px rgba(79, 216, 255, 0.1); }
     .mg-head { display: flex; align-items: center; justify-content: space-between; }
     .mg-icon { font-size: 20px; }
     .mg-tag {
@@ -361,7 +388,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 13px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(14px);
     }
 
@@ -404,8 +431,8 @@
     }
 
     .tab-btn.active {
-      background: var(--bg-card-2);
-      border-color: rgba(79, 216, 255, 0.45);
+      background: linear-gradient(145deg, rgba(79, 216, 255, 0.16), var(--bg-card-2));
+      border-color: rgba(79, 216, 255, 0.5);
       color: var(--text);
     }
 
@@ -484,27 +511,27 @@
       padding: 13px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, #ffca4b, #ff8a24);
+      background: linear-gradient(135deg, #ffd257, #ff8a24);
       color: #161004;
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 154, 46, 0.28);
+      box-shadow: 0 8px 22px rgba(255, 154, 46, 0.3);
     }
 
     .primary-btn.cashout {
-      background: linear-gradient(135deg, #2ee59d, #12b981);
-      color: #041a10;
-      box-shadow: 0 6px 20px rgba(46, 229, 157, 0.32);
+      background: linear-gradient(135deg, #34e89e, #0ea5e9);
+      color: #041820;
+      box-shadow: 0 8px 22px rgba(52, 232, 158, 0.34);
     }
 
     .primary-btn.queued {
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      background: linear-gradient(135deg, #4fd8ff, #2563eb);
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.32);
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.34);
     }
 
-    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .status-banner {
       margin-top: 10px;
@@ -523,26 +550,46 @@
 
     .status-banner.win { background: rgba(46, 229, 157, 0.14); color: var(--neon-win); border: 1px solid rgba(46, 229, 157, 0.38); }
     .status-banner.lose { background: rgba(124, 184, 255, 0.12); color: var(--neon-lose); border: 1px solid rgba(124, 184, 255, 0.28); }
-    .status-banner.info { background: rgba(56, 189, 248, 0.14); color: var(--neon-ice); border: 1px solid rgba(56, 189, 248, 0.32); }
+    .status-banner.info { background: rgba(79, 216, 255, 0.14); color: var(--neon-ice); border: 1px solid rgba(79, 216, 255, 0.34); }
 
     /* Колесо */
-    .wheel-stage { position: relative; width: 220px; height: 220px; margin: 4px auto 10px; display: flex; align-items: center; justify-content: center; }
-    .zero-anchor { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--neon-ice); z-index: 5; }
-    #wheelCanvas { width: 220px; height: 220px; border-radius: 50%; }
+    .wheel-stage { position: relative; width: 224px; height: 224px; margin: 4px auto 10px; display: flex; align-items: center; justify-content: center; }
+    .zero-anchor {
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-gold);
+      box-shadow: 0 0 12px var(--neon-gold);
+      z-index: 5;
+    }
+    #wheelCanvas {
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      box-shadow: 0 0 28px rgba(79, 216, 255, 0.18);
+    }
     #wheelBurstCanvas { position: absolute; inset: -22px; width: calc(100% + 44px); height: calc(100% + 44px); pointer-events: none; z-index: 7; }
     .wheel-hud {
       position: absolute;
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
-      background: var(--bg-card-2);
+      background: radial-gradient(circle at 35% 30%, #1f335c, #0c1526);
       border: 2px solid var(--neon-ice);
+      box-shadow: 0 0 18px rgba(79, 216, 255, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 4;
       pointer-events: none;
+    }
+    body.light-theme .wheel-hud {
+      background: radial-gradient(circle at 35% 30%, #ffffff, #e2effc);
     }
     .chance-num { font-size: 17px; font-weight: 900; color: var(--neon-win); }
     .chance-lbl { font-size: 10px; color: var(--muted); }
@@ -556,34 +603,38 @@
       cursor: pointer;
       text-align: center;
     }
-    .mult-btn.active { border-color: var(--neon-gold); background: rgba(255, 190, 59, 0.16); }
+    .mult-btn.active {
+      border-color: var(--neon-gold);
+      background: linear-gradient(145deg, rgba(255, 190, 59, 0.22), rgba(255, 138, 36, 0.08));
+      box-shadow: 0 0 14px rgba(255, 190, 59, 0.18);
+    }
     .mult-val { font-weight: 800; font-size: 13px; color: var(--neon-gold); }
     .mult-chance { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
     /* Сани 3D (Ракетка с очередью) */
     .sleigh-arena {
       position: relative;
-      height: 198px;
+      height: 204px;
       border-radius: 16px;
-      background: linear-gradient(180deg, #071226 0%, #0d2344 70%, #153663 100%);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #061024 0%, #0d2345 65%, #163b6e 100%);
+      border: 1px solid rgba(79, 216, 255, 0.28);
       overflow: hidden;
       margin-bottom: 10px;
     }
     #sleighCanvas { width: 100%; height: 100%; display: block; }
     .sleigh-hud-overlay { position: absolute; top: 10px; left: 12px; z-index: 3; pointer-events: none; }
-    .sleigh-mult { font-size: 30px; font-weight: 900; line-height: 1.05; color: var(--neon-ice); }
+    .sleigh-mult { font-size: 31px; font-weight: 900; line-height: 1.05; color: var(--neon-ice); text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
     .sleigh-mult.running { color: var(--neon-win); }
     .sleigh-mult.crashed { color: #ff6b8b; }
-    .sleigh-sub { font-size: 11px; color: #b9d3f2; margin-top: 3px; }
+    .sleigh-sub { font-size: 11px; color: #c9dff9; margin-top: 3px; }
 
     .queue-pill-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(79, 216, 255, 0.13);
+      border: 1px solid rgba(79, 216, 255, 0.36);
       border-radius: 12px;
       padding: 7px 10px;
       margin-bottom: 8px;
@@ -605,7 +656,7 @@
 
     /* Мешки */
     .sacks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; perspective: 900px; }
-    .flip-card { position: relative; height: 112px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1.15, 0.36, 1); }
+    .flip-card { position: relative; height: 114px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1.15, 0.36, 1); }
     .flip-card.is-flipped { transform: rotateY(180deg); }
     .flip-face {
       position: absolute;
@@ -619,13 +670,27 @@
       justify-content: center;
       padding: 8px;
     }
-    .flip-front { background: var(--bg-card-2); border: 1px solid var(--border); }
+    .flip-front {
+      background: linear-gradient(160deg, rgba(35, 55, 92, 0.96), rgba(16, 27, 48, 0.98));
+      border: 1px solid rgba(255, 190, 59, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    body.light-theme .flip-front {
+      background: linear-gradient(160deg, #ffffff, #e8f2fc);
+      border: 1px solid var(--border);
+    }
     .flip-back { transform: rotateY(180deg); border: 1px solid var(--border); background: var(--bg-card-2); }
-    .flip-back.win-face { border-color: var(--neon-win); }
-    .flip-back.lose-face { border-color: var(--neon-lose); }
+    .flip-back.win-face {
+      border-color: var(--neon-win);
+      background: linear-gradient(160deg, rgba(46, 229, 157, 0.22), var(--bg-card-2));
+    }
+    .flip-back.lose-face {
+      border-color: var(--neon-lose);
+      background: linear-gradient(160deg, rgba(124, 184, 255, 0.18), var(--bg-card-2));
+    }
     .sack-label { font-size: 12px; font-weight: 800; color: var(--neon-gold); margin-top: 4px; }
 
-    /* Сугробы 4x4 */
+    /* Сугробы 4x4 — с цифрами */
     .mines-difficulty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
     .diff-btn {
       background: var(--bg-card-2);
@@ -637,7 +702,7 @@
       font-size: 11.5px;
       cursor: pointer;
     }
-    .diff-btn.active { border-color: var(--neon-ice); color: var(--text); background: rgba(79, 216, 255, 0.14); }
+    .diff-btn.active { border-color: var(--neon-ice); color: var(--text); background: rgba(79, 216, 255, 0.16); }
 
     .snow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; perspective: 750px; }
     .snow-flip { position: relative; aspect-ratio: 1 / 0.88; cursor: pointer; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1.15, 0.36, 1); }
@@ -652,14 +717,30 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      font-weight: 800;
+      font-weight: 900;
     }
-    .snow-front { background: var(--bg-card-2); border: 1px solid var(--border); }
-    .snow-back { transform: rotateY(180deg); border: 1px solid var(--border); background: var(--bg-card-2); }
-    .snow-back.safe { border-color: var(--neon-win); color: var(--neon-win); background: rgba(46, 229, 157, 0.14); }
-    .snow-back.trap { border-color: var(--neon-lose); color: var(--neon-lose); background: rgba(124, 184, 255, 0.16); }
-    .snow-face span { font-size: 9px; margin-top: 1px; }
+    .snow-front {
+      background: linear-gradient(160deg, rgba(32, 50, 84, 0.96), rgba(15, 25, 45, 0.98));
+      border: 1px solid var(--border);
+      font-size: 16px;
+    }
+    body.light-theme .snow-front {
+      background: linear-gradient(160deg, #ffffff, #e6f0fa);
+    }
+    .snow-back { transform: rotateY(180deg); border: 1px solid var(--border); background: var(--bg-card-2); font-size: 13px; }
+    .snow-back.safe {
+      border-color: var(--neon-win);
+      color: var(--neon-win);
+      background: linear-gradient(160deg, rgba(46, 229, 157, 0.22), rgba(16, 36, 44, 0.95));
+      font-size: 13px;
+    }
+    .snow-back.trap {
+      border-color: #ff6b8b;
+      color: #ff8da6;
+      background: linear-gradient(160deg, rgba(255, 107, 139, 0.22), rgba(32, 20, 38, 0.95));
+      font-size: 11px;
+    }
+    .snow-face span { font-size: 9px; font-weight: 700; margin-top: 1px; color: var(--muted); }
 
     /* Дроп и квесты */
     .daily-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 10px; }
@@ -678,7 +759,6 @@
     .day-slot.current { border-color: var(--neon-gold); background: rgba(255, 190, 59, 0.14); }
     .day-num { font-size: 9.5px; color: var(--muted); font-weight: 700; }
     .day-stars { font-size: 10.5px; color: var(--neon-gold); font-weight: 800; }
-    .day-mark { font-size: 10px; color: var(--neon-win); font-weight: 700; }
 
     .claim-btn {
       width: 100%;
@@ -713,7 +793,7 @@
     }
     .quest-claim-btn:disabled { opacity: 0.45; border-color: var(--border); background: transparent; color: var(--muted); cursor: default; }
 
-    /* Профиль в стиле референса */
+    /* Профиль */
     .profile-banner-card {
       background: linear-gradient(145deg, rgba(25, 42, 74, 0.96), rgba(14, 24, 44, 0.98));
       border: 1px solid rgba(255, 190, 59, 0.28);
@@ -839,10 +919,12 @@
   </style>
 </head>
 <body>
+  <!-- ЭКРАН ЗАГРУЗКИ -->
   <div class="splash-screen" id="splashScreen">
     <div class="splash-brand">FROSTFORGE</div>
     <div class="splash-sub">NEW YEAR 2027 EDITION</div>
-    <div class="splash-stage"><canvas id="splashCanvas" width="280" height="168"></canvas></div>
+    <div class="splash-stage"><canvas id="splashCanvas" width="310" height="184"></canvas></div>
+    <div class="splash-status" id="splashStatusText">Загрузка зимней арены...</div>
     <div class="splash-bar-wrap"><div class="splash-bar-fill" id="splashBarFill"></div></div>
   </div>
 
@@ -888,10 +970,10 @@
           <div>
             <div class="hero-badge">СЕЗОН 2027 · РЕТРО-РАКЕТКА</div>
             <h1 class="hero-title">Сани Деда Мороза</h1>
-            <p class="hero-desc">Сани летают циклами. Успел забрать — забирай иксы, опоздал — вставай в очередь на следующий взлёт!</p>
+            <p class="hero-desc">Сани летят циклами. Успел забрать — забирай иксы, опоздал — вставай в очередь на следующий взлёт!</p>
             <button class="primary-btn" style="padding: 9px 13px; font-size: 12.5px;" id="goGamesBtn">К ИГРАМ</button>
           </div>
-          <canvas id="santaHeroCanvas" width="248" height="248" title="Нажми на сани"></canvas>
+          <canvas id="santaHeroCanvas" width="252" height="252" title="Нажми на сани"></canvas>
         </div>
       </div>
 
@@ -904,7 +986,7 @@
         <div class="menu-game-tile" data-open-game="wheel">
           <div class="mg-head"><span class="mg-icon">🎡</span><span class="mg-tag">до x10</span></div>
           <div class="mg-name">Колесо шансов</div>
-          <div class="mg-sub">0% снизу · плавный ход</div>
+          <div class="mg-sub">0% снизу · градиенты</div>
         </div>
         <div class="menu-game-tile" data-open-game="sacks">
           <div class="mg-head"><span class="mg-icon">🎅</span><span class="mg-tag">4 мешка</span></div>
@@ -914,7 +996,7 @@
         <div class="menu-game-tile" data-open-game="snow">
           <div class="mg-head"><span class="mg-icon">⛄</span><span class="mg-tag">4×4</span></div>
           <div class="mg-name">Сугробы</div>
-          <div class="mg-sub">16 клеток и ловушки</div>
+          <div class="mg-sub">Цифры роста и ловушки</div>
         </div>
       </div>
 
@@ -937,7 +1019,7 @@
         <button class="tab-btn" data-tab="snow"><span>⛄</span><span>Сугробы</span></button>
       </div>
 
-      <!-- САНИ 3D (РАКЕТКА + ОЧЕРЕДЬ) -->
+      <!-- САНИ (РАКЕТКА + ОЧЕРЕДЬ) -->
       <div class="game-panel active" id="panel-sleigh">
         <div class="card">
           <div class="section-row">
@@ -946,7 +1028,7 @@
           </div>
 
           <div class="sleigh-arena">
-            <canvas id="sleighCanvas" width="800" height="396"></canvas>
+            <canvas id="sleighCanvas" width="800" height="408"></canvas>
             <div class="sleigh-hud-overlay">
               <div class="sleigh-mult running" id="sleighMult">1.00x</div>
               <div class="sleigh-sub" id="sleighSub">Идёт полёт · поставь в очередь на следующий раунд</div>
@@ -994,7 +1076,7 @@
             <button class="q-btn" data-all="1">ВСЁ</button>
           </div>
 
-          <button class="primary-btn" id="sleighBtn">ПОСТАВИТЬ В ОЧЕРЕДЬ (20 ⭐)</button>
+          <button class="primary-btn" id="sleighBtn">В ОЧЕРЕДЬ НА СЛЕД. РАУНД (20 ⭐)</button>
           <div class="status-banner" id="sleighStatus">Сани уже в воздухе — ставка встанет в очередь на следующий взлёт.</div>
         </div>
       </div>
@@ -1015,8 +1097,8 @@
 
           <div class="wheel-stage">
             <div class="zero-anchor"></div>
-            <canvas id="wheelCanvas" width="440" height="440"></canvas>
-            <canvas id="wheelBurstCanvas" width="528" height="528"></canvas>
+            <canvas id="wheelCanvas" width="448" height="448"></canvas>
+            <canvas id="wheelBurstCanvas" width="536" height="536"></canvas>
             <div class="wheel-hud">
               <div class="chance-num" id="chanceText">65%</div>
               <div class="chance-lbl">ШАНС</div>
@@ -1088,7 +1170,7 @@
         </div>
       </div>
 
-      <!-- СУГРОБЫ -->
+      <!-- СУГРОБЫ 4x4 -->
       <div class="game-panel" id="panel-snow">
         <div class="card">
           <div class="section-row">
@@ -1119,7 +1201,7 @@
           </div>
 
           <button class="primary-btn" id="snowActionBtn">НАЧАТЬ ИГРУ ЗА 20 ⭐</button>
-          <div class="status-banner" id="snowStatus">Открывай сугробы и забирай выигрыш до ловушки.</div>
+          <div class="status-banner" id="snowStatus">Открывай сугробы — в безопасных растут цифры множителя.</div>
         </div>
       </div>
     </div>
@@ -1216,10 +1298,135 @@
       }
     }
 
-    // Сплэш
+    // Общая прорисовка саней с оленем, Дедом Морозом и подарком
+    function drawRichSleigh(ctx, x, y, tilt, t, crashed, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.rotate(tilt);
+
+      // Мягкая тень/свечение под санями
+      const glow = ctx.createRadialGradient(12, 10, 4, 12, 10, 56);
+      glow.addColorStop(0, crashed ? "rgba(255, 107, 139, 0.28)" : "rgba(255, 190, 59, 0.24)");
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(12, 10, 56, 0, Math.PI * 2); ctx.fill();
+
+      // Олень
+      const legSwing = Math.sin(t * 14) * 5;
+      ctx.save();
+      ctx.translate(68, -6);
+
+      ctx.strokeStyle = "#7c451e";
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-8, 10); ctx.lineTo(-13 + legSwing, 23);
+      ctx.moveTo(6, 10); ctx.lineTo(10 - legSwing, 23);
+      ctx.stroke();
+
+      const deerGrad = ctx.createLinearGradient(-16, -12, 22, 14);
+      deerGrad.addColorStop(0, "#b86b35");
+      deerGrad.addColorStop(1, "#783f18");
+      ctx.fillStyle = deerGrad;
+      ctx.beginPath(); ctx.ellipse(0, 4, 18, 9.5, -0.05, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(16, -7, 6.8, 10.5, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(23, -14, 9.5, 5.8, 0.05, 0, Math.PI * 2); ctx.fill();
+
+      // Попона оленя
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath(); ctx.roundRect(-8, -5, 16, 10, 4); ctx.fill();
+
+      // Красный нос
+      ctx.fillStyle = "#ff4d6d";
+      ctx.beginPath(); ctx.arc(32, -14, 3.6, 0, Math.PI * 2); ctx.fill();
+
+      // Рога
+      ctx.strokeStyle = "#f7deb9";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(18, -19); ctx.lineTo(14, -31);
+      ctx.moveTo(16, -25); ctx.lineTo(22, -29);
+      ctx.moveTo(21, -20); ctx.lineTo(25, -30);
+      ctx.stroke();
+
+      // Вожжи от оленя к саням
+      ctx.strokeStyle = "rgba(255, 224, 130, 0.7)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(15, -9); ctx.lineTo(-36, -6); ctx.stroke();
+      ctx.restore();
+
+      // Подарок в санях
+      ctx.fillStyle = "#34e89e";
+      ctx.beginPath(); ctx.roundRect(-19, -15, 13, 12, 2); ctx.fill();
+      ctx.fillStyle = "#ffbe3b";
+      ctx.fillRect(-13.5, -15, 2.5, 12);
+      ctx.fillRect(-19, -10, 13, 2.5);
+
+      // Дед Мороз
+      const santaGrad = ctx.createLinearGradient(-12, -24, 10, 6);
+      santaGrad.addColorStop(0, "#ff2a4b");
+      santaGrad.addColorStop(1, "#a80d26");
+      ctx.fillStyle = santaGrad;
+      ctx.beginPath(); ctx.ellipse(-1, -8, 14.5, 16.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Пояс
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(-14, -7, 26, 4);
+      ctx.strokeStyle = "#ffbe3b";
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(-4, -8, 6, 6);
+
+      // Голова и борода
+      ctx.fillStyle = "#ffe5d4";
+      ctx.beginPath(); ctx.arc(1, -24, 8.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(1, -18, 7.8, 0, Math.PI); ctx.fill();
+
+      // Колпак
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath(); ctx.moveTo(-7, -29); ctx.lineTo(-17, -38); ctx.lineTo(9, -29); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(-17, -38, 4, 0, Math.PI * 2); ctx.fill();
+
+      // Сани с градиентом
+      const sleighGrad = ctx.createLinearGradient(-38, -6, 30, 16);
+      sleighGrad.addColorStop(0, "#ff2a4b");
+      sleighGrad.addColorStop(1, "#881337");
+      ctx.fillStyle = sleighGrad;
+      ctx.beginPath();
+      ctx.moveTo(-37, -4); ctx.quadraticCurveTo(-35, 13, -8, 13);
+      ctx.lineTo(23, 13); ctx.quadraticCurveTo(31, 13, 29, 2);
+      ctx.lineTo(-24, 5); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#ffbe3b";
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Полозья
+      ctx.strokeStyle = "#ffd66b";
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(-33, 18); ctx.lineTo(27, 18); ctx.quadraticCurveTo(37, 18, 35, 10); ctx.stroke();
+
+      if (crashed) {
+        ctx.strokeStyle = "rgba(255, 107, 139, 0.85)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(8, -6, 38 + Math.sin(t * 25) * 4, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Экран загрузки
     const splashScreen = document.getElementById("splashScreen");
     const splashBarFill = document.getElementById("splashBarFill");
+    const splashStatusText = document.getElementById("splashStatusText");
     const splashCanvas = document.getElementById("splashCanvas");
+    const splashPhrases = [
+      "Загрузка зимней арены...",
+      "Прогреваем сани Деда Мороза...",
+      "Настраиваем колесо и сугробы...",
+      "Готово к запуску 2027!"
+    ];
+
     function drawSplash(nowMs) {
       if (splashScreen.classList.contains("hidden")) return;
       const t = nowMs / 1000;
@@ -1228,39 +1435,59 @@
       const h = splashCanvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      ctx.fillStyle = "rgba(255,255,255,0.65)";
-      for (let i = 0; i < 16; i++) {
-        ctx.beginPath();
-        ctx.arc((i * 37 + t * 20) % w, 14 + ((i * 23) % (h - 45)), 1.5, 0, Math.PI * 2);
-        ctx.fill();
+      // Звёзды
+      for (let i = 0; i < 24; i++) {
+        const sx = (i * 53 + t * 18) % w;
+        const sy = 14 + ((i * 29) % (h - 52));
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.75)" : "rgba(79,216,255,0.6)";
+        ctx.beginPath(); ctx.arc(sx, sy, i % 3 === 0 ? 2 : 1.2, 0, Math.PI * 2); ctx.fill();
       }
-      const sy = h * 0.54 + Math.sin(t * 3.2) * 8;
-      const sx = w * 0.5 + Math.cos(t * 1.8) * 14;
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.fillStyle = "#e11d48";
+
+      // Сугробы внизу
+      ctx.fillStyle = "rgba(215, 240, 255, 0.22)";
       ctx.beginPath();
-      ctx.roundRect(-28, -8, 56, 18, 8);
+      ctx.moveTo(0, h);
+      ctx.quadraticCurveTo(w * 0.28, h - 30, w * 0.58, h - 14);
+      ctx.quadraticCurveTo(w * 0.82, h - 34, w, h - 18);
+      ctx.lineTo(w, h);
+      ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = "#ffbe3b";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(-30, 14);
-      ctx.lineTo(28, 14);
-      ctx.stroke();
-      ctx.restore();
+
+      const sy = h * 0.5 + Math.sin(t * 3.4) * 9;
+      const sx = w * 0.44 + Math.cos(t * 2.1) * 14;
+      drawRichSleigh(ctx, sx, sy, Math.sin(t * 3.4) * 0.08, t, false, 0.85);
       requestAnimationFrame(drawSplash);
     }
+
     let spPct = 0;
     const spIv = setInterval(() => {
       spPct = Math.min(100, spPct + 25);
       splashBarFill.style.width = `${spPct}%`;
+      splashStatusText.textContent = splashPhrases[Math.min(splashPhrases.length - 1, Math.floor(spPct / 30))];
       if (spPct >= 100) {
         clearInterval(spIv);
-        setTimeout(() => splashScreen.classList.add("hidden"), 180);
+        setTimeout(() => splashScreen.classList.add("hidden"), 220);
       }
-    }, 85);
+    }, 110);
     requestAnimationFrame(drawSplash);
+
+    // Мини-превью саней на главной
+    const santaHeroCanvas = document.getElementById("santaHeroCanvas");
+    const shCtx = santaHeroCanvas.getContext("2d");
+    function drawHeroMini(nowMs) {
+      const t = nowMs / 1000;
+      const w = santaHeroCanvas.width, h = santaHeroCanvas.height;
+      shCtx.clearRect(0, 0, w, h);
+      shCtx.fillStyle = "rgba(255,255,255,0.65)";
+      for (let i = 0; i < 12; i++) {
+        shCtx.beginPath();
+        shCtx.arc((i * 41 + t * 24) % w, 18 + ((i * 31) % (h - 36)), 1.8, 0, Math.PI * 2);
+        shCtx.fill();
+      }
+      drawRichSleigh(shCtx, w * 0.42, h * 0.56 + Math.sin(t * 3.5) * 7, Math.sin(t * 3.5) * 0.08, t, false, 1.05);
+      requestAnimationFrame(drawHeroMini);
+    }
+    requestAnimationFrame(drawHeroMini);
 
     // Снег
     const fxLayer = document.getElementById("fxLayer");
@@ -1384,13 +1611,13 @@
       } catch (_) {}
     }
 
-    // Надёжное сохранение состояния + сжатие аватарки
-    const STORAGE_KEY = "frostforge_state_2027_v8";
+    // Состояние и сохранение аватарки
+    const STORAGE_KEY = "frostforge_state_2027_v9";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v7");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v8");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -1416,7 +1643,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (_) {
-        // Если фото не поместилось в localStorage — сохраняем без тяжёлого фото
         payload.customAvatarDataUrl = "";
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (__) {}
       }
@@ -1447,7 +1673,6 @@
     let claimedEggKeys = saved && Array.isArray(saved.claimedEggKeys) ? saved.claimedEggKeys : [];
     let claimedQuestIds = saved && Array.isArray(saved.claimedQuestIds) ? saved.claimedQuestIds : [];
 
-    // Восстановление из Telegram CloudStorage при повторном входе
     if (tg && tg.CloudStorage && tg.CloudStorage.getItems) {
       try {
         tg.CloudStorage.getItems(["ff_av_choice", "ff_av_img"], (err, vals) => {
@@ -1492,9 +1717,9 @@
       themeMode = themeMode === "dark" ? "light" : "dark";
       saveState();
       applyTheme();
+      drawWheel();
     };
 
-    // Аватарка со сжатием фото
     const profileAvatarBox = document.getElementById("profileAvatarBox");
     function renderAvatar() {
       if (customAvatarDataUrl) {
@@ -1551,7 +1776,7 @@
       });
     });
 
-    // Инпуты и подтверждение
+    // Инпуты
     function getNumericBet(inp) {
       return Math.floor(Number(String(inp.value || "").replace(/[^0-9]/g, "")) || 0);
     }
@@ -1757,6 +1982,7 @@
       document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
       document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add("active");
       document.getElementById(`panel-${tab}`).classList.add("active");
+      if (tab === "wheel") drawWheel();
     }
     document.querySelectorAll(".nav-btn").forEach((b) => (b.onclick = () => { playSound("click"); switchScreen(b.dataset.screen); }));
     document.getElementById("goGamesBtn").onclick = () => { playSound("click"); openGameTab("sleigh"); };
@@ -1777,7 +2003,7 @@
     });
 
     // =========================================================================
-    // 1. САНИ ДЕДА МОРОЗА — НЕПРЕРЫВНЫЙ ЦИКЛ ПОЛЁТА + ОЧЕРЕДЬ НА СЛЕДУЮЩУЮ СТАВКУ
+    // 1. САНИ ДЕДА МОРОЗА — ПОЛЁТ, ИКСЫ И ОЧЕРЕДЬ НА СЛЕДУЮЩУЮ СТАВКУ
     // =========================================================================
     const sleighCanvas = document.getElementById("sleighCanvas");
     const sctx = sleighCanvas.getContext("2d");
@@ -1792,16 +2018,14 @@
     const queueStatusText = document.getElementById("queueStatusText");
     const cancelQueueBtn = document.getElementById("cancelQueueBtn");
 
-    // Состояния цикла ракетки: "flying" (сани летят и иксы растут) или "intermission" (сани улетели, пауза перед новым полётом)
     let cyclePhase = "flying";
     let flightMult = 1.0;
-    let flightCrashAt = 1.8;
+    let flightCrashAt = 1.85;
     let flightStartMs = performance.now();
     let intermissionEndMs = 0;
     let sleighTrail = [];
     let lastMultTick = 1;
 
-    // Ставка игрока: либо активна в текущем полёте, либо стоит в очереди на следующий полёт
     let activeBetAmount = 0;
     let activeAutoMult = null;
     let queuedBetAmount = 0;
@@ -1813,73 +2037,32 @@
       return Number((1.12 + Math.pow(Math.random(), 1.85) * 6.2).toFixed(2));
     }
 
-    function drawSleighArtwork(ctx, x, y, tilt, t, crashed) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(tilt);
-
-      // Олень
-      ctx.save();
-      ctx.translate(64, -6);
-      ctx.fillStyle = "#9a5b2c";
-      ctx.beginPath(); ctx.ellipse(0, 4, 17, 9, -0.05, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(16, -7, 6.5, 10, 0.3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(22, -14, 9, 5.5, 0.05, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ff4d6d";
-      ctx.beginPath(); ctx.arc(31, -14, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#f5d7ad"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(18, -19); ctx.lineTo(15, -30); ctx.moveTo(17, -25); ctx.lineTo(22, -28); ctx.stroke();
-      ctx.restore();
-
-      // Дед Мороз
-      ctx.fillStyle = "#d91c30";
-      ctx.beginPath(); ctx.ellipse(-2, -8, 14, 16, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffe5d4";
-      ctx.beginPath(); ctx.arc(0, -24, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.arc(0, -18, 7, 0, Math.PI); ctx.fill();
-      ctx.fillStyle = "#d91c30";
-      ctx.beginPath(); ctx.moveTo(-8, -29); ctx.lineTo(-16, -37); ctx.lineTo(8, -29); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.arc(-16, -37, 3.6, 0, Math.PI * 2); ctx.fill();
-
-      // Сани
-      ctx.fillStyle = "#be123c";
-      ctx.beginPath();
-      ctx.moveTo(-36, -4); ctx.quadraticCurveTo(-34, 13, -8, 13);
-      ctx.lineTo(22, 13); ctx.quadraticCurveTo(30, 13, 28, 2);
-      ctx.lineTo(-24, 5); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#ffbe3b"; ctx.lineWidth = 2.5; ctx.stroke();
-
-      ctx.beginPath(); ctx.moveTo(-32, 18); ctx.lineTo(26, 18); ctx.quadraticCurveTo(36, 18, 34, 10); ctx.stroke();
-
-      if (crashed) {
-        ctx.strokeStyle = "rgba(255, 107, 139, 0.85)";
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(6, -6, 36 + Math.sin(t * 25) * 4, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
     function renderSleighFrame(nowMs) {
       const t = nowMs / 1000;
       const w = sleighCanvas.width;
       const h = sleighCanvas.height;
       sctx.clearRect(0, 0, w, h);
 
+      // Градиентный след скорости/авроры на фоне
+      const skyGrad = sctx.createLinearGradient(0, 0, w, h);
+      skyGrad.addColorStop(0, "rgba(79, 216, 255, 0.08)");
+      skyGrad.addColorStop(1, "rgba(52, 232, 158, 0.04)");
+      sctx.fillStyle = skyGrad;
+      sctx.fillRect(0, 0, w, h);
+
       // Звёзды
-      sctx.fillStyle = "rgba(220, 245, 255, 0.65)";
-      for (let i = 0; i < 22; i++) {
-        const sx = (w - ((i * 89 + t * (cyclePhase === "flying" ? 75 : 25)) % w)) % w;
-        const sy = 20 + ((i * 47) % (h - 90));
-        sctx.beginPath(); sctx.arc(sx, sy, i % 3 === 0 ? 2 : 1.2, 0, Math.PI * 2); sctx.fill();
+      for (let i = 0; i < 24; i++) {
+        const sx = (w - ((i * 89 + t * (cyclePhase === "flying" ? 85 : 28)) % w)) % w;
+        const sy = 18 + ((i * 47) % (h - 92));
+        sctx.fillStyle = i % 3 === 0 ? "rgba(255, 190, 59, 0.7)" : "rgba(220, 245, 255, 0.65)";
+        sctx.beginPath(); sctx.arc(sx, sy, i % 3 === 0 ? 2.1 : 1.3, 0, Math.PI * 2); sctx.fill();
       }
 
       // Ёлки внизу
-      const shift = (t * (cyclePhase === "flying" ? 160 : 50)) % 120;
+      const shift = (t * (cyclePhase === "flying" ? 175 : 55)) % 120;
       for (let tx = w + 50 - shift; tx > -60; tx -= 120) {
-        sctx.fillStyle = "#134257";
-        sctx.beginPath(); sctx.moveTo(tx, h - 46); sctx.lineTo(tx - 14, h - 16); sctx.lineTo(tx + 14, h - 16); sctx.closePath(); sctx.fill();
+        sctx.fillStyle = "#124259";
+        sctx.beginPath(); sctx.moveTo(tx, h - 48); sctx.lineTo(tx - 15, h - 16); sctx.lineTo(tx + 15, h - 16); sctx.closePath(); sctx.fill();
       }
 
       if (cyclePhase === "flying") {
@@ -1894,27 +2077,29 @@
         if (curInt > lastMultTick) { lastMultTick = curInt; playSound("tick"); }
 
         const prog = Math.min(1, (flightMult - 1) / 3.4);
-        const curX = 120 + prog * (w - 275);
-        const curY = h - 76 - Math.pow(prog, 0.8) * (h - 155) + Math.sin(t * 9) * 3;
+        const curX = 115 + prog * (w - 270);
+        const curY = h - 78 - Math.pow(prog, 0.8) * (h - 158) + Math.sin(t * 9) * 3.5;
         const tilt = -prog * 0.22;
 
         sleighTrail.push({ x: curX - 28, y: curY + 12 });
-        if (sleighTrail.length > 55) sleighTrail.shift();
+        if (sleighTrail.length > 60) sleighTrail.shift();
 
         if (sleighTrail.length > 1) {
+          const trailGrad = sctx.createLinearGradient(sleighTrail[0].x, sleighTrail[0].y, sleighTrail[sleighTrail.length - 1].x, sleighTrail[sleighTrail.length - 1].y);
+          trailGrad.addColorStop(0, "rgba(79, 216, 255, 0.15)");
+          trailGrad.addColorStop(0.5, "rgba(52, 232, 158, 0.65)");
+          trailGrad.addColorStop(1, "#ffbe3b");
           sctx.beginPath(); sctx.moveTo(sleighTrail[0].x, sleighTrail[0].y);
           for (let i = 1; i < sleighTrail.length; i++) sctx.lineTo(sleighTrail[i].x, sleighTrail[i].y);
-          sctx.strokeStyle = "#ffbe3b"; sctx.lineWidth = 5; sctx.lineCap = "round"; sctx.stroke();
+          sctx.strokeStyle = trailGrad; sctx.lineWidth = 5.5; sctx.lineCap = "round"; sctx.stroke();
         }
 
-        drawSleighArtwork(sctx, curX, curY, tilt, t, false);
+        drawRichSleigh(sctx, curX, curY, tilt, t, false, 1);
 
-        // Автозабор если активна ставка игрока
         if (activeBetAmount > 0 && activeAutoMult !== null && flightMult >= activeAutoMult) {
           cashoutActiveSleighBet(true);
         }
 
-        // Проверка улёта саней
         if (cyclePhase === "flying" && flightMult >= flightCrashAt) {
           cyclePhase = "intermission";
           intermissionEndMs = nowMs + 2400;
@@ -1941,7 +2126,6 @@
           updateSleighButtonUI();
         }
       } else {
-        // Пауза после улёта — сани плавно возвращаются на старт к новому полёту
         const remSec = Math.max(0.1, ((intermissionEndMs - nowMs) / 1000)).toFixed(1);
         sleighMultEl.className = "sleigh-mult crashed";
         sleighPhasePill.textContent = `Старт ${remSec}с`;
@@ -1949,10 +2133,9 @@
 
         const returnX = w * 0.34 + Math.sin(t * 2) * 18;
         const returnY = h * 0.56 + Math.cos(t * 3.5) * 8;
-        drawSleighArtwork(sctx, returnX, returnY, Math.sin(t * 3.5) * 0.05, t, true);
+        drawRichSleigh(sctx, returnX, returnY, Math.sin(t * 3.5) * 0.05, t, true, 1);
 
         if (nowMs >= intermissionEndMs) {
-          // Запуск нового полёта и активация ставки из очереди
           cyclePhase = "flying";
           flightMult = 1.0;
           flightCrashAt = pickNextCrashMult();
@@ -2026,7 +2209,7 @@
       balance += payout;
       pushTx(`🛷 ${isAuto ? "Автозабор" : "Выигрыш"} Сани ${multUsed}x`, true, 0, payout, true);
       pushLiveEvent(`🛷 ${tgUserName} забрал ${multUsed}x (+${payout} ⭐)`);
-      playSound(payout >= 100 ? "win" : "win");
+      playSound("win");
       vibrate("win");
       triggerPartyPopper(payout >= 100);
       sleighStatus.className = "status-banner win";
@@ -2081,7 +2264,7 @@
     requestAnimationFrame(renderSleighFrame);
 
     // =========================================================================
-    // 2. КОЛЕСО ШАНСОВ
+    // 2. КОЛЕСО ШАНСОВ — С ГРАДИЕНТАМИ И СВЕЧЕНИЕМ
     // =========================================================================
     const MULTIPLIERS = [
       { mult: 1.5, chance: 65.0 },
@@ -2106,31 +2289,78 @@
     function fracToAngle(f) { return Math.PI / 2 - f * Math.PI * 2; }
 
     function drawWheel() {
-      const sz = wheelCanvas.width, cx = sz / 2, cy = sz / 2, rOut = 196, rIn = 142;
+      const sz = wheelCanvas.width, cx = sz / 2, cy = sz / 2, rOut = 202, rIn = 144;
       wctx.clearRect(0, 0, sz, sz);
       const winFrac = selectedMult.chance / 100;
       const a0 = fracToAngle(0), aWin = fracToAngle(winFrac), aEnd = fracToAngle(1);
 
+      // Тонкий внешний обод с градиентом
+      const ringGrad = wctx.createLinearGradient(0, 0, sz, sz);
+      ringGrad.addColorStop(0, "rgba(79, 216, 255, 0.45)");
+      ringGrad.addColorStop(0.5, "rgba(255, 190, 59, 0.45)");
+      ringGrad.addColorStop(1, "rgba(52, 232, 158, 0.45)");
+      wctx.strokeStyle = ringGrad;
+      wctx.lineWidth = 4;
+      wctx.beginPath(); wctx.arc(cx, cy, rOut + 4, 0, Math.PI * 2); wctx.stroke();
+
+      // Сектор проигрыша с градиентом
+      const loseGrad = wctx.createLinearGradient(0, 0, sz, sz);
+      if (themeMode === "light") {
+        loseGrad.addColorStop(0, "#cbd5e1");
+        loseGrad.addColorStop(1, "#94a3b8");
+      } else {
+        loseGrad.addColorStop(0, "#1c2d4d");
+        loseGrad.addColorStop(0.5, "#132038");
+        loseGrad.addColorStop(1, "#0d1629");
+      }
       wctx.beginPath();
       wctx.arc(cx, cy, rOut, aWin, aEnd, true);
       wctx.arc(cx, cy, rIn, aEnd, aWin, false);
       wctx.closePath();
-      wctx.fillStyle = "rgba(22, 36, 62, 0.92)";
+      wctx.fillStyle = loseGrad;
       wctx.fill();
 
+      // Сектор выигрыша с ярким градиентом
+      const winGrad = wctx.createLinearGradient(cx - rOut, cy - rOut, cx + rOut, cy + rOut);
+      winGrad.addColorStop(0, "#34e89e");
+      winGrad.addColorStop(0.55, "#2ee59d");
+      winGrad.addColorStop(1, "#4fd8ff");
       wctx.beginPath();
       wctx.arc(cx, cy, rOut, a0, aWin, true);
       wctx.arc(cx, cy, rIn, aWin, a0, false);
       wctx.closePath();
-      wctx.fillStyle = "rgba(46, 229, 157, 0.85)";
+      wctx.fillStyle = winGrad;
       wctx.fill();
 
+      // Разделители секторов
+      wctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+      wctx.lineWidth = 2.5;
+      [a0, aWin].forEach((ang) => {
+        wctx.beginPath();
+        wctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+        wctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+        wctx.stroke();
+      });
+
+      // Бегущий снежок с градиентом и тенью
       const ma = fracToAngle(ballPosDeg / 360);
       const mr = (rOut + rIn) / 2;
+      const bx = cx + Math.cos(ma) * mr;
+      const by = cy + Math.sin(ma) * mr;
+
+      const ballGrad = wctx.createRadialGradient(bx - 4, by - 4, 2, bx, by, 15);
+      ballGrad.addColorStop(0, "#ffffff");
+      ballGrad.addColorStop(0.65, "#e0f7ff");
+      ballGrad.addColorStop(1, "#ffbe3b");
+
+      wctx.save();
+      wctx.shadowColor = "rgba(255, 255, 255, 0.85)";
+      wctx.shadowBlur = 12;
       wctx.beginPath();
-      wctx.arc(cx + Math.cos(ma) * mr, cy + Math.sin(ma) * mr, 13, 0, Math.PI * 2);
-      wctx.fillStyle = "#ffffff";
+      wctx.arc(bx, by, 13.5, 0, Math.PI * 2);
+      wctx.fillStyle = ballGrad;
       wctx.fill();
+      wctx.restore();
     }
 
     function updateWheelUI() {
@@ -2228,7 +2458,7 @@
         const card = document.createElement("div");
         card.className = "flip-card";
         card.innerHTML = `
-          <div class="flip-face flip-front"><div style="font-size:28px;">🎅</div><div class="sack-label">Мешок #${i + 1}</div></div>
+          <div class="flip-face flip-front"><div style="font-size:30px;">🎅</div><div class="sack-label">Мешок #${i + 1}</div></div>
           <div class="flip-face flip-back"></div>
         `;
         card.onclick = () => {
@@ -2243,7 +2473,7 @@
             const m = pool[idx];
             const back = c.querySelector(".flip-back");
             back.className = `flip-face flip-back ${m >= 1 ? "win-face" : "lose-face"}`;
-            back.innerHTML = `<div style="font-size:24px;">${m === 2.2 ? "👑" : m === 1.3 ? "⭐" : m === 0.6 ? "🍬" : "🧊"}</div><div class="sack-label">${m > 0 ? `x${m}` : "x0"}</div>`;
+            back.innerHTML = `<div style="font-size:24px;">${m === 2.2 ? "👑" : m === 1.3 ? "🎁" : m === 0.6 ? "🍬" : "🧊"}</div><div class="sack-label">${m > 0 ? `x${m}` : "x0"}</div>`;
             c.classList.add("is-flipped");
           });
           const wonM = pool[i];
@@ -2265,7 +2495,7 @@
     }
 
     // =========================================================================
-    // 4. СУГРОБЫ 4x4
+    // 4. СУГРОБЫ 4x4 — В БЕЗОПАСНЫХ КЛЕТКАХ ЦИФРЫ МНОЖИТЕЛЯ
     // =========================================================================
     const snowGrid = document.getElementById("snowGrid");
     const snowBetInput = document.getElementById("snowBetInput");
@@ -2286,10 +2516,13 @@
       };
     });
 
+    function getStepFactor() {
+      return snowTraps === 2 ? 1.18 : snowTraps === 3 ? 1.28 : 1.4;
+    }
+
     function getSnowMult() {
       if (!snowOpened.length) return 1.0;
-      const step = snowTraps === 2 ? 1.18 : snowTraps === 3 ? 1.28 : 1.4;
-      return Number(Math.pow(step, snowOpened.length).toFixed(2));
+      return Number(Math.pow(getStepFactor(), snowOpened.length).toFixed(2));
     }
 
     function updateSnowUI() {
@@ -2311,14 +2544,25 @@
 
     function renderSnowGrid(revealAll = false) {
       snowGrid.innerHTML = "";
+      const step = getStepFactor();
       for (let i = 0; i < 16; i++) {
         const flip = document.createElement("div");
         flip.className = "snow-flip";
-        const opened = snowOpened.includes(i);
+        const openIdx = snowOpened.indexOf(i);
+        const opened = openIdx !== -1;
         const trap = snowTrapSet.has(i);
-        let cls = "snow-back", html = "❄<span>пусто</span>";
-        if (opened && !trap) { cls = "snow-back safe"; html = "⭐<span>+</span>"; }
-        else if (revealAll && trap) { cls = "snow-back trap"; html = "🧊<span>ловушка</span>"; }
+        let cls = "snow-back", html = "<span>x1.00</span>";
+        if (opened && !trap) {
+          const cellMult = Number(Math.pow(step, openIdx + 1).toFixed(2)).toFixed(2);
+          cls = "snow-back safe";
+          html = `${cellMult}x<span>открыто</span>`;
+        } else if (revealAll && trap) {
+          cls = "snow-back trap";
+          html = `0.00x<span>ловушка</span>`;
+        } else if (revealAll && !trap) {
+          cls = "snow-back";
+          html = `${step.toFixed(2)}x<span>сейф</span>`;
+        }
         flip.innerHTML = `<div class="snow-face snow-front">⛄<span>сугроб</span></div><div class="snow-face ${cls}">${html}</div>`;
         if (opened || revealAll) requestAnimationFrame(() => flip.classList.add("is-flipped"));
         flip.onclick = () => {
@@ -2329,7 +2573,8 @@
             updateSnowUI();
           } else {
             snowOpened.push(i); playSound("tick"); renderSnowGrid(false); updateSnowUI();
-            snowStatus.className = "status-banner win"; snowStatus.textContent = `⭐ Множитель ${getSnowMult().toFixed(2)}x`;
+            const curM = getSnowMult().toFixed(2);
+            snowStatus.className = "status-banner win"; snowStatus.textContent = `🔢 Множитель вырос до ${curM}x`;
           }
         };
         snowGrid.appendChild(flip);
