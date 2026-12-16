@@ -447,7 +447,7 @@
     body.light-theme .status-strip.lose { background: #ffe4e6; color: #9f1239; }
     body.light-theme .status-strip.info { background: #e0f2fe; color: #075985; }
 
-    /* ================= NEXT-GEN ORBIT ARROW CHANCE WHEEL ================= */
+    /* ================= 2D/3D UPGRADER RING ================= */
     .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .tele-cell { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 13px; padding: 7px 6px; text-align: center; }
     .tele-k { font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
@@ -455,23 +455,64 @@
     .tele-v.gold { color: var(--accent-gold-bright); }
     .tele-v.mint { color: var(--accent-mint); }
 
-    .orbit-wheel-stage {
-      position: relative; width: 236px; height: 236px; margin: 6px auto 12px;
-      display: flex; align-items: center; justify-content: center;
+    .upgrader-stage {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      margin: 4px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    #orbitWheelCanvas {
-      width: 236px; height: 236px; display: block;
+    #upgraderCanvas {
+      width: 244px;
+      height: 244px;
+      display: block;
     }
-    .orbit-wheel-hub {
-      position: absolute; width: 74px; height: 74px; border-radius: 50%;
-      background: var(--surface-1);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      pointer-events: none; z-index: 5;
+    .upgrader-core-3d {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.24), rgba(56, 189, 248, 0.14) 45%, rgba(9, 15, 30, 0.95) 85%);
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.55),
+        inset 0 2px 8px rgba(255, 255, 255, 0.25),
+        inset 0 -8px 18px rgba(2, 132, 199, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 5;
     }
-    .orbit-wheel-pct { font-size: 15px; font-weight: 900; color: var(--accent-mint); line-height: 1.05; }
-    .orbit-wheel-sub { font-size: 8.5px; font-weight: 800; color: var(--text-dim); letter-spacing: 0.8px; margin-top: 2px; }
+    body.light-theme .upgrader-core-3d {
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95), rgba(224, 242, 254, 0.9) 55%, rgba(186, 230, 253, 0.85) 100%);
+      border-color: rgba(2, 132, 199, 0.35);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+    .upgrader-gem {
+      font-size: 22px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.45));
+      margin-bottom: 2px;
+    }
+    .upgrader-pct {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--accent-mint);
+      line-height: 1.05;
+    }
+    .upgrader-tag {
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--text-dim);
+      letter-spacing: 0.9px;
+      margin-top: 2px;
+    }
 
     .mult-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .mult-btn { background: var(--surface-2); border: 1px solid var(--stroke); border-radius: 12px; padding: 8px 3px; cursor: pointer; text-align: center; }
@@ -710,11 +751,11 @@
 
         <div class="tile-card" data-open-game="wheel">
           <div class="tile-top">
-            <div class="tile-ico-wrap">🎡</div>
-            <span class="tile-pill">до x10</span>
+            <div class="tile-ico-wrap">⚡</div>
+            <span class="tile-pill">UPGRADE</span>
           </div>
-          <div class="tile-title">Колесо шансов</div>
-          <div class="tile-sub">Стрелка по шкале · 2027</div>
+          <div class="tile-title">Апгрейдер</div>
+          <div class="tile-sub">2D/3D кольцо и стрелка</div>
         </div>
 
         <div class="tile-card" data-open-game="sacks">
@@ -750,7 +791,7 @@
     <section class="screen-view" id="screen-games">
       <div class="seg-tabs">
         <button class="seg-btn active" data-tab="sleigh"><span>🛷</span><span>Сани</span></button>
-        <button class="seg-btn" data-tab="wheel"><span>🎡</span><span>Колесо</span></button>
+        <button class="seg-btn" data-tab="wheel"><span>⚡</span><span>Апгрейд</span></button>
         <button class="seg-btn" data-tab="sacks"><span>🎅</span><span>Мешки</span></button>
         <button class="seg-btn" data-tab="snow"><span>⛄</span><span>Сугробы</span></button>
       </div>
@@ -819,25 +860,26 @@
         </div>
       </div>
 
-      <!-- TAB 2: NEXT-GEN ORBIT ARROW CHANCE WHEEL -->
+      <!-- TAB 2: 2D/3D UPGRADER RING -->
       <div class="game-panel" id="panel-wheel">
         <div class="glass-card">
           <div class="card-head">
-            <span class="card-label">Колесо шансов</span>
-            <span class="badge-chip">Шкала · 2027</span>
+            <span class="card-label">Апгрейдер · 2D/3D</span>
+            <span class="badge-chip">Шанс &amp; X</span>
           </div>
 
           <div class="telemetry-grid">
-            <div class="tele-cell"><div class="tele-k">Множитель</div><div class="tele-v gold mono" id="hudWheelMult">x1.5</div></div>
+            <div class="tele-cell"><div class="tele-k">Цель</div><div class="tele-v gold mono" id="hudWheelMult">x1.5</div></div>
             <div class="tele-cell"><div class="tele-k">Шанс</div><div class="tele-v mint mono" id="hudWheelChance">65%</div></div>
-            <div class="tele-cell"><div class="tele-k">Куш</div><div class="tele-v mono" id="hudWheelPayout">30 ⭐</div></div>
+            <div class="tele-cell"><div class="tele-k">Апгрейд</div><div class="tele-v mono" id="hudWheelPayout">30 ⭐</div></div>
           </div>
 
-          <div class="orbit-wheel-stage">
-            <canvas id="orbitWheelCanvas" width="472" height="472"></canvas>
-            <div class="orbit-wheel-hub">
-              <div class="orbit-wheel-pct mono" id="chanceText">65%</div>
-              <div class="orbit-wheel-sub">ШАНС</div>
+          <div class="upgrader-stage">
+            <canvas id="upgraderCanvas" width="488" height="488"></canvas>
+            <div class="upgrader-core-3d">
+              <div class="upgrader-gem" id="upgraderGemIcon">🎁</div>
+              <div class="upgrader-pct mono" id="chanceText">65%</div>
+              <div class="upgrader-tag">ШАНС</div>
             </div>
           </div>
 
@@ -852,7 +894,7 @@
               </div>
             </div>
             <div class="field-card">
-              <label>Выигрыш</label>
+              <label>Итог апгрейда</label>
               <input type="text" id="payoutView" value="30 ⭐" readonly />
             </div>
           </div>
@@ -865,8 +907,8 @@
             <button class="q-btn" data-all="1">MAX</button>
           </div>
 
-          <button class="cta-main" id="spinBtn">ЗАПУСТИТЬ СТРЕЛКУ x1.5 ЗА 20 ⭐</button>
-          <div class="status-strip" id="wheelStatus">Стрелочка движется по шкале — остановись в зелёной зоне.</div>
+          <button class="cta-main" id="spinBtn">АПГРЕЙДИТЬ x1.5 ЗА 20 ⭐</button>
+          <div class="status-strip" id="wheelStatus">Стрелка скользит по шкале — попади в зелёный сектор апгрейда.</div>
         </div>
       </div>
 
@@ -1546,12 +1588,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v17";
+    const STORAGE_KEY = "frostforge_state_2027_v18";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v16");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v17");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -1624,7 +1666,7 @@
     applyTheme();
     themeToggleBtn.onclick = () => {
       playSound("click"); themeMode = themeMode === "dark" ? "light" : "dark";
-      saveState(); applyTheme(); drawOrbitWheel();
+      saveState(); applyTheme(); drawUpgraderRing();
     };
 
     const profileAvatarBox = document.getElementById("profileAvatarBox");
@@ -1775,7 +1817,7 @@
         starBadgeEl.classList.add("balance-pop");
       }
       updateSleighButtonUI();
-      updateOrbitWheelUI();
+      updateUpgraderUI();
       updateSacksUI();
       updateSnowUI();
     }
@@ -1868,7 +1910,7 @@
       document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
       document.querySelector(`.seg-btn[data-tab="${tab}"]`).classList.add("active");
       document.getElementById(`panel-${tab}`).classList.add("active");
-      if (tab === "wheel") drawOrbitWheel();
+      if (tab === "wheel") drawUpgraderRing();
       if (tab === "sacks") drawAllSackCanvases();
     }
     document.querySelectorAll(".dock-btn").forEach((b) => (b.onclick = () => { playSound("click"); switchScreen(b.dataset.screen); }));
@@ -2146,99 +2188,126 @@
     requestAnimationFrame(renderSleighFrame);
 
     // =========================================================================
-    // 2. NEXT-GEN ORBIT ARROW CHANCE WHEEL (STATIC WHEEL + SMALL MOVING ARROW)
+    // 2. 2D/3D UPGRADER RING (MOVING ARROW ALONG RING + 3D CORE)
     // =========================================================================
     const MULTIPLIERS = [
-      { mult: 1.5, chance: 65.0 },
-      { mult: 2.0, chance: 47.5 },
-      { mult: 3.0, chance: 31.0 },
-      { mult: 5.0, chance: 18.0 },
-      { mult: 10.0, chance: 8.5 }
+      { mult: 1.5, chance: 65.0, gem: "🎁" },
+      { mult: 2.0, chance: 47.5, gem: "❄️" },
+      { mult: 3.0, chance: 31.0, gem: "⭐" },
+      { mult: 5.0, chance: 18.0, gem: "💎" },
+      { mult: 10.0, chance: 8.5, gem: "👑" }
     ];
     let selectedMult = MULTIPLIERS[0];
-    let isOrbitSpinning = false;
-    let orbitArrowAngle = -Math.PI / 2;
+    let isUpgraderSpinning = false;
+    let upgraderArrowAngle = -Math.PI / 2;
 
     const betInput = document.getElementById("betInput");
     const payoutView = document.getElementById("payoutView");
     const multGrid = document.getElementById("multGrid");
-    const orbitWheelCanvas = document.getElementById("orbitWheelCanvas");
-    const owctx = orbitWheelCanvas.getContext("2d");
+    const upgraderCanvas = document.getElementById("upgraderCanvas");
+    const ugctx = upgraderCanvas.getContext("2d");
+    const upgraderGemIcon = document.getElementById("upgraderGemIcon");
     const chanceText = document.getElementById("chanceText");
     const spinBtn = document.getElementById("spinBtn");
     const wheelStatus = document.getElementById("wheelStatus");
 
-    function drawOrbitWheel() {
-      const sz = orbitWheelCanvas.width;
+    function drawUpgraderRing() {
+      const sz = upgraderCanvas.width;
       const cx = sz / 2;
       const cy = sz / 2;
-      const r = 194;
+      const ringR = 178;
+      const ringW = 28;
 
-      owctx.clearRect(0, 0, sz, sz);
+      ugctx.clearRect(0, 0, sz, sz);
 
       const startWin = -Math.PI / 2;
       const winSpan = (Math.PI * 2) * (selectedMult.chance / 100);
       const endWin = startWin + winSpan;
 
-      // Чистый остаток шкалы (без лишних текстур и штрихов)
-      owctx.beginPath();
-      owctx.moveTo(cx, cy);
-      owctx.arc(cx, cy, r, endWin, startWin + Math.PI * 2);
-      owctx.closePath();
-      owctx.fillStyle = themeMode === "light" ? "#e2ecf9" : "#121d33";
-      owctx.fill();
+      // Мягкое внешнее свечение под дугой шанса
+      ugctx.save();
+      ugctx.shadowColor = "rgba(16, 185, 129, 0.35)";
+      ugctx.shadowBlur = 22;
+      ugctx.beginPath();
+      ugctx.arc(cx, cy, ringR, startWin, endWin);
+      ugctx.strokeStyle = "#10b981";
+      ugctx.lineWidth = ringW;
+      ugctx.lineCap = "round";
+      ugctx.stroke();
+      ugctx.restore();
 
-      // Чистая шкала шанса с мягким градиентом
-      const winGrad = owctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-      winGrad.addColorStop(0, "#34d399");
-      winGrad.addColorStop(1, "#059669");
-      owctx.beginPath();
-      owctx.moveTo(cx, cy);
-      owctx.arc(cx, cy, r, startWin, endWin);
-      owctx.closePath();
-      owctx.fillStyle = winGrad;
-      owctx.fill();
+      // Базовое кольцо (остальной путь)
+      ugctx.beginPath();
+      ugctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+      ugctx.strokeStyle = themeMode === "light" ? "rgba(15, 23, 42, 0.1)" : "rgba(30, 45, 77, 0.9)";
+      ugctx.lineWidth = ringW;
+      ugctx.stroke();
 
-      // Тонкий внешний контур колеса
-      owctx.beginPath();
-      owctx.arc(cx, cy, r, 0, Math.PI * 2);
-      owctx.strokeStyle = themeMode === "light" ? "rgba(15, 23, 42, 0.14)" : "rgba(148, 163, 184, 0.24)";
-      owctx.lineWidth = 3;
-      owctx.stroke();
+      // Градиентная дуга шанса поверх
+      const arcGrad = ugctx.createLinearGradient(cx - ringR, cy - ringR, cx + ringR, cy + ringR);
+      arcGrad.addColorStop(0, "#34d399");
+      arcGrad.addColorStop(1, "#059669");
+      ugctx.beginPath();
+      ugctx.arc(cx, cy, ringR, startWin, endWin);
+      ugctx.strokeStyle = arcGrad;
+      ugctx.lineWidth = ringW;
+      ugctx.lineCap = "round";
+      ugctx.stroke();
 
-      // Маленькая аккуратная стрелочка, движущаяся по краю шкалы
-      const arrowOrbitR = r + 7;
-      const ax = cx + Math.cos(orbitArrowAngle) * arrowOrbitR;
-      const ay = cy + Math.sin(orbitArrowAngle) * arrowOrbitR;
+      // Аккуратные деления по внешнему ободу (36 рисок)
+      const ticks = 36;
+      for (let i = 0; i < ticks; i++) {
+        const a = (Math.PI * 2 * i) / ticks - Math.PI / 2;
+        const inner = ringR + ringW / 2 + 4;
+        const outer = ringR + ringW / 2 + (i % 3 === 0 ? 11 : 7);
+        ugctx.beginPath();
+        ugctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+        ugctx.lineTo(cx + Math.cos(a) * outer, cy + Math.sin(a) * outer);
+        ugctx.strokeStyle = themeMode === "light" ? "rgba(15, 23, 42, 0.22)" : "rgba(148, 163, 184, 0.34)";
+        ugctx.lineWidth = i % 3 === 0 ? 2 : 1.2;
+        ugctx.lineCap = "round";
+        ugctx.stroke();
+      }
 
-      owctx.save();
-      owctx.translate(ax, ay);
-      owctx.rotate(orbitArrowAngle + Math.PI);
+      // Маленькая стрелочка-маркер, движущаяся по орбите кольца
+      const markerR = ringR + ringW / 2 + 16;
+      const mx = cx + Math.cos(upgraderArrowAngle) * markerR;
+      const my = cy + Math.sin(upgraderArrowAngle) * markerR;
 
-      owctx.shadowColor = "rgba(251, 191, 36, 0.65)";
-      owctx.shadowBlur = 10;
-      owctx.fillStyle = "#fbbf24";
-      owctx.beginPath();
-      owctx.moveTo(13, 0);
-      owctx.lineTo(-7, -7.5);
-      owctx.lineTo(-4, 0);
-      owctx.lineTo(-7, 7.5);
-      owctx.closePath();
-      owctx.fill();
+      ugctx.save();
+      ugctx.translate(mx, my);
+      ugctx.rotate(upgraderArrowAngle + Math.PI);
 
-      owctx.restore();
+      ugctx.shadowColor = "rgba(251, 191, 36, 0.75)";
+      ugctx.shadowBlur = 12;
+
+      const arrowGrad = ugctx.createLinearGradient(-10, 0, 14, 0);
+      arrowGrad.addColorStop(0, "#f59e0b");
+      arrowGrad.addColorStop(1, "#fef08a");
+      ugctx.fillStyle = arrowGrad;
+
+      ugctx.beginPath();
+      ugctx.moveTo(14, 0);
+      ugctx.lineTo(-8, -8);
+      ugctx.lineTo(-4, 0);
+      ugctx.lineTo(-8, 8);
+      ugctx.closePath();
+      ugctx.fill();
+
+      ugctx.restore();
     }
 
-    function updateOrbitWheelUI() {
+    function updateUpgraderUI() {
       const bet = Math.max(1, getNumericBet(betInput));
       const pay = Math.floor(bet * selectedMult.mult);
       payoutView.value = `${pay} ⭐`;
       chanceText.textContent = `${selectedMult.chance}%`;
+      upgraderGemIcon.textContent = selectedMult.gem;
       document.getElementById("hudWheelMult").textContent = `x${selectedMult.mult}`;
       document.getElementById("hudWheelChance").textContent = `${selectedMult.chance}%`;
       document.getElementById("hudWheelPayout").textContent = `${pay} ⭐`;
-      spinBtn.textContent = `ЗАПУСТИТЬ СТРЕЛКУ x${selectedMult.mult} ЗА ${bet} ⭐`;
-      drawOrbitWheel();
+      spinBtn.textContent = `АПГРЕЙДИТЬ x${selectedMult.mult} ЗА ${bet} ⭐`;
+      drawUpgraderRing();
       document.querySelectorAll(".mult-btn").forEach((el) => el.classList.toggle("active", Number(el.dataset.mult) === selectedMult.mult));
     }
 
@@ -2247,13 +2316,13 @@
       b.className = "mult-btn";
       b.dataset.mult = m.mult;
       b.innerHTML = `<div class="mult-v mono">x${m.mult}</div><div class="mult-c">${m.chance}%</div>`;
-      b.onclick = () => { if (!isOrbitSpinning) { playSound("click"); selectedMult = m; updateOrbitWheelUI(); } };
+      b.onclick = () => { if (!isUpgraderSpinning) { playSound("click"); selectedMult = m; updateUpgraderUI(); } };
       multGrid.appendChild(b);
     });
-    betInput.addEventListener("input", updateOrbitWheelUI);
+    betInput.addEventListener("input", updateUpgraderUI);
 
     spinBtn.onclick = () => {
-      if (isOrbitSpinning) return;
+      if (isUpgraderSpinning) return;
       confirmInputField(betInput, true);
       const bet = getNumericBet(betInput);
       if (bet < 1 || bet > balance) {
@@ -2261,8 +2330,8 @@
         wheelStatus.textContent = bet < 1 ? "Ставка от 1 ⭐" : "Не хватает звёзд!";
         return;
       }
-      isOrbitSpinning = true; spinBtn.disabled = true; playSound("click");
-      balance -= bet; pushTx(`🎡 Ставка Колесо x${selectedMult.mult}`, false, bet, 0);
+      isUpgraderSpinning = true; spinBtn.disabled = true; playSound("click");
+      balance -= bet; pushTx(`⚡ Апгрейд x${selectedMult.mult}`, false, bet, 0);
       const payout = Math.floor(bet * selectedMult.mult);
       refreshAllBalances(false);
 
@@ -2272,52 +2341,51 @@
 
       let targetAngle;
       if (isWin) {
-        const margin = Math.min(0.06, winSpan * 0.12);
+        const margin = Math.min(0.06, winSpan * 0.14);
         targetAngle = startWin + margin + Math.random() * Math.max(0.02, winSpan - margin * 2);
       } else {
-        const loseStart = startWin + winSpan + 0.06;
-        const loseSpan = Math.max(0.06, (Math.PI * 2) - winSpan - 0.12);
+        const loseStart = startWin + winSpan + 0.07;
+        const loseSpan = Math.max(0.06, (Math.PI * 2) - winSpan - 0.14);
         targetAngle = loseStart + Math.random() * loseSpan;
       }
 
       const norm = (a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      let delta = norm(targetAngle) - norm(orbitArrowAngle);
+      let delta = norm(targetAngle) - norm(upgraderArrowAngle);
       if (delta < 0) delta += Math.PI * 2;
 
       const totalSweep = Math.PI * 2 * 6 + delta;
-      const startAngle = orbitArrowAngle;
+      const startAngle = upgraderArrowAngle;
       const dur = 2850, t0 = performance.now();
       let lastTick = 0;
 
-      function animOrbitArrow(now) {
+      function animUpgraderArrow(now) {
         const p = Math.min(1, (now - t0) / dur);
-        // Плавное замедление с лёгкой микро-оттяжкой в самом конце
         const baseEase = 1 - Math.pow(1 - p, 3.6);
         const microSettle = p > 0.88 ? Math.sin(((p - 0.88) / 0.12) * Math.PI) * 0.012 : 0;
         const moved = totalSweep * (baseEase - microSettle);
-        orbitArrowAngle = startAngle + moved;
+        upgraderArrowAngle = startAngle + moved;
 
         const tickIdx = Math.floor(moved / (Math.PI / 6));
         if (tickIdx !== lastTick) { lastTick = tickIdx; playSound("tick"); }
 
-        drawOrbitWheel();
+        drawUpgraderRing();
         if (p < 1) {
-          requestAnimationFrame(animOrbitArrow);
+          requestAnimationFrame(animUpgraderArrow);
         } else {
-          orbitArrowAngle = startAngle + totalSweep;
-          drawOrbitWheel();
+          upgraderArrowAngle = startAngle + totalSweep;
+          drawUpgraderRing();
           if (isWin) {
-            balance += payout; pushTx(`🎡 Выигрыш Колесо x${selectedMult.mult}`, true, 0, payout);
+            balance += payout; pushTx(`⚡ Успех Апгрейд x${selectedMult.mult}`, true, 0, payout);
             playSound("win"); vibrate("win"); celebrateWin(payout, selectedMult.mult >= 3);
-            wheelStatus.className = "status-strip win"; wheelStatus.textContent = `🎉 Стрелка в шкале шанса! +${payout} ⭐`;
+            wheelStatus.className = "status-strip win"; wheelStatus.textContent = `🎉 Апгрейд прошёл на x${selectedMult.mult}! +${payout} ⭐`;
           } else {
             playSound("lose"); vibrate("lose"); triggerFrost();
-            wheelStatus.className = "status-strip lose"; wheelStatus.textContent = "❄ Стрелка остановилась вне шкалы шанса";
+            wheelStatus.className = "status-strip lose"; wheelStatus.textContent = "❄ Стрелка остановилась вне зоны апгрейда";
           }
-          isOrbitSpinning = false; spinBtn.disabled = false; refreshAllBalances(isWin);
+          isUpgraderSpinning = false; spinBtn.disabled = false; refreshAllBalances(isWin);
         }
       }
-      requestAnimationFrame(animOrbitArrow);
+      requestAnimationFrame(animUpgraderArrow);
     };
 
     // =========================================================================
