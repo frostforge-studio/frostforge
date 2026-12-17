@@ -411,7 +411,7 @@
 
     .chest-focus-box {
       position: relative;
-      height: 126px;
+      height: 136px;
       border-radius: 18px;
       background: radial-gradient(circle at 50% 55%, rgba(251, 191, 36, 0.14), rgba(7, 13, 27, 0.92) 75%);
       border: 1px solid rgba(251, 191, 36, 0.24);
@@ -426,11 +426,22 @@
       border-color: rgba(251, 191, 36, 0.65);
       box-shadow: 0 0 28px rgba(251, 191, 36, 0.22);
     }
-    .chest-focus-box.shaking #caseChestCanvas {
+    .chest-focus-box.shaking .chest-visual-target {
       animation: chestShake 0.42s ease-in-out infinite;
     }
-    .chest-focus-box.opened #caseChestCanvas {
+    .chest-focus-box.opened .chest-visual-target {
       animation: chestPopOpen 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .chest-preview-img {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+    .chest-preview-img.hidden,
+    #caseChestCanvas.hidden {
+      display: none;
     }
     #caseChestCanvas {
       width: 140px;
@@ -1072,7 +1083,8 @@
           </div>
 
           <div class="chest-focus-box" id="chestFocusBox">
-            <canvas id="caseChestCanvas" width="280" height="224"></canvas>
+            <img id="caseChestImg" class="chest-preview-img chest-visual-target hidden" alt="Case preview" />
+            <canvas id="caseChestCanvas" class="chest-visual-target" width="280" height="224"></canvas>
           </div>
 
           <div class="roulette-stage" id="rouletteStage">
@@ -1763,12 +1775,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v23";
+    const STORAGE_KEY = "frostforge_state_2027_v24";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v22");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v23");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -1841,7 +1853,7 @@
     applyTheme();
     themeToggleBtn.onclick = () => {
       playSound("click"); themeMode = themeMode === "dark" ? "light" : "dark";
-      saveState(); applyTheme(); drawUpgraderRing(); drawCaseChestCanvas();
+      saveState(); applyTheme(); drawUpgraderRing(); updateChestVisual();
     };
 
     const profileAvatarBox = document.getElementById("profileAvatarBox");
@@ -2087,7 +2099,7 @@
       document.querySelector(`.seg-btn[data-tab="${tab}"]`).classList.add("active");
       document.getElementById(`panel-${tab}`).classList.add("active");
       if (tab === "wheel") drawUpgraderRing();
-      if (tab === "cases") { buildRouletteTape(); drawCaseChestCanvas(); }
+      if (tab === "cases") { buildRouletteTape(); updateChestVisual(); }
       if (tab === "sacks") drawAllSackCanvases();
     }
     document.querySelectorAll(".dock-btn").forEach((b) => (b.onclick = () => { playSound("click"); switchScreen(b.dataset.screen); }));
@@ -2574,6 +2586,8 @@
       GurmanCase: {
         name: "GurmanCase",
         price: 25,
+        closedSrc: "IMG_6461.jpeg",
+        openSrc: "IMG_6462.jpeg",
         chestMain: "#b91c1c",
         chestDark: "#7f1d1d",
         trim: "#fbbf24",
@@ -2588,6 +2602,8 @@
       FrostiCase: {
         name: "FrostiCase",
         price: 15,
+        closedSrc: "IMG_6460.jpeg",
+        openSrc: "IMG_6457.jpeg",
         chestMain: "#0284c7",
         chestDark: "#0c4a6e",
         trim: "#7dd3fc",
@@ -2602,6 +2618,8 @@
       FrogeCase: {
         name: "FrogeCase",
         price: 40,
+        closedSrc: "IMG_6458.jpeg",
+        openSrc: "IMG_6459.jpeg",
         chestMain: "#15803d",
         chestDark: "#14532d",
         trim: "#fbbf24",
@@ -2622,18 +2640,27 @@
     const WIN_CARD_INDEX = 36;
 
     let activeCaseName = "GurmanCase";
-    let caseChestState = "closed"; // "closed" | "shaking" | "open"
+    let caseChestState = "closed";
     let isRouletteSpinning = false;
     let reelSequence = [];
 
     const selectedCaseBadge = document.getElementById("selectedCaseBadge");
     const chestFocusBox = document.getElementById("chestFocusBox");
+    const caseChestImg = document.getElementById("caseChestImg");
     const caseChestCanvas = document.getElementById("caseChestCanvas");
     const ccCtx = caseChestCanvas.getContext("2d");
     const rouletteStage = document.getElementById("rouletteStage");
     const rouletteTrack = document.getElementById("rouletteTrack");
     const openCaseBtn = document.getElementById("openCaseBtn");
     const caseStatus = document.getElementById("caseStatus");
+
+    Object.values(CASES_DATA).forEach((cfg) => {
+      [cfg.closedSrc, cfg.openSrc].forEach((src) => {
+        if (!src) return;
+        const pre = new Image();
+        pre.src = src;
+      });
+    });
 
     function drawCaseChestCanvas() {
       const cfg = CASES_DATA[activeCaseName];
@@ -2652,7 +2679,6 @@
         ccCtx.beginPath(); ccCtx.arc(cx, cy - 12, 95, 0, Math.PI * 2); ccCtx.fill();
       }
 
-      // Base chest
       ccCtx.fillStyle = cfg.chestMain;
       ccCtx.strokeStyle = cfg.trim;
       ccCtx.lineWidth = 3.5;
@@ -2661,13 +2687,11 @@
       ccCtx.fill();
       ccCtx.stroke();
 
-      // Gold lock plate
       ccCtx.fillStyle = cfg.trim;
       ccCtx.beginPath();
       ccCtx.roundRect(cx - 12, cy - 10, 24, 20, 5);
       ccCtx.fill();
 
-      // Lid: closed vs tilted open
       ccCtx.save();
       if (caseChestState === "open") {
         ccCtx.translate(cx - 52, cy - 8);
@@ -2679,13 +2703,6 @@
         ccCtx.roundRect(0, -26, 108, 26, [14, 14, 4, 4]);
         ccCtx.fill();
         ccCtx.stroke();
-
-        // Sparkles bursting out
-        ccCtx.fillStyle = "#fef08a";
-        const sparks = [[-18, -36], [10, -48], [38, -32], [-4, -56]];
-        sparks.forEach(([sx, sy]) => {
-          ccCtx.beginPath(); ccCtx.arc(sx, sy, 3.2, 0, Math.PI * 2); ccCtx.fill();
-        });
       } else {
         ccCtx.fillStyle = cfg.chestDark;
         ccCtx.strokeStyle = cfg.trim;
@@ -2698,12 +2715,38 @@
       ccCtx.restore();
     }
 
+    function updateChestVisual() {
+      const cfg = CASES_DATA[activeCaseName];
+      const targetSrc = caseChestState === "open" ? cfg.openSrc : cfg.closedSrc;
+
+      if (targetSrc) {
+        caseChestImg.onload = () => {
+          caseChestImg.classList.remove("hidden");
+          caseChestCanvas.classList.add("hidden");
+        };
+        caseChestImg.onerror = () => {
+          caseChestImg.classList.add("hidden");
+          caseChestCanvas.classList.remove("hidden");
+          drawCaseChestCanvas();
+        };
+        caseChestImg.src = targetSrc;
+        if (caseChestImg.complete && caseChestImg.naturalWidth > 0) {
+          caseChestImg.classList.remove("hidden");
+          caseChestCanvas.classList.add("hidden");
+        }
+      } else {
+        caseChestImg.classList.add("hidden");
+        caseChestCanvas.classList.remove("hidden");
+        drawCaseChestCanvas();
+      }
+    }
+
     function setChestVisualState(state) {
       caseChestState = state;
       chestFocusBox.classList.remove("focused", "shaking", "opened");
       if (state === "shaking") chestFocusBox.classList.add("focused", "shaking");
       if (state === "open") chestFocusBox.classList.add("focused", "opened");
-      drawCaseChestCanvas();
+      updateChestVisual();
     }
 
     function pickWeightedItem(items) {
@@ -3102,7 +3145,7 @@
 
     setInterval(() => { renderDaily(); updateEggLabels(); drawAllSackCanvases(); }, 1000);
     updateStreakBadge();
-    drawCaseChestCanvas();
+    updateChestVisual();
     buildRouletteTape();
     renderSacks();
     renderSnowGrid(false);
