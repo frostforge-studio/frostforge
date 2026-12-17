@@ -224,11 +224,23 @@
     /* ================= MAIN CONTAINER ================= */
     .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 11px; position: relative; z-index: 10; }
 
-    /* ================= TOP HEADER ================= */
+    /* ================= TOP HEADER (NON-OVERLAPPING) ================= */
     .top-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--surface-1); border: 1px solid var(--stroke); border-radius: 18px;
-      padding: 10px 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
     }
     .brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-logo-badge {
@@ -237,11 +249,20 @@
       justify-content: center; font-size: 16px; flex-shrink: 0; cursor: pointer;
     }
     body.light-theme .brand-logo-badge { background: #e0f2fe; }
-    .brand-name { font-weight: 900; font-size: 13px; letter-spacing: 0.6px; display: flex; align-items: center; gap: 4px; }
+    .brand-name {
+      font-weight: 900;
+      font-size: clamp(13px, 4vw, 15px);
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
     .brand-year { color: var(--accent-gold-bright); cursor: pointer; }
     .brand-meta { font-size: 10.5px; color: var(--text-dim); font-weight: 600; }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-toggles { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-balance-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pill-icon-btn {
       width: 32px; height: 32px; border-radius: 11px; background: var(--surface-2);
       border: 1px solid var(--stroke); color: var(--text-main); font-size: 13px;
@@ -350,7 +371,19 @@
       background: #281e0b; border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 3px 8px; border-radius: 999px;
     }
+    .tile-pill.new-badge {
+      color: #ecfdf5;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #6ee7b7;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
     body.light-theme .tile-pill { background: #fef3c7; }
+    body.light-theme .tile-pill.new-badge {
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #059669;
+    }
     .tile-title { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
     .tile-sub { font-size: 11px; color: var(--text-dim); line-height: 1.3; }
 
@@ -383,12 +416,21 @@
     }
     .seg-btn {
       background: transparent; border: 1px solid transparent; border-radius: 12px;
-      padding: 8px 2px; color: var(--text-dim); font-weight: 800; font-size: 10px;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 2px; color: var(--text-dim); font-weight: 800; font-size: 10px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     }
     .seg-btn.active {
       background: var(--surface-2); border-color: rgba(56, 189, 248, 0.45); color: var(--text-main);
     }
+    .seg-case-ico {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      mix-blend-mode: lighten;
+    }
+    body.light-theme .seg-case-ico { mix-blend-mode: multiply; }
 
     .game-panel { display: none; }
     .game-panel.active { display: block; animation: fadeSlideUp 0.2s ease; }
@@ -652,7 +694,7 @@
       white-space: nowrap;
     }
 
-    /* ================= SLEIGH CRASH ARENA ================= */
+    /* ================= SLEIGH FLIGHT ARENA ================= */
     .crash-history-bar { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     .crash-history-bar::-webkit-scrollbar { display: none; }
 
@@ -964,20 +1006,27 @@
       <div class="hud-garland-wire"></div>
     </div>
 
-    <!-- TOP BAR -->
+    <!-- TOP BAR (CHISTY, BEZ PEREKRYTIY) -->
     <header class="top-bar">
-      <div class="brand-left">
-        <div class="brand-logo-badge" id="logoEasterBtn" title="Ёлка">🎄</div>
-        <div>
-          <div class="brand-name">FROSTFORGE <span class="brand-year" id="year2027EasterBtn">2027</span></div>
-          <div class="brand-meta">Пасхалки: <span id="eggCountLabel">0/5</span></div>
+      <div class="top-bar-row">
+        <div class="brand-left">
+          <div class="brand-logo-badge" id="logoEasterBtn" title="Ёлка">🎄</div>
+          <div>
+            <div class="brand-name">FROSTFORGE <span class="brand-year" id="year2027EasterBtn">2027</span></div>
+            <div class="brand-meta">Пасхалки: <span id="eggCountLabel">0/5</span></div>
+          </div>
+        </div>
+        <div class="top-toggles">
+          <button class="pill-icon-btn" id="soundToggleBtn" title="Звук">🔊</button>
+          <button class="pill-icon-btn" id="themeToggleBtn" title="Тема">☀️</button>
         </div>
       </div>
-      <div class="top-actions">
-        <button class="pill-icon-btn" id="soundToggleBtn" title="Звук">🔊</button>
-        <button class="pill-icon-btn" id="themeToggleBtn" title="Тема">☀️</button>
-        <div class="balance-pill mono" id="starBadgeEasterBtn">⭐ <span id="balanceVal">150</span></div>
-        <button class="topup-btn" id="addStarsBtn">+100</button>
+      <div class="top-bar-row">
+        <div class="brand-meta">Winter Club · Баланс</div>
+        <div class="top-balance-actions">
+          <div class="balance-pill mono" id="starBadgeEasterBtn">⭐ <span id="balanceVal">150</span></div>
+          <button class="topup-btn" id="addStarsBtn">+100</button>
+        </div>
       </div>
     </header>
 
@@ -1016,7 +1065,7 @@
           <div class="toy-emoji">🌀</div>
           <div>
             <div class="toy-title">Снежный вихрь</div>
-            <div class="toy-sub">Кликни — закружит сугроб</div>
+            <div class="toy-sub">Ледяной шторм и кристаллы</div>
           </div>
         </div>
       </div>
@@ -1027,7 +1076,7 @@
             <div class="tile-ico-wrap" id="homeCasesTileIcon">
               <img src="IMG_6461.jpeg" alt="Кейсы" class="home-case-thumb" onerror="this.style.display='none';this.parentNode.textContent='📦';" />
             </div>
-            <span class="tile-pill">СУНДУК → ЛЕНТА</span>
+            <span class="tile-pill new-badge">НОВИНКА</span>
           </div>
           <div class="tile-title">GurmanCase · FrostiCase · FrogeCase</div>
           <div class="tile-sub">Раскрытие сундука на весь экран и плавный переход в широкую ленту</div>
@@ -1036,10 +1085,10 @@
         <div class="tile-card" data-open-game="sleigh">
           <div class="tile-top">
             <div class="tile-ico-wrap">🛷</div>
-            <span class="tile-pill">CRASH</span>
+            <span class="tile-pill">ПОЛЁТ</span>
           </div>
           <div class="tile-title">Сани Мороза</div>
-          <div class="tile-sub">Живая упряжка и гирлянда</div>
+          <div class="tile-sub">Живая упряжка и множитель</div>
         </div>
 
         <div class="tile-card" data-open-game="wheel">
@@ -1085,16 +1134,20 @@
       <div class="seg-tabs">
         <button class="seg-btn active" data-tab="sleigh"><span>🛷</span><span>Сани</span></button>
         <button class="seg-btn" data-tab="wheel"><span>⚡</span><span>Апгрейд</span></button>
-        <button class="seg-btn" data-tab="cases"><span>📦</span><span>Кейсы</span></button>
+        <button class="seg-btn" data-tab="cases">
+          <img src="IMG_6461.jpeg" alt="Кейсы" class="seg-case-ico" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">📦</span>
+          <span>Кейсы</span>
+        </button>
         <button class="seg-btn" data-tab="sacks"><span>🎅</span><span>Мешки</span></button>
         <button class="seg-btn" data-tab="snow"><span>⛄</span><span>Сугробы</span></button>
       </div>
 
-      <!-- TAB 1: SLEIGH CRASH -->
+      <!-- TAB 1: SLEIGH FLIGHT -->
       <div class="game-panel active" id="panel-sleigh">
         <div class="glass-card">
           <div class="card-head">
-            <span class="card-label">Сани Деда Мороза</span>
+            <span class="card-label">Сани Деда Мороза · Полёт</span>
             <span class="badge-chip" id="sleighPhasePill">В полёте</span>
           </div>
 
@@ -1744,7 +1797,7 @@
     }
     requestAnimationFrame(loopHeroCanvas);
 
-    // ================= FIREWORKS & SNOW VORTEX =================
+    // ================= FIREWORKS & UPGRADED SNOW VORTEX =================
     const fxLayer = document.getElementById("fxLayer");
     for (let i = 0; i < 20; i++) {
       const f = document.createElement("div");
@@ -1757,7 +1810,7 @@
 
     const fwCanvas = document.getElementById("fireworksCanvas");
     const fwCtx = fwCanvas.getContext("2d");
-    let fwParticles = [], fwRings = [], vortexParticles = [], fwRaf = null;
+    let fwParticles = [], fwRings = [], vortexParticles = [], vortexCore = null, fwRaf = null;
     function resizeFw() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
     resizeFw();
     window.addEventListener("resize", resizeFw);
@@ -1781,18 +1834,49 @@
       if (!fwRaf) fwRaf = requestAnimationFrame(loopFw);
     }
 
+    function drawSnowCrystal(ctx, x, y, r, rot, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      for (let k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.moveTo(-r, 0);
+        ctx.lineTo(r, 0);
+        ctx.stroke();
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.restore();
+    }
+
     function triggerSnowVortex() {
       const cx = fwCanvas.width * 0.5;
-      const cy = fwCanvas.height * 0.46;
-      for (let i = 0; i < 54; i++) {
-        const ang = (Math.PI * 2 * i) / 54;
-        const rad = 24 + (i % 6) * 22;
+      const cy = fwCanvas.height * 0.45;
+      vortexCore = { cx, cy, life: 1.0, maxR: Math.min(fwCanvas.width * 0.46, 190) };
+      fwRings.push({ x: cx, y: cy, r: 16, maxR: vortexCore.maxR, alpha: 0.8, color: "#7dd3fc" });
+
+      const crystalCols = ["#ffffff", "#e0f2fe", "#7dd3fc", "#38bdf8", "#a5f3fc"];
+      for (let i = 0; i < 68; i++) {
+        const layer = i % 3;
+        const ang = (Math.PI * 2 * i) / 22 + Math.random() * 0.4;
+        const rad = 28 + layer * 44 + Math.random() * 58;
+        const px = cx + Math.cos(ang) * rad;
+        const py = cy + Math.sin(ang) * (rad * 0.58);
         vortexParticles.push({
           cx, cy, angle: ang, radius: rad,
-          spin: 0.14 + Math.random() * 0.08,
-          driftY: -1.2 - Math.random() * 1.5,
-          size: 2.2 + Math.random() * 2.2,
-          life: 1
+          prevX: px, prevY: py,
+          spin: (0.11 + (2 - layer) * 0.035) * (0.85 + Math.random() * 0.3),
+          tiltY: 0.48 + layer * 0.08,
+          driftY: -0.6 - Math.random() * 1.1,
+          size: layer === 0 ? 4.2 + Math.random() * 2.5 : 2 + Math.random() * 2.2,
+          isCrystal: i % 4 === 0,
+          rot: Math.random() * Math.PI,
+          color: crystalCols[i % crystalCols.length],
+          life: 0.9 + Math.random() * 0.25,
+          decay: 0.012 + Math.random() * 0.008
         });
       }
       if (!fwRaf) fwRaf = requestAnimationFrame(loopFw);
@@ -1801,20 +1885,58 @@
     function loopFw() {
       fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
 
-      vortexParticles = vortexParticles.filter((vp) => vp.life > 0.02);
-      vortexParticles.forEach((vp) => {
-        vp.angle += vp.spin;
-        vp.radius *= 0.992;
-        vp.cy += vp.driftY;
-        vp.life -= 0.018;
-        const px = vp.cx + Math.cos(vp.angle) * vp.radius;
-        const py = vp.cy + Math.sin(vp.angle) * (vp.radius * 0.55);
-        fwCtx.fillStyle = `rgba(224, 242, 254, ${Math.max(0, vp.life).toFixed(2)})`;
-        fwCtx.beginPath(); fwCtx.arc(px, py, vp.size, 0, Math.PI * 2); fwCtx.fill();
-      });
+      if (vortexCore && vortexCore.life > 0.02) {
+        vortexCore.life -= 0.018;
+        const glow = fwCtx.createRadialGradient(
+          vortexCore.cx, vortexCore.cy, 8,
+          vortexCore.cx, vortexCore.cy, vortexCore.maxR * 0.9
+        );
+        glow.addColorStop(0, `rgba(186, 230, 253, ${(vortexCore.life * 0.32).toFixed(2)})`);
+        glow.addColorStop(0.45, `rgba(56, 189, 248, ${(vortexCore.life * 0.16).toFixed(2)})`);
+        glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+        fwCtx.fillStyle = glow;
+        fwCtx.beginPath();
+        fwCtx.arc(vortexCore.cx, vortexCore.cy, vortexCore.maxR * 0.9, 0, Math.PI * 2);
+        fwCtx.fill();
+      } else {
+        vortexCore = null;
+      }
 
       fwCtx.save();
       fwCtx.globalCompositeOperation = "lighter";
+
+      vortexParticles = vortexParticles.filter((vp) => vp.life > 0.02);
+      vortexParticles.forEach((vp) => {
+        vp.angle += vp.spin;
+        vp.radius *= 0.985;
+        vp.cy += vp.driftY;
+        vp.rot += 0.08;
+        vp.life -= vp.decay;
+
+        const px = vp.cx + Math.cos(vp.angle) * vp.radius;
+        const py = vp.cy + Math.sin(vp.angle) * (vp.radius * vp.tiltY);
+
+        fwCtx.strokeStyle = vp.color;
+        fwCtx.globalAlpha = Math.max(0, vp.life * 0.48);
+        fwCtx.lineWidth = vp.isCrystal ? 1.8 : vp.size * 0.85;
+        fwCtx.lineCap = "round";
+        fwCtx.beginPath();
+        fwCtx.moveTo(vp.prevX, vp.prevY);
+        fwCtx.lineTo(px, py);
+        fwCtx.stroke();
+
+        if (vp.isCrystal) {
+          drawSnowCrystal(fwCtx, px, py, vp.size, vp.rot, vp.color, vp.life);
+        } else {
+          fwCtx.globalAlpha = Math.max(0, vp.life);
+          fwCtx.fillStyle = vp.color;
+          fwCtx.beginPath();
+          fwCtx.arc(px, py, vp.size * 0.65, 0, Math.PI * 2);
+          fwCtx.fill();
+        }
+        vp.prevX = px;
+        vp.prevY = py;
+      });
 
       fwRings = fwRings.filter((rg) => rg.alpha > 0.02);
       fwRings.forEach((rg) => {
@@ -1841,7 +1963,7 @@
       });
 
       fwCtx.restore();
-      fwRaf = (fwParticles.length || fwRings.length || vortexParticles.length) ? requestAnimationFrame(loopFw) : null;
+      fwRaf = (fwParticles.length || fwRings.length || vortexParticles.length || vortexCore) ? requestAnimationFrame(loopFw) : null;
     }
 
     const homeTreeToy = document.getElementById("homeTreeToy");
@@ -1859,7 +1981,7 @@
       homeDriftToy.classList.add("pulse");
       setTimeout(() => homeDriftToy.classList.remove("pulse"), 260);
       triggerSnowVortex();
-      showToast("🌀 Снежный вихрь запущен!");
+      showToast("❄️ Снежный шторм запущен!");
     };
 
     const winCelebrateBadge = document.getElementById("winCelebrateBadge");
@@ -1959,12 +2081,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v26";
+    const STORAGE_KEY = "frostforge_state_2027_v27";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v25");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v26");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -2305,7 +2427,7 @@
     });
 
     // =========================================================================
-    // 1. SLEIGH CRASH
+    // 1. SLEIGH FLIGHT
     // =========================================================================
     const sleighCanvas = document.getElementById("sleighCanvas");
     const sctx = sleighCanvas.getContext("2d");
@@ -2827,8 +2949,8 @@
     const WIN_CARD_INDEX = 38;
 
     let activeCaseName = "GurmanCase";
-    let caseChestState = "closed"; // "closed" | "shaking" | "open"
-    let caseStageMode = "chest"; // "chest" | "roulette"
+    let caseChestState = "closed";
+    let caseStageMode = "chest";
     let isRouletteSpinning = false;
     let reelSequence = [];
     let caseTimers = [];
