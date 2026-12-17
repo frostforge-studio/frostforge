@@ -336,9 +336,15 @@
     .tile-card:hover { border-color: var(--stroke-glow); }
     .tile-top { display: flex; align-items: center; justify-content: space-between; }
     .tile-ico-wrap {
-      width: 38px; height: 38px; border-radius: 12px; background: var(--surface-2);
-      border: 1px solid var(--stroke); display: flex; align-items: center; justify-content: center; font-size: 19px;
+      width: 42px; height: 42px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--stroke); display: flex; align-items: center; justify-content: center;
+      font-size: 19px; overflow: hidden; flex-shrink: 0;
     }
+    .home-case-thumb {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 9px;
+      mix-blend-mode: lighten;
+    }
+    body.light-theme .home-case-thumb { mix-blend-mode: multiply; }
     .tile-pill {
       font-size: 10px; font-weight: 800; color: var(--accent-gold-bright);
       background: #281e0b; border: 1px solid rgba(251, 191, 36, 0.35);
@@ -398,7 +404,7 @@
       background: var(--surface-2);
       border: 1.5px solid var(--stroke);
       border-radius: 16px;
-      padding: 9px 6px;
+      padding: 8px 6px;
       text-align: center;
       cursor: pointer;
       display: flex;
@@ -411,7 +417,30 @@
       background: rgba(251, 191, 36, 0.14);
       box-shadow: 0 8px 20px rgba(251, 191, 36, 0.22);
     }
-    .case-box-ico { font-size: 22px; line-height: 1.1; }
+    .case-box-thumb-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .case-box-thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 9px;
+      mix-blend-mode: lighten;
+    }
+    body.light-theme .case-box-thumb {
+      mix-blend-mode: multiply;
+    }
+    .case-box-fallback {
+      font-size: 20px;
+      line-height: 1.1;
+    }
     .case-box-name { font-size: 10.5px; font-weight: 900; }
     .case-box-price { font-size: 10.5px; font-weight: 800; color: var(--accent-gold-bright); }
 
@@ -488,6 +517,12 @@
       filter: contrast(1.06) saturate(1.12) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
       -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 98%);
       mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 98%);
+    }
+    .chest-preview-img.flip-horizontal {
+      transform: scaleX(-1);
+    }
+    .chest-spotlight.shaking .chest-preview-img.flip-horizontal {
+      animation: none;
     }
     body.light-theme .chest-preview-img {
       mix-blend-mode: multiply;
@@ -989,7 +1024,9 @@
       <div class="modes-grid">
         <div class="tile-card wide-tile" data-open-game="cases">
           <div class="tile-top">
-            <div class="tile-ico-wrap">📦</div>
+            <div class="tile-ico-wrap" id="homeCasesTileIcon">
+              <img src="IMG_6461.jpeg" alt="Кейсы" class="home-case-thumb" onerror="this.style.display='none';this.parentNode.textContent='📦';" />
+            </div>
             <span class="tile-pill">СУНДУК → ЛЕНТА</span>
           </div>
           <div class="tile-title">GurmanCase · FrostiCase · FrogeCase</div>
@@ -1187,17 +1224,26 @@
 
           <div class="cases-picker-grid" id="casesPickerGrid">
             <div class="case-box-card selected" data-case="GurmanCase">
-              <div class="case-box-ico">🍽️</div>
+              <div class="case-box-thumb-wrap">
+                <img src="IMG_6461.jpeg" alt="GurmanCase" class="case-box-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                <span class="case-box-fallback" style="display:none;">📦</span>
+              </div>
               <div class="case-box-name">GurmanCase</div>
               <div class="case-box-price mono">25 ⭐</div>
             </div>
             <div class="case-box-card" data-case="FrostiCase">
-              <div class="case-box-ico">❄️</div>
+              <div class="case-box-thumb-wrap">
+                <img src="IMG_6460.jpeg" alt="FrostiCase" class="case-box-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                <span class="case-box-fallback" style="display:none;">📦</span>
+              </div>
               <div class="case-box-name">FrostiCase</div>
               <div class="case-box-price mono">15 ⭐</div>
             </div>
             <div class="case-box-card" data-case="FrogeCase">
-              <div class="case-box-ico">🐸</div>
+              <div class="case-box-thumb-wrap">
+                <img src="IMG_6458.jpeg" alt="FrogeCase" class="case-box-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                <span class="case-box-fallback" style="display:none;">📦</span>
+              </div>
               <div class="case-box-name">FrogeCase</div>
               <div class="case-box-price mono">40 ⭐</div>
             </div>
@@ -1913,12 +1959,12 @@
     }
 
     // ================= STATE + WIN STREAK =================
-    const STORAGE_KEY = "frostforge_state_2027_v25";
+    const STORAGE_KEY = "frostforge_state_2027_v26";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v24");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("frostforge_state_2027_v25");
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -2726,6 +2772,7 @@
         price: 25,
         closedSrc: "IMG_6461.jpeg",
         openSrc: "IMG_6462.jpeg",
+        flipOpen: false,
         chestMain: "#b91c1c",
         chestDark: "#7f1d1d",
         trim: "#fbbf24",
@@ -2734,7 +2781,7 @@
           { title: "15 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "✨", stars: 15, isNft: false, weight: 25, bg: "linear-gradient(155deg,#0284c7,#0c4a6e)" },
           { title: "30 ⭐", sub: "Дроп", rarity: "rare", rarityLabel: "RARE", emoji: "🥂", stars: 30, isNft: false, weight: 20, bg: "linear-gradient(155deg,#059669,#064e3b)" },
           { title: "55 ⭐", sub: "Эпик", rarity: "epic", rarityLabel: "EPIC", emoji: "👑", stars: 55, isNft: false, weight: 15, bg: "linear-gradient(155deg,#9333ea,#4c1d95)" },
-          { title: "Gurman NFT", sub: "80 ⭐", rarity: "nft", rarityLabel: "NFT", emoji: "🍽️", stars: 80, isNft: true, weight: 12, bg: "linear-gradient(155deg,#e11d48,#78350f)" }
+          { title: "Gurman NFT", sub: "80 ⭐", rarity: "nft", rarityLabel: "NFT", emoji: "🎁", stars: 80, isNft: true, weight: 12, bg: "linear-gradient(155deg,#e11d48,#78350f)" }
         ]
       },
       FrostiCase: {
@@ -2742,15 +2789,16 @@
         price: 15,
         closedSrc: "IMG_6460.jpeg",
         openSrc: "IMG_6457.jpeg",
+        flipOpen: true,
         chestMain: "#0284c7",
         chestDark: "#0c4a6e",
         trim: "#7dd3fc",
         items: [
           { title: "4 ⭐", sub: "Лёд", rarity: "common", rarityLabel: "COMMON", emoji: "🧊", stars: 4, isNft: false, weight: 28, bg: "linear-gradient(155deg,#0284c7,#0c4a6e)" },
-          { title: "12 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "❄️", stars: 12, isNft: false, weight: 26, bg: "linear-gradient(155deg,#2563eb,#1e3a8a)" },
-          { title: "22 ⭐", sub: "Дроп", rarity: "rare", rarityLabel: "RARE", emoji: "☃️", stars: 22, isNft: false, weight: 22, bg: "linear-gradient(155deg,#059669,#064e3b)" },
-          { title: "35 ⭐", sub: "Эпик", rarity: "epic", rarityLabel: "EPIC", emoji: "💎", stars: 35, isNft: false, weight: 14, bg: "linear-gradient(155deg,#7c3aed,#312e81)" },
-          { title: "Frosti NFT", sub: "55 ⭐", rarity: "nft", rarityLabel: "NFT", emoji: "🌨️", stars: 55, isNft: true, weight: 10, bg: "linear-gradient(155deg,#0ea5e9,#b45309)" }
+          { title: "12 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "✨", stars: 12, isNft: false, weight: 26, bg: "linear-gradient(155deg,#2563eb,#1e3a8a)" },
+          { title: "22 ⭐", sub: "Дроп", rarity: "rare", rarityLabel: "RARE", emoji: "💎", stars: 22, isNft: false, weight: 22, bg: "linear-gradient(155deg,#059669,#064e3b)" },
+          { title: "35 ⭐", sub: "Эпик", rarity: "epic", rarityLabel: "EPIC", emoji: "👑", stars: 35, isNft: false, weight: 14, bg: "linear-gradient(155deg,#7c3aed,#312e81)" },
+          { title: "Frosti NFT", sub: "55 ⭐", rarity: "nft", rarityLabel: "NFT", emoji: "🎁", stars: 55, isNft: true, weight: 10, bg: "linear-gradient(155deg,#0ea5e9,#b45309)" }
         ]
       },
       FrogeCase: {
@@ -2758,15 +2806,16 @@
         price: 40,
         closedSrc: "IMG_6458.jpeg",
         openSrc: "IMG_6459.jpeg",
+        flipOpen: false,
         chestMain: "#15803d",
         chestDark: "#14532d",
         trim: "#fbbf24",
         items: [
-          { title: "12 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "🌿", stars: 12, isNft: false, weight: 26, bg: "linear-gradient(155deg,#16a34a,#14532d)" },
-          { title: "28 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "⭐", stars: 28, isNft: false, weight: 24, bg: "linear-gradient(155deg,#0284c7,#1e3a8a)" },
+          { title: "12 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "⭐", stars: 12, isNft: false, weight: 26, bg: "linear-gradient(155deg,#16a34a,#14532d)" },
+          { title: "28 ⭐", sub: "Дроп", rarity: "common", rarityLabel: "COMMON", emoji: "✨", stars: 28, isNft: false, weight: 24, bg: "linear-gradient(155deg,#0284c7,#1e3a8a)" },
           { title: "50 ⭐", sub: "Дроп", rarity: "rare", rarityLabel: "RARE", emoji: "🔥", stars: 50, isNft: false, weight: 20, bg: "linear-gradient(155deg,#059669,#064e3b)" },
           { title: "85 ⭐", sub: "Эпик", rarity: "epic", rarityLabel: "EPIC", emoji: "🏆", stars: 85, isNft: false, weight: 18, bg: "linear-gradient(155deg,#9333ea,#581c87)" },
-          { title: "Froge NFT", sub: "140 ⭐", rarity: "nft", rarityLabel: "NFT", emoji: "🐸", stars: 140, isNft: true, weight: 12, bg: "linear-gradient(155deg,#10b981,#78350f)" }
+          { title: "Froge NFT", sub: "140 ⭐", rarity: "nft", rarityLabel: "NFT", emoji: "🎁", stars: 140, isNft: true, weight: 12, bg: "linear-gradient(155deg,#10b981,#78350f)" }
         ]
       }
     };
@@ -2880,6 +2929,9 @@
 
     function updateChestVisual() {
       const cfg = CASES_DATA[activeCaseName];
+      const shouldFlip = caseChestState === "open" && Boolean(cfg.flipOpen);
+      caseChestImg.classList.toggle("flip-horizontal", shouldFlip);
+
       const targetSrc = caseChestState === "open" ? cfg.openSrc : cfg.closedSrc;
 
       if (targetSrc) {
@@ -3021,7 +3073,6 @@
       playSound("click");
       vibrate("light");
 
-      // Этап 1: раскрываем сцену сундука на всю арену и трясём
       caseStageMode = "chest";
       syncCaseStageMode();
       setChestVisualState("shaking");
@@ -3031,7 +3082,6 @@
       const wonItem = pickWeightedItem(cfg.items);
       buildRouletteTape(wonItem);
 
-      // Этап 2: вспышка и раскрытие сундука
       const tOpen = setTimeout(() => {
         setChestVisualState("open");
         caseArena.classList.remove("flash-active");
@@ -3043,7 +3093,6 @@
         caseStatus.textContent = `Сундук открыт! Выезжает лента призов...`;
       }, 620);
 
-      // Этап 3: плавная смена на широкую ленту и прокрутка до приза
       const tReel = setTimeout(() => {
         caseStageMode = "roulette";
         syncCaseStageMode();
