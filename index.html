@@ -130,7 +130,122 @@
       100% { opacity: 0; transform: scale(1.45); }
     }
 
+    @keyframes bdayGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 0 6px rgba(251, 191, 36, 0.25); }
+      50% { box-shadow: 0 0 26px rgba(56, 189, 248, 0.58), 0 0 14px rgba(251, 191, 36, 0.45); }
+    }
+
     .balance-pop { animation: balancePop 0.35s ease; }
+
+    /* ================= BIRTHDAY BANNER & MODAL ================= */
+    .bday-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(16, 42, 78, 0.96), rgba(34, 88, 148, 0.96));
+      border: 1px solid rgba(130, 225, 255, 0.55);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      animation: bdayGlow 2.4s ease-in-out infinite;
+    }
+    .bday-banner[hidden] { display: none !important; }
+    .bday-banner img {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #fbbf24;
+      flex-shrink: 0;
+    }
+    .bday-banner-text {
+      flex: 1;
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .bday-open-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: #fbbf24;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .bday-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 8, 17, 0.82);
+      backdrop-filter: blur(8px);
+    }
+    .bday-modal[hidden] { display: none !important; }
+    .bday-modal-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 24px 20px;
+      border-radius: 24px;
+      text-align: center;
+      background: linear-gradient(165deg, #132240 0%, #0b1326 100%);
+      border: 1px solid rgba(130, 225, 255, 0.5);
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.35), 0 18px 40px rgba(0, 0, 0, 0.6);
+      color: #f8fafc;
+      animation: fadeSlideUp 0.28s ease;
+    }
+    .bday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .bday-avatar {
+      width: 118px;
+      height: 118px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid #fbbf24;
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.38);
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .bday-message {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: #f8fafc;
+    }
+    .bday-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+    }
 
     /* ================= HUD GARLAND ================= */
     .hud-garland-wrap {
@@ -986,6 +1101,18 @@
   </style>
 </head>
 <body>
+  <!-- BIRTHDAY MODAL -->
+  <div id="bdayModal" class="bday-modal" hidden>
+    <div class="bday-modal-card">
+      <div class="bday-badge">🎉 День рождения партнёра</div>
+      <img id="bdayModalPhoto" src="IMG_6469.jpeg" alt="Керусов Николай Сергеевич" class="bday-avatar" />
+      <p class="bday-message">
+        Привет, сегодня у нашего партнера Керусова Николая Сергеевича, день рождение, не забудьте его поздравить
+      </p>
+      <button type="button" class="bday-btn" id="bdayCloseBtn">Понятно</button>
+    </div>
+  </div>
+
   <!-- LIVE SPLASH SCREEN -->
   <div class="splash-screen" id="splashScreen">
     <canvas id="splashCanvas" width="368" height="264"></canvas>
@@ -1004,6 +1131,13 @@
     <!-- НОВОГОДНЯЯ ГИРЛЯНДА В HUD -->
     <div class="hud-garland-wrap" id="hudGarland" aria-hidden="true">
       <div class="hud-garland-wire"></div>
+    </div>
+
+    <!-- BIRTHDAY TOP REMINDER BANNER -->
+    <div id="bdayTopBanner" class="bday-banner" hidden>
+      <img id="bdayBannerPhoto" src="IMG_6469.jpeg" alt="Керусов Николай Сергеевич" />
+      <span class="bday-banner-text">Сегодня день рождения у партнёра — Керусова Николая Сергеевича</span>
+      <button type="button" class="bday-open-btn" id="bdayOpenBtn">Открыть</button>
     </div>
 
     <!-- TOP BAR (CHISTY, BEZ PEREKRYTIY) -->
@@ -1505,6 +1639,46 @@
         document.getElementById("profileNameTitle").textContent = u.first_name;
       }
     }
+
+    // ================= BIRTHDAY CONFIG (ТУМБЛЕР) =================
+    const BDAY_CONFIG = {
+      enabled: true, // когда скажешь убрать — поменяй на false
+      photo: "IMG_6469.jpeg"
+    };
+
+    const bdayTopBanner = document.getElementById("bdayTopBanner");
+    const bdayModal = document.getElementById("bdayModal");
+    const bdayBannerPhoto = document.getElementById("bdayBannerPhoto");
+    const bdayModalPhoto = document.getElementById("bdayModalPhoto");
+    const bdayOpenBtn = document.getElementById("bdayOpenBtn");
+    const bdayCloseBtn = document.getElementById("bdayCloseBtn");
+
+    function initBdayNotice() {
+      if (!BDAY_CONFIG.enabled) {
+        bdayTopBanner.hidden = true;
+        bdayModal.hidden = true;
+        return;
+      }
+      bdayBannerPhoto.src = BDAY_CONFIG.photo;
+      bdayModalPhoto.src = BDAY_CONFIG.photo;
+      bdayTopBanner.hidden = false;
+      bdayModal.hidden = false;
+    }
+
+    function openBdayModal() {
+      if (!BDAY_CONFIG.enabled) return;
+      bdayModal.hidden = false;
+    }
+
+    function closeBdayModal() {
+      bdayModal.hidden = true;
+    }
+
+    bdayTopBanner.onclick = openBdayModal;
+    bdayOpenBtn.onclick = (e) => { e.stopPropagation(); openBdayModal(); };
+    bdayCloseBtn.onclick = closeBdayModal;
+    bdayModal.onclick = (e) => { if (e.target === bdayModal) closeBdayModal(); };
+    initBdayNotice();
 
     // ================= HUD GARLAND =================
     const hudGarland = document.getElementById("hudGarland");
